@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml)
 [![Update Worklog](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml)
+[![Coverage](assets/coverage.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
 
@@ -15,6 +16,7 @@ Public asset catalog, rolling 3-month contribution changelog, formal equivalence
 - [Rolling 3-Month Changelog](#rolling-3-month-changelog)
 - [Upstream Benchmark Data & Charts](#upstream-benchmark-data--charts)
 - [Quick Start & Local Usage](#quick-start--local-usage)
+- [Docker](#docker)
 - [Scope & Limitations](#scope--limitations)
 - [Contributing & Support](#contributing--support)
 - [Attribution & License](#attribution--license)
@@ -46,7 +48,7 @@ Public asset catalog, rolling 3-month contribution changelog, formal equivalence
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2026-12-31 21:13 UTC · Rolling window: October 2026 – December 2026_
+_Last synced: 2026-12-31 21:32 UTC · Rolling window: October 2026 – December 2026_
 
 ## December 2026
 
@@ -76,6 +78,7 @@ _Public Greek letter models and geometry/crosswalk datasets._
 ### [mh0pe/cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) (First-party repository)
 _Two-trace layer-switch cutting and joining into larger tifxyz sheets._
 
+- `2026-12-31` **[open]** [#5](https://github.com/mh0pe/cut-and-rejoin/pull/5) — docs: upgrade README quality and add GitHub Actions CI
 - `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/cut-and-rejoin/pull/4) — refactor: share vesuvius_spatial_core.h, delegate to vesuvius_core, add sheet_recovery_v3
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/cut-and-rejoin/pull/3) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/cut-and-rejoin/pull/2) — Fix -fopenmp build docs, guard empty overlap, add multi-scroll data, runtime CSV, and charts
@@ -85,6 +88,7 @@ _Two-trace layer-switch cutting and joining into larger tifxyz sheets._
 ### [mh0pe/fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) (First-party repository)
 _Blackwell B200/B300 CUDA ink-map rendering (7.2–7.7x faster at 5 depths)._
 
+- `2026-12-31` **[open]** [#6](https://github.com/mh0pe/fast-ink-maps/pull/6) — docs,ci: upgrade README & ADDITIONS, fix test runner drift, and add GitHub Actions CI
 - `2026-12-31` **[merged]** [#5](https://github.com/mh0pe/fast-ink-maps/pull/5) — docs: update links to mh0pe/vesuvius-accelerators and ADDITIONS.md
 - `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/fast-ink-maps/pull/4) — feat: add multi-arch A100, prefetch, multidepth, draw_opt/tile_screen, and Lean proofs (additive)
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/fast-ink-maps/pull/3) — Add Vesuvius Challenge work log link to README
@@ -95,6 +99,7 @@ _Blackwell B200/B300 CUDA ink-map rendering (7.2–7.7x faster at 5 depths)._
 ### [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) (First-party repository)
 _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` scans._
 
+- `2026-12-31` **[open]** [#5](https://github.com/mh0pe/marks-between-scans/pull/5) — docs: upgrade README quality and add GitHub Actions CI
 - `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/marks-between-scans/pull/4) — refactor: delegate scans and move_sheet to vesuvius_core with standalone fallbacks
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/marks-between-scans/pull/3) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/marks-between-scans/pull/2) — Fix bare relative local Zarr paths, preserve mask.png, add pooled 1,047-site stats and charts
@@ -104,6 +109,7 @@ _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` s
 ### [mh0pe/vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) (First-party repository)
 _Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening (formerly `verda-offload`)._
 
+- `2026-12-31` **[open]** [#4](https://github.com/mh0pe/vesuvius-accelerators/pull/4) — docs,ci: fix README API/export drift, upgrade docs, and add CI workflow
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/vesuvius-accelerators/pull/3) — refactor: add shared vesuvius_core, spatial header, and promoted native kernels
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/vesuvius-accelerators/pull/2) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/vesuvius-accelerators/pull/1) — Fix nearest_hash_cpu ctypes argtypes, add tile_screen.py, benchmarks, and charts
@@ -209,6 +215,15 @@ keywords = ["vesuvius-worklog", "vesuvius", "scrollprize", "pherc", "tifxyz", "h
 - `[[assets]]` — Curated owned GitHub repositories (`kind = "github"`) and Hugging Face releases (`kind = "hf-model"`, `"hf-dataset"`, `"hf-space"`), merged with live public API discovery.
 - `[[manual_entries]]` — Dated standalone release entries merged into the monthly changelog alongside `[projects."owner/repo"]` role and summary metadata.
 
+## Docker
+
+Build and run the self-contained Python 3.12 test image locally using [`Dockerfile`](Dockerfile):
+
+```bash
+docker build -t vesuvius-worklog:ci .
+docker run --rm vesuvius-worklog:ci
+```
+
 ## Scope & Limitations
 
 **When not to use this:**
@@ -220,8 +235,9 @@ keywords = ["vesuvius-worklog", "vesuvius", "scrollprize", "pherc", "tifxyz", "h
 
 ## Contributing & Support
 
+- **Contribution guidelines:** See [`CONTRIBUTING.md`](CONTRIBUTING.md) for test, `>= 95%` coverage, Docker verification, and `worklog.toml` sync rules.
 - **Issues & bug reports:** Open an issue on the [GitHub issue tracker](https://github.com/mh0pe/vesuvius-worklog/issues) for broken links, indexing edge cases, or chart reproduction questions.
-- **Synthetic-only test & data hygiene:** Unit tests in [`tests/test_build_worklog.py`](tests/test_build_worklog.py) must use deterministic synthetic fixtures and mocked HTTP responses (`unittest.mock`) with zero live network calls. Never include private experiment records, credentials, unpublished papyrus readings, sealed scroll coordinates, raw CT volume arrays, or model weights in issues or pull requests.
+- **Synthetic-only test & data hygiene:** Unit tests in [`tests/`](tests/test_build_worklog.py) must use deterministic synthetic fixtures and mocked HTTP responses (`unittest.mock`) with zero live network calls. Never include private experiment records, credentials, unpublished papyrus readings, sealed scroll coordinates, raw CT volume arrays, or model weights in issues or pull requests.
 - **Marker preservation:** Keep the HTML catalog and worklog sync comment markers in `README.md` intact; edit [`worklog.toml`](worklog.toml) rather than hand-editing generated blocks.
 
 ## Attribution & License

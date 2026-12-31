@@ -24,14 +24,41 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install system fonts and Python test dependencies
+      - name: Install system fonts and Python dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
           python -m pip install --upgrade pip
-          pip install Pillow pytest
+          pip install Pillow pytest pytest-cov numpy scipy opencv-python-headless zarr vc-delta3d
 
-      - name: Run pytest suite
-        run: python -m pytest -q tests
+      - name: Run pytest with >= 95% coverage gate
+        run: |
+          python -m pytest --cov=scripts --cov-config=.coveragerc \
+            --cov-report=term-missing --cov-report=json:/tmp/cov.json \
+            --cov-fail-under=95 tests
+
+      - name: Verify coverage SVG badge
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import re
+
+          cov = json.loads(Path("/tmp/cov.json").read_text(encoding="utf-8"))
+          actual_pct = float(cov["totals"]["percent_covered"])
+          assert actual_pct >= 95.0, f"Measured coverage {actual_pct:.2f}% < 95.0%"
+
+          svg_path = Path("assets/coverage.svg")
+          assert svg_path.exists(), "Missing assets/coverage.svg"
+          svg_text = svg_path.read_text(encoding="utf-8")
+          m = re.search(r"coverage:\s*([0-9]+(?:\.[0-9]+)?)%", svg_text)
+          assert m, "Could not parse coverage percentage from assets/coverage.svg"
+          badge_pct = float(m.group(1))
+          assert badge_pct >= 95.0, f"Badge percentage {badge_pct:.1f}% < 95.0%"
+          assert abs(badge_pct - actual_pct) <= 1.0, (
+              f"Badge {badge_pct:.1f}% drifted > 1.0 pp from measured {actual_pct:.2f}%"
+          )
+          print(f"Coverage badge verified: badge={badge_pct:.1f}%, measured={actual_pct:.2f}%")
+          PY
 
       - name: Validate TOML, JSON, and README sync markers
         run: |
@@ -122,7 +149,7 @@ jobs:
 
           slug_cache: dict[Path, set[str]] = {}
           for p in md_files:
-              slug_cache[p] = collect_headings_and_check_fences(p, require_tagged=(p.name == "README.md"))
+              slug_cache[p] = collect_headings_and_check_fences(p, require_tagged=True)
 
           link_re = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
           checked_links = 0
@@ -170,7 +197,16 @@ jobs:
                               )
                               checked_anchors += 1
 
-          assert checked_anchors >= 6, f"Expected TOC #anchor links in README.md, checked {checked_anchors}"
-          assert checked_links >= 8, f"Expected relative links in README.md, checked {checked_links}"
+          assert checked_anchors >= 7, f"Expected TOC #anchor links in README.md, checked {checked_anchors}"
+          assert checked_links >= 10, f"Expected relative links across Markdown files, checked {checked_links}"
           print(f"Validated {len(md_files)} Markdown file(s): {checked_links} relative links, {checked_anchors} anchors, 0 untagged/unclosed fences.")
           PY
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build and run Docker test container
+        run: docker build -t vesuvius-worklog:ci . && docker run --rm vesuvius-worklog:ci
