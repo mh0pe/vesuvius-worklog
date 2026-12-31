@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T18:20:00Z",
+  "generated_utc": "2026-12-31T20:26:00Z",
   "all_passed": true,
-  "suites_total": 6,
-  "suites_passed": 6,
+  "suites_total": 7,
+  "suites_passed": 7,
   "allowed_lean_axioms": [
     "propext",
     "Classical.choice",
@@ -87,7 +87,7 @@
     "verda_offload": {
       "receipt_sha256": "5477ad76dfd4c4b9622432e9384dea02ade8e93db153481b9cf05f379694ef75",
       "all_passed": true,
-      "repo": "mh0pe/verda-offload",
+      "repo": "mh0pe/vesuvius-accelerators",
       "branch": "refactor/vesuvius-core-v1",
       "base_commit": "b7834407bbba8ad6e704bacc6862c19835a0bdd4",
       "commit_sha": "f3ed04f57527f2b1d4761d20cd47b640f77cc76f",
@@ -107,7 +107,8 @@
       "pytest": {
         "passed": 40,
         "failed": 0
-      }
+      },
+      "former_repo": "mh0pe/verda-offload"
     },
     "downstream_repos": {
       "receipt_sha256": "bf4161b6e2c00b3f8e6d2ac2d099d2faef8a94470be47fdaad82e0144de79a21",
@@ -283,6 +284,43 @@
         "module": "WrongRefactor",
         "rejected": true,
         "rc": 1
+      }
+    },
+    "exp_internal": {
+      "receipt_sha256": "ec4e392c6975cd30d01ef2828982909d366e4950015d42a532dbdc5534d216e7",
+      "all_passed": true,
+      "repo": "mh0pe/Exp (private)",
+      "branch": "refactor/vesuvius-core-dedup-20261231",
+      "base_commit": "e7a47e974b",
+      "source_sha256": {
+        "vesuvius_spatial_core.h": "99390d6b9e957db3c8eee127eb5506933d3fc21f0da0381195ad1ac7586b9c17",
+        "join_native.c": "a2ec8483f20462fc694cdfdcd91098b02d14de72951fffaacba9696f4d84b474",
+        "tps_v3.c": "874f08682c17eec586965509d8256afa021d120da4eac7f01984bd7adffc34aa",
+        "lzma_mt.c": "ca024ac9a2209aaef558dd2c2d4ae6a46980c3eba3cdd2a3d5379bf0532f87db",
+        "fast_search.c": "7ef9e673520d10f3c7089289aaefd2f0dbe863b2e1a8cdc31287e480b4cc38ba"
+      },
+      "clangir": {
+        "cir_diff": 0,
+        "ll_diff": 0,
+        "mutants_rejected": 1
+      },
+      "zword": {
+        "symbols_passed": 14,
+        "symbols_total": 14,
+        "mutants_rejected": 1
+      },
+      "pastalean": {
+        "lean_version": "4.31.0",
+        "positive_passed": 2,
+        "positive_total": 2,
+        "mutants_rejected": 1
+      },
+      "turbolean": {
+        "lean_version": "4.37.1",
+        "kernel": "standard",
+        "positive_passed": 2,
+        "positive_total": 2,
+        "negative_rejected": 1
       }
     }
   }

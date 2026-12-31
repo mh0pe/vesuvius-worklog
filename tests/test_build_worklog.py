@@ -171,6 +171,63 @@ class BuildWorklogTests(unittest.TestCase):
         self.assertIn("Blackwell ink renderer.", md)
         self.assertIn("https://huggingface.co/datasets/mh0pe/new-public-ds", md)
 
+    def test_repo_aliases_deduplicates_renamed_repo_prs(self):
+        cfg = {
+            **SAMPLE_CONFIG,
+            "tracked_repos": ["mh0pe/vesuvius-accelerators"],
+            "repo_aliases": {"mh0pe/verda-offload": "mh0pe/vesuvius-accelerators"},
+            "projects": {
+                "mh0pe/vesuvius-accelerators": {
+                    "title": "mh0pe/vesuvius-accelerators",
+                    "role": "First-party repository",
+                    "summary": "Shared core and portable CPU kernels.",
+                }
+            },
+            "manual_entries": [],
+        }
+
+        def fake_get(url, token=None):
+            if "/search/issues?" in url:
+                return {
+                    "items": [
+                        {
+                            "number": 3,
+                            "title": "Add shared vesuvius_core",
+                            "body": "",
+                            "state": "closed",
+                            "created_at": "2026-12-31T18:00:00Z",
+                            "html_url": "https://github.com/mh0pe/verda-offload/pull/3",
+                            "repository_url": "https://api.github.com/repos/mh0pe/verda-offload",
+                            "pull_request": {"merged_at": "2026-12-31T20:16:00Z"},
+                        }
+                    ]
+                }
+            if "/repos/mh0pe/vesuvius-accelerators/pulls" in url:
+                return [
+                    {
+                        "number": 3,
+                        "title": "Add shared vesuvius_core",
+                        "body": "",
+                        "state": "closed",
+                        "created_at": "2026-12-31T18:00:00Z",
+                        "merged_at": "2026-12-31T20:16:00Z",
+                        "html_url": "https://github.com/mh0pe/vesuvius-accelerators/pull/3",
+                        "user": {"login": "mh0pe"},
+                    }
+                ]
+            return []
+
+        with patch.object(bw, "_http_get_json", side_effect=fake_get):
+            prs = bw.fetch_prs(cfg, token=None)
+
+        self.assertEqual(len(prs), 1)
+        self.assertEqual(prs[0]["project"], "mh0pe/vesuvius-accelerators")
+        self.assertEqual(prs[0]["url"], "https://github.com/mh0pe/vesuvius-accelerators/pull/3")
+
+        md = bw.render_worklog(prs, cfg, now=datetime(2026, 12, 31, 21, 0, tzinfo=timezone.utc))
+        self.assertIn("https://github.com/mh0pe/vesuvius-accelerators/pull/3", md)
+        self.assertNotIn("mh0pe/verda-offload", md)
+
     def test_update_readme_is_idempotent(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "README.md"

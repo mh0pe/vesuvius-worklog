@@ -6,7 +6,7 @@ tracked_repos = [
   "mh0pe/fast-ink-maps",
   "mh0pe/cut-and-rejoin",
   "mh0pe/marks-between-scans",
-  "mh0pe/verda-offload",
+  "mh0pe/vesuvius-accelerators",
   "mh0pe/vesuvius-hunt-skill",
   "ScrollPrize/villa",
   "DomRusso2/reader-v5",
@@ -29,6 +29,9 @@ keywords = [
   "tifxyz",
   "herculaneum",
 ]
+
+[repo_aliases]
+"mh0pe/verda-offload" = "mh0pe/vesuvius-accelerators"
 
 # --- Owned Public Repositories & Hugging Face Assets ---
 
@@ -54,11 +57,11 @@ license = "MIT"
 summary = "Local sub-voxel registration transferring traced tifxyz sheets to rebuilt vctomo-pag1000 scans (0.19 vox pooled p90 across 1,047 sites)."
 
 [[assets]]
-id = "mh0pe/verda-offload"
+id = "mh0pe/vesuvius-accelerators"
 kind = "github"
-url = "https://github.com/mh0pe/verda-offload"
+url = "https://github.com/mh0pe/vesuvius-accelerators"
 license = "MIT"
-summary = "Portable C/OpenMP CT kernels, refcounted segment reader, memory admission guard, and Stage-2 tile screening."
+summary = "Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcounted segment reader, memory guard, and Stage-2 tile screening (formerly `mh0pe/verda-offload`)."
 
 [[assets]]
 id = "mh0pe/vesuvius-hunt-skill"
@@ -134,10 +137,10 @@ title = "mh0pe/marks-between-scans"
 role = "First-party repository"
 summary = "Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` scans."
 
-[projects."mh0pe/verda-offload"]
-title = "mh0pe/verda-offload"
+[projects."mh0pe/vesuvius-accelerators"]
+title = "mh0pe/vesuvius-accelerators"
 role = "First-party repository"
-summary = "Portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening."
+summary = "Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening (formerly `verda-offload`)."
 
 [projects."mh0pe/vesuvius-hunt-skill"]
 title = "mh0pe/vesuvius-hunt-skill"
@@ -175,9 +178,9 @@ kind = "release"
 
 [[manual_entries]]
 date = "2026-12-30"
-project = "mh0pe/verda-offload"
-title = "Public release: portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening"
-url = "https://github.com/mh0pe/verda-offload"
+project = "mh0pe/vesuvius-accelerators"
+title = "Public release: shared vesuvius_core, portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening (formerly verda-offload)"
+url = "https://github.com/mh0pe/vesuvius-accelerators"
 kind = "release"
 
 [[manual_entries]]

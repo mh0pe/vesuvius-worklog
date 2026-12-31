@@ -53,6 +53,24 @@ def _repo_from_url(url: str) -> str:
     return ""
 
 
+def _alias_map(config: dict) -> dict[str, str]:
+    return {k.lower(): v for k, v in (config.get("repo_aliases") or {}).items()}
+
+
+def _canonical_repo(repo: str, config: dict) -> str:
+    return _alias_map(config).get((repo or "").lower(), repo)
+
+
+def _canonical_url(url: str, config: dict) -> str:
+    if not url:
+        return url
+    for old_l, new_repo in _alias_map(config).items():
+        prefix = f"https://github.com/{old_l}"
+        if url.lower() == prefix or url.lower().startswith(prefix + "/"):
+            return f"https://github.com/{new_repo}{url[len(prefix):]}"
+    return url
+
+
 def _http_get_json(url: str, token: str | None = None) -> object:
     headers = {
         "Accept": "application/vnd.github+json" if "api.github.com" in url else "application/json",
@@ -91,7 +109,7 @@ def fetch_public_assets(config: dict, token: str | None = None) -> list[dict]:
         for r in repos:
             if r.get("private") or r.get("fork"):
                 continue
-            full_name = r.get("full_name") or ""
+            full_name = _canonical_repo(r.get("full_name") or "", config)
             if not full_name or full_name.lower() in excluded:
                 continue
             hay = f"{full_name}\n{r.get('description') or ''}".lower()
@@ -105,7 +123,7 @@ def fetch_public_assets(config: dict, token: str | None = None) -> list[dict]:
                 by_key[key] = {
                     "id": full_name,
                     "kind": "github",
-                    "url": r.get("html_url") or f"https://github.com/{full_name}",
+                    "url": _canonical_url(r.get("html_url") or f"https://github.com/{full_name}", config),
                     "license": lic,
                     "summary": (r.get("description") or "").strip() or "Public Vesuvius repository.",
                 }
@@ -202,8 +220,9 @@ def fetch_prs(config: dict, token: str | None) -> list[dict]:
             break
         items = payload.get("items", []) if isinstance(payload, dict) else []
         for item in items:
-            pr_url = item.get("html_url", "")
-            repo = _repo_from_url(item.get("repository_url") or pr_url)
+            pr_url = _canonical_url(item.get("html_url", ""), config)
+            repo = _canonical_repo(_repo_from_url(item.get("repository_url") or pr_url), config)
+            pr_num = item.get("number")
             pr_info = item.get("pull_request") or {}
             if item.get("state") == "closed" and pr_info.get("merged_at"):
                 state = "merged"
@@ -211,10 +230,11 @@ def fetch_prs(config: dict, token: str | None) -> list[dict]:
             else:
                 state = item.get("state", "open")
                 event_date = (item.get("created_at") or "")[:10]
-            if pr_url:
-                seen[pr_url] = {
+            dedup_key = f"{repo.lower()}#{pr_num}" if pr_num is not None else pr_url
+            if dedup_key:
+                seen[dedup_key] = {
                     "project": repo,
-                    "number": item.get("number"),
+                    "number": pr_num,
                     "title": (item.get("title") or "").strip(),
                     "body": item.get("body") or "",
                     "url": pr_url,
@@ -228,6 +248,7 @@ def fetch_prs(config: dict, token: str | None) -> list[dict]:
         page += 1
 
     for repo in config.get("tracked_repos", []):
+        canon_repo = _canonical_repo(repo, config)
         url = f"{API_ROOT}/repos/{repo}/pulls?state=all&sort=created&direction=desc&per_page=30"
         try:
             pulls = _http_get_json(url, token)
@@ -240,17 +261,19 @@ def fetch_prs(config: dict, token: str | None) -> list[dict]:
             user = pr.get("user") or {}
             if (user.get("login") or "").lower() != author_l:
                 continue
-            pr_url = pr.get("html_url", "")
+            pr_url = _canonical_url(pr.get("html_url", ""), config)
+            pr_num = pr.get("number")
             if pr.get("merged_at"):
                 state = "merged"
                 event_date = pr["merged_at"][:10]
             else:
                 state = pr.get("state", "open")
                 event_date = (pr.get("created_at") or "")[:10]
-            if pr_url:
-                seen[pr_url] = {
-                    "project": repo,
-                    "number": pr.get("number"),
+            dedup_key = f"{canon_repo.lower()}#{pr_num}" if pr_num is not None else pr_url
+            if dedup_key:
+                seen[dedup_key] = {
+                    "project": canon_repo,
+                    "number": pr_num,
                     "title": (pr.get("title") or "").strip(),
                     "body": pr.get("body") or "",
                     "url": pr_url,
@@ -265,13 +288,13 @@ def fetch_prs(config: dict, token: str | None) -> list[dict]:
 
 def filter_items(items: list[dict], config: dict) -> list[dict]:
     """Keep Vesuvius PRs/releases and drop excluded repositories."""
-    tracked = {r.lower() for r in config.get("tracked_repos", [])}
+    tracked = {_canonical_repo(r, config).lower() for r in config.get("tracked_repos", [])}
     excluded = {r.lower() for r in config.get("exclude_repos", [])}
     keywords = [k.lower() for k in config.get("keywords", [])]
 
     kept: list[dict] = []
     for item in items:
-        repo = (item.get("project") or "").lower()
+        repo = _canonical_repo(item.get("project") or "", config).lower()
         if repo in excluded:
             continue
         if item.get("kind") == "release" or repo in tracked:
@@ -290,14 +313,19 @@ def render_worklog(items: list[dict], config: dict, *, now: datetime | None = No
     months = rolling_months(now, count)
     projects_meta = config.get("projects", {})
 
-    all_items = list(items)
+    all_items = []
+    for item in items:
+        norm = dict(item)
+        norm["project"] = _canonical_repo(norm.get("project") or "", config)
+        norm["url"] = _canonical_url(norm.get("url") or "", config)
+        all_items.append(norm)
     for entry in config.get("manual_entries", []):
         all_items.append({
-            "project": entry["project"],
+            "project": _canonical_repo(entry["project"], config),
             "number": None,
             "title": entry["title"],
             "body": "",
-            "url": entry["url"],
+            "url": _canonical_url(entry["url"], config),
             "state": entry.get("kind", "release"),
             "date": entry["date"],
             "created_at": entry["date"],
