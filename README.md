@@ -48,7 +48,7 @@ Public asset catalog, rolling 3-month contribution changelog, formal equivalence
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2026-12-31 22:20 UTC · Rolling window: October 2026 – December 2026_
+_Last synced: 2026-12-31 22:59 UTC · Rolling window: October 2026 – December 2026_
 
 ## December 2026
 
@@ -65,6 +65,8 @@ _PyTorch/XLA compiler lowering (affects TPU transposed and backward convolutions
 ### [ScrollPrize/villa](https://github.com/ScrollPrize/villa) (Upstream contribution)
 _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
 
+- `2026-12-31` **[open]** [#3250](https://github.com/ScrollPrize/villa/pull/3250) — vesuvius: add WSM residue-aware phase unwrapping and winding/UV geometry QA
+- `2026-12-31` **[open]** [#3249](https://github.com/ScrollPrize/villa/pull/3249) — vesuvius: load WSM checkpoints with weights_only=True and mmap=True (3.68x lower peak RAM)
 - `2026-12-31` **[open]** [#3246](https://github.com/ScrollPrize/villa/pull/3246) — vesuvius: chunk-group Zarr intensity sampling and use exact uint8 histogram stats (56.8-62.9x faster)
 
 ### [Hugging Face (mh0pe)](https://huggingface.co/mh0pe) (First-party models & datasets)
@@ -78,9 +80,9 @@ _Public Greek letter models and geometry/crosswalk datasets._
 ### [mh0pe/cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) (First-party repository)
 _Two-trace layer-switch cutting and joining into larger tifxyz sheets._
 
-- `2026-12-31` **[open]** [#7](https://github.com/mh0pe/cut-and-rejoin/pull/7) — feat: add pure-NumPy/SciPy turn_placement and sheet_identity solvers
-- `2026-12-31` **[open]** [#6](https://github.com/mh0pe/cut-and-rejoin/pull/6) — feat: add unroll_skeleton, continuation, and geometry_qa pure-NumPy/SciPy packages
-- `2026-12-31` **[open]** [#5](https://github.com/mh0pe/cut-and-rejoin/pull/5) — docs: upgrade README quality and add GitHub Actions CI
+- `2026-12-31` **[merged]** [#7](https://github.com/mh0pe/cut-and-rejoin/pull/7) — feat: add pure-NumPy/SciPy turn_placement and sheet_identity solvers
+- `2026-12-31` **[merged]** [#6](https://github.com/mh0pe/cut-and-rejoin/pull/6) — feat: add unroll_skeleton, continuation, and geometry_qa pure-NumPy/SciPy packages
+- `2026-12-31` **[merged]** [#5](https://github.com/mh0pe/cut-and-rejoin/pull/5) — docs: upgrade README quality and add GitHub Actions CI
 - `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/cut-and-rejoin/pull/4) — refactor: share vesuvius_spatial_core.h, delegate to vesuvius_core, add sheet_recovery_v3
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/cut-and-rejoin/pull/3) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/cut-and-rejoin/pull/2) — Fix -fopenmp build docs, guard empty overlap, add multi-scroll data, runtime CSV, and charts
@@ -90,7 +92,7 @@ _Two-trace layer-switch cutting and joining into larger tifxyz sheets._
 ### [mh0pe/fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) (First-party repository)
 _Blackwell B200/B300 CUDA ink-map rendering (7.2–7.7x faster at 5 depths)._
 
-- `2026-12-31` **[open]** [#6](https://github.com/mh0pe/fast-ink-maps/pull/6) — docs,test,ci: upgrade README & ADDITIONS, 99.2% host coverage, Docker, and PantheonSim B200 CUDA CI
+- `2026-12-31` **[merged]** [#6](https://github.com/mh0pe/fast-ink-maps/pull/6) — docs,test,ci: upgrade README & ADDITIONS, 99.2% host coverage, Docker, and PantheonSim B200 CUDA CI
 - `2026-12-31` **[merged]** [#5](https://github.com/mh0pe/fast-ink-maps/pull/5) — docs: update links to mh0pe/vesuvius-accelerators and ADDITIONS.md
 - `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/fast-ink-maps/pull/4) — feat: add multi-arch A100, prefetch, multidepth, draw_opt/tile_screen, and Lean proofs (additive)
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/fast-ink-maps/pull/3) — Add Vesuvius Challenge work log link to README
@@ -101,8 +103,8 @@ _Blackwell B200/B300 CUDA ink-map rendering (7.2–7.7x faster at 5 depths)._
 ### [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) (First-party repository)
 _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` scans._
 
-- `2026-12-31` **[open]** [#6](https://github.com/mh0pe/marks-between-scans/pull/6) — feat(registration): add multi-resolution landmark, tube, FRC, and 3D field registration package
-- `2026-12-31` **[open]** [#5](https://github.com/mh0pe/marks-between-scans/pull/5) — docs: upgrade README quality and add GitHub Actions CI
+- `2026-12-31` **[merged]** [#6](https://github.com/mh0pe/marks-between-scans/pull/6) — feat(registration): add multi-resolution landmark, tube, FRC, and 3D field registration package
+- `2026-12-31` **[merged]** [#5](https://github.com/mh0pe/marks-between-scans/pull/5) — docs: upgrade README quality and add GitHub Actions CI
 - `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/marks-between-scans/pull/4) — refactor: delegate scans and move_sheet to vesuvius_core with standalone fallbacks
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/marks-between-scans/pull/3) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/marks-between-scans/pull/2) — Fix bare relative local Zarr paths, preserve mask.png, add pooled 1,047-site stats and charts
@@ -112,8 +114,8 @@ _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` s
 ### [mh0pe/vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) (First-party repository)
 _Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening (formerly `verda-offload`)._
 
-- `2026-12-31` **[open]** [#5](https://github.com/mh0pe/vesuvius-accelerators/pull/5) — feat(fields): add portable 3D field operators and fused valley-edge refinement
-- `2026-12-31` **[open]** [#4](https://github.com/mh0pe/vesuvius-accelerators/pull/4) — docs,ci: fix README API/export drift, upgrade docs, and add CI workflow
+- `2026-12-31` **[merged]** [#5](https://github.com/mh0pe/vesuvius-accelerators/pull/5) — feat(fields): add portable 3D field operators and fused valley-edge refinement
+- `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/vesuvius-accelerators/pull/4) — docs,ci: fix README API/export drift, upgrade docs, and add CI workflow
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/vesuvius-accelerators/pull/3) — refactor: add shared vesuvius_core, spatial header, and promoted native kernels
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/vesuvius-accelerators/pull/2) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/vesuvius-accelerators/pull/1) — Fix nearest_hash_cpu ctypes argtypes, add tile_screen.py, benchmarks, and charts
@@ -122,8 +124,8 @@ _Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe s
 ### [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) (First-party repository)
 _Agent skill for reviewing Herculaneum ink maps and Greek hypotheses with controls._
 
-- `2026-12-31` **[open]** [#5](https://github.com/mh0pe/vesuvius-hunt-skill/pull/5) — feat: add thin geometry & turn-triage CLI wrapper with canonical delegation
-- `2026-12-31` **[open]** [#4](https://github.com/mh0pe/vesuvius-hunt-skill/pull/4) — docs: add MIT LICENSE, upgrade README, and add GitHub Actions CI
+- `2026-12-31` **[merged]** [#5](https://github.com/mh0pe/vesuvius-hunt-skill/pull/5) — feat: add thin geometry & turn-triage CLI wrapper with canonical delegation
+- `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/vesuvius-hunt-skill/pull/4) — docs: add MIT LICENSE, upgrade README, and add GitHub Actions CI
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/vesuvius-hunt-skill/pull/3) — refactor: add optional vesuvius_core.fast_search fallback and equivalence tests
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/vesuvius-hunt-skill/pull/2) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/vesuvius-hunt-skill/pull/1) — Add PhotoCraft 0.24.6 LUT kit, mesh/seam/8BIMLayr kit, fast_search.c, b2_adapters.py, and Dec 30-31 caveats
