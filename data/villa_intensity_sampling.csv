@@ -1,0 +1,5 @@
+mode,scroll,samples,chunks_total,orig_reads,fast_reads,orig_p50_ms,orig_mean_ms,fast_p50_ms,fast_mean_ms,speedup_p50,orig_peak_mb,fast_peak_mb,max_stat_diff
+local_zarr_2000,PHerc0814,2000,27,2000,27,17795.75,17795.75,282.72,282.72,62.94,8.46,8.52,5.493e-06
+local_zarr_2000,PHerc1203,2000,27,2000,27,15996.34,15996.34,281.69,281.69,56.79,5.93,8.47,5.493e-06
+local_zarr_2000,PHerc0139,2000,27,2000,27,17422.88,17422.88,282.04,282.04,61.77,8.15,8.53,6.104e-06
+live_s3_http_100,PHerc0814,100,64,100,55,12523.03,12523.03,6716.32,6716.32,1.86,,,6.104e-07

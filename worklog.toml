@@ -1,0 +1,216 @@
+author = "mh0pe"
+hf_author = "mh0pe"
+window_months = 3
+
+tracked_repos = [
+  "mh0pe/fast-ink-maps",
+  "mh0pe/cut-and-rejoin",
+  "mh0pe/marks-between-scans",
+  "mh0pe/verda-offload",
+  "mh0pe/vesuvius-hunt-skill",
+  "ScrollPrize/villa",
+  "DomRusso2/reader-v5",
+  "pytorch/xla",
+]
+
+exclude_repos = [
+  "Klipper3d/klipper",
+  "mh0pe/klipper",
+  "sai2fast/zword",
+  "mh0pe/vesuvius-worklog",
+  "mh0pe/mh0pe.github.io",
+]
+
+keywords = [
+  "vesuvius-worklog",
+  "vesuvius",
+  "scrollprize",
+  "pherc",
+  "tifxyz",
+  "herculaneum",
+]
+
+# --- Owned Public Repositories & Hugging Face Assets ---
+
+[[assets]]
+id = "mh0pe/fast-ink-maps"
+kind = "github"
+url = "https://github.com/mh0pe/fast-ink-maps"
+license = "MIT"
+summary = "Blackwell B200/B300 CUDA Reader V5 + V3 ink-map renderer and on-card cutter (7.2–7.7x faster at 5 depths)."
+
+[[assets]]
+id = "mh0pe/cut-and-rejoin"
+kind = "github"
+url = "https://github.com/mh0pe/cut-and-rejoin"
+license = "MIT"
+summary = "Two-trace layer-switch cutter and joiner into larger tifxyz sheets, evaluated against ATLAS-30K."
+
+[[assets]]
+id = "mh0pe/marks-between-scans"
+kind = "github"
+url = "https://github.com/mh0pe/marks-between-scans"
+license = "MIT"
+summary = "Local sub-voxel registration transferring traced tifxyz sheets to rebuilt vctomo-pag1000 scans (0.19 vox pooled p90 across 1,047 sites)."
+
+[[assets]]
+id = "mh0pe/verda-offload"
+kind = "github"
+url = "https://github.com/mh0pe/verda-offload"
+license = "MIT"
+summary = "Portable C/OpenMP CT kernels, refcounted segment reader, memory admission guard, and Stage-2 tile screening."
+
+[[assets]]
+id = "mh0pe/vesuvius-hunt-skill"
+kind = "github"
+url = "https://github.com/mh0pe/vesuvius-hunt-skill"
+license = "Unlicensed"
+summary = "Agent skill for reviewing Herculaneum ink maps and testing Greek letter/word hypotheses against image and language controls."
+
+[[assets]]
+id = "mh0pe/vesuvius-worklog"
+kind = "github"
+url = "https://github.com/mh0pe/vesuvius-worklog"
+license = "MIT"
+summary = "Rolling 3-month public changelog, owned asset catalog, formal equivalence receipts, and upstream benchmark archive."
+
+[[assets]]
+id = "mh0pe/vesuvius-b2-greek-letter-reader"
+kind = "hf-model"
+url = "https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader"
+license = "CC BY-NC 4.0"
+summary = "Frozen Dec 23, 2026 4-fold Greek letter recognition model (24 Greek letters + blank class, 4.82M params/checkpoint, ONNX/Safetensors)."
+
+[[assets]]
+id = "mh0pe/vesuvius-b2-greek-letter-reader-paired"
+kind = "hf-model"
+url = "https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired"
+license = "CC BY-NC 4.0"
+summary = "Paired and single-view research adapters on frozen B2 features for damaged Greek letter crops (1,022 / 1,440 vs 730 / 1,440 baseline)."
+
+[[assets]]
+id = "mh0pe/vesuvius-atlas-30k-crosswalk"
+kind = "hf-dataset"
+url = "https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk"
+license = "MIT"
+summary = "Crosswalk table linking Qualzz20's ATLAS-30K layouts to Forrest McDonald's 29,359 public prediction canvases across 36 specimens."
+
+[[assets]]
+id = "mh0pe/vesuvius-megasheet-geometry"
+kind = "hf-dataset"
+url = "https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry"
+license = "CC BY-NC 4.0"
+summary = "Geometry-only flattened papyrus surface atlas across 23 Herculaneum specimens (38 archives, 3D volume coordinate mappings and support masks)."
+
+# --- Project Metadata for Monthly Changelog ---
+
+[projects."ScrollPrize/villa"]
+title = "ScrollPrize/villa"
+role = "Upstream contribution"
+summary = "Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)."
+
+[projects."DomRusso2/reader-v5"]
+title = "DomRusso2/reader-v5"
+role = "Upstream contribution"
+summary = "Reader V5 3D ink detection network and CLI."
+
+[projects."pytorch/xla"]
+title = "pytorch/xla"
+role = "Upstream contribution"
+summary = "PyTorch/XLA compiler lowering (affects TPU transposed and backward convolutions)."
+
+[projects."mh0pe/fast-ink-maps"]
+title = "mh0pe/fast-ink-maps"
+role = "First-party repository"
+summary = "Blackwell B200/B300 CUDA ink-map rendering (7.2–7.7x faster at 5 depths)."
+
+[projects."mh0pe/cut-and-rejoin"]
+title = "mh0pe/cut-and-rejoin"
+role = "First-party repository"
+summary = "Two-trace layer-switch cutting and joining into larger tifxyz sheets."
+
+[projects."mh0pe/marks-between-scans"]
+title = "mh0pe/marks-between-scans"
+role = "First-party repository"
+summary = "Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` scans."
+
+[projects."mh0pe/verda-offload"]
+title = "mh0pe/verda-offload"
+role = "First-party repository"
+summary = "Portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening."
+
+[projects."mh0pe/vesuvius-hunt-skill"]
+title = "mh0pe/vesuvius-hunt-skill"
+role = "First-party repository"
+summary = "Agent skill for reviewing Herculaneum ink maps and Greek hypotheses with controls."
+
+[projects."huggingface/mh0pe"]
+title = "Hugging Face (mh0pe)"
+url = "https://huggingface.co/mh0pe"
+role = "First-party models & datasets"
+summary = "Public Greek letter models and geometry/crosswalk datasets."
+
+# --- Standalone Releases ---
+
+[[manual_entries]]
+date = "2026-12-28"
+project = "mh0pe/fast-ink-maps"
+title = "Public release: Blackwell B200/B300 Reader V5 + V3 renderer (7.2–7.7x faster at five depths)"
+url = "https://github.com/mh0pe/fast-ink-maps"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-28"
+project = "mh0pe/cut-and-rejoin"
+title = "Public release: two-trace sheet cutter and joiner with ATLAS-30K evaluation"
+url = "https://github.com/mh0pe/cut-and-rejoin"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-28"
+project = "mh0pe/marks-between-scans"
+title = "Public release: local tifxyz sheet transfer across rebuilt vctomo-pag1000 scans"
+url = "https://github.com/mh0pe/marks-between-scans"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-30"
+project = "mh0pe/verda-offload"
+title = "Public release: portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening"
+url = "https://github.com/mh0pe/verda-offload"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-30"
+project = "mh0pe/vesuvius-hunt-skill"
+title = "Public release: Vesuvius Hunt ink-map review and Greek hypothesis skill"
+url = "https://github.com/mh0pe/vesuvius-hunt-skill"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-23"
+project = "huggingface/mh0pe"
+title = "Model release: vesuvius-b2-greek-letter-reader (4-fold Greek letter classifier, CC BY-NC 4.0)"
+url = "https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-30"
+project = "huggingface/mh0pe"
+title = "Model release: vesuvius-b2-greek-letter-reader-paired (damaged-crop adapters on frozen B2, CC BY-NC 4.0)"
+url = "https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-31"
+project = "huggingface/mh0pe"
+title = "Dataset release: vesuvius-atlas-30k-crosswalk (29,359 public canvas links across 36 specimens, MIT)"
+url = "https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk"
+kind = "release"
+
+[[manual_entries]]
+date = "2026-12-31"
+project = "huggingface/mh0pe"
+title = "Dataset release: vesuvius-megasheet-geometry (geometry-only surface atlas across 23 specimens, CC BY-NC 4.0)"
+url = "https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry"
+kind = "release"

@@ -1,0 +1,14 @@
+suite,operation,setting,metric,value,baseline_value,reduction_or_ratio,reference,dataset_or_crop,notes
+single_layer_conv3d,Forward Conv3d,default (unmarked),max_abs_err,0.00985,0.00985,1.0,FP64 CPU,3D conv probe (stride 1),Cloud TPU v5e PyTorch/XLA 2.9.0 libtpu 0.0.21
+single_layer_conv3d,Forward Conv3d,highest (marked),max_abs_err,6.87e-7,0.00985,14337.7,FP64 CPU,3D conv probe (stride 1),MAE ratio default/highest = 29100x
+single_layer_conv3d,Backward input_grad,stock highest (unmarked),max_abs_err,0.000409,0.000409,1.0,FP64 CPU,27648 outputs,Byte-identical to default precision
+single_layer_conv3d,Backward input_grad,repaired highest (marked),max_abs_err,2.15e-8,0.000409,19023.3,FP64 CPU,27648 outputs,MAE ratio unmarked/marked = 37800x
+single_layer_conv3d,Backward weight_grad,stock highest (unmarked),max_abs_err,0.0196,0.0196,1.0,FP64 CPU,3456 outputs,Byte-identical to default precision
+single_layer_conv3d,Backward weight_grad,repaired highest (marked),max_abs_err,2.50e-6,0.0196,7840.0,FP64 CPU,3456 outputs,MAE ratio unmarked/marked = 18900x
+drunet_64conv,64-conv DRUNet (3 ConvTranspose2d),default (0/64 marked),max_abs_diff,0.00241,0.00241,1.0,FP32 CPU,PHerc. 139 64x64 CT crop,Cloud TPU v5e PyTorch/XLA 2.9.0 libtpu 0.0.21
+drunet_64conv,64-conv DRUNet (3 ConvTranspose2d),stock highest (61/64 marked),max_abs_diff,0.000416,0.000416,1.0,FP32 CPU,PHerc. 139 64x64 CT crop,Only 3 ConvTranspose2d unmarked
+drunet_64conv,64-conv DRUNet (3 ConvTranspose2d),repaired highest (64/64 marked),max_abs_diff,5.36e-7,0.000416,776.1,FP32 CPU,PHerc. 139 64x64 CT crop,Mean abs diff 5.22e-5 -> 5.64e-8 (925.5x)
+drunet_64conv,64-conv DRUNet (3 ConvTranspose2d),stock highest (61/64 marked),mean_abs_diff,5.22e-5,5.22e-5,1.0,FP32 CPU,PHerc. 139 64x64 CT crop,4096 outputs
+drunet_64conv,64-conv DRUNet (3 ConvTranspose2d),repaired highest (64/64 marked),mean_abs_diff,5.64e-8,5.22e-5,925.5,FP32 CPU,PHerc. 139 64x64 CT crop,4096 outputs
+surface_net_178conv,178-conv 3D surface net (6 ConvTranspose3d),stock highest (172/178 marked),decision_flips_vs_cpu,441,441,1.0,FP32 CPU,PHerc. 172 128^3 crop (2097152 vox),Dice 0.086202 vs CPU 0.086219
+surface_net_178conv,178-conv 3D surface net (6 ConvTranspose3d),repaired highest (178/178 marked),decision_flips_vs_cpu,11,441,40.1,FP32 CPU,PHerc. 172 128^3 crop (2097152 vox),Dice 0.086212 vs CPU 0.086219
