@@ -27,7 +27,7 @@ Rolling 3-month changelog and public asset catalog of my Vesuvius Challenge repo
 <!-- CATALOG:END -->
 
 <!-- WORKLOG:START -->
-_Last synced: 2026-12-31 18:21 UTC · Rolling window: October 2026 – December 2026_
+_Last synced: 2026-12-31 18:22 UTC · Rolling window: October 2026 – December 2026_
 
 ## December 2026
 
@@ -42,6 +42,7 @@ _Public Greek letter models and geometry/crosswalk datasets._
 ### [mh0pe/cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) (First-party repository)
 _Two-trace layer-switch cutting and joining into larger tifxyz sheets._
 
+- `2026-12-31` **[open]** [#4](https://github.com/mh0pe/cut-and-rejoin/pull/4) — refactor: share vesuvius_spatial_core.h, delegate to vesuvius_core, add sheet_recovery_v3
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/cut-and-rejoin/pull/3) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/cut-and-rejoin/pull/2) — Fix -fopenmp build docs, guard empty overlap, add multi-scroll data, runtime CSV, and charts
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/cut-and-rejoin/pull/1) — Add native neighbor lookup and fix sequential joins
@@ -50,6 +51,7 @@ _Two-trace layer-switch cutting and joining into larger tifxyz sheets._
 ### [mh0pe/fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) (First-party repository)
 _Blackwell B200/B300 CUDA ink-map rendering (7.2–7.7x faster at 5 depths)._
 
+- `2026-12-31` **[open]** [#4](https://github.com/mh0pe/fast-ink-maps/pull/4) — feat: add multi-arch A100, prefetch, multidepth, draw_opt/tile_screen, and Lean proofs (additive)
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/fast-ink-maps/pull/3) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/fast-ink-maps/pull/2) — Update B200/B300 support, 7-run benchmarks, 5-cutoff parity, and draw_queue headroom check
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/fast-ink-maps/pull/1) — Support B200 and B300 and stream independent ink jobs
@@ -58,6 +60,7 @@ _Blackwell B200/B300 CUDA ink-map rendering (7.2–7.7x faster at 5 depths)._
 ### [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) (First-party repository)
 _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` scans._
 
+- `2026-12-31` **[open]** [#4](https://github.com/mh0pe/marks-between-scans/pull/4) — refactor: delegate scans and move_sheet to vesuvius_core with standalone fallbacks
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/marks-between-scans/pull/3) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/marks-between-scans/pull/2) — Fix bare relative local Zarr paths, preserve mask.png, add pooled 1,047-site stats and charts
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/marks-between-scans/pull/1) — Credit HARMOS and fix local tifxyz paths
@@ -66,6 +69,7 @@ _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` s
 ### [mh0pe/verda-offload](https://github.com/mh0pe/verda-offload) (First-party repository)
 _Portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening._
 
+- `2026-12-31` **[open]** [#3](https://github.com/mh0pe/verda-offload/pull/3) — refactor: add shared vesuvius_core, spatial header, and promoted native kernels
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/verda-offload/pull/2) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/verda-offload/pull/1) — Fix nearest_hash_cpu ctypes argtypes, add tile_screen.py, benchmarks, and charts
 - `2026-12-30` **[release]** [Public release: portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening](https://github.com/mh0pe/verda-offload)
@@ -73,6 +77,7 @@ _Portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and 
 ### [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) (First-party repository)
 _Agent skill for reviewing Herculaneum ink maps and Greek hypotheses with controls._
 
+- `2026-12-31` **[open]** [#3](https://github.com/mh0pe/vesuvius-hunt-skill/pull/3) — refactor: add optional vesuvius_core.fast_search fallback and equivalence tests
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/vesuvius-hunt-skill/pull/2) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/vesuvius-hunt-skill/pull/1) — Add PhotoCraft 0.24.6 LUT kit, mesh/seam/8BIMLayr kit, fast_search.c, b2_adapters.py, and Dec 30-31 caveats
 - `2026-12-30` **[release]** [Public release: Vesuvius Hunt ink-map review and Greek hypothesis skill](https://github.com/mh0pe/vesuvius-hunt-skill)
