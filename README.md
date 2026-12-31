@@ -118,6 +118,7 @@ _Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe s
 ### [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) (First-party repository)
 _Agent skill for reviewing Herculaneum ink maps and Greek hypotheses with controls._
 
+- `2026-12-31` **[open]** [#5](https://github.com/mh0pe/vesuvius-hunt-skill/pull/5) — feat: add thin geometry & turn-triage CLI wrapper with canonical delegation
 - `2026-12-31` **[open]** [#4](https://github.com/mh0pe/vesuvius-hunt-skill/pull/4) — docs: add MIT LICENSE, upgrade README, and add GitHub Actions CI
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/vesuvius-hunt-skill/pull/3) — refactor: add optional vesuvius_core.fast_search fallback and equivalence tests
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/vesuvius-hunt-skill/pull/2) — Add Vesuvius Challenge work log link to README
