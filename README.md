@@ -27,9 +27,24 @@ Rolling 3-month changelog and public asset catalog of my Vesuvius Challenge repo
 <!-- CATALOG:END -->
 
 <!-- WORKLOG:START -->
-_Last synced: 2026-12-31 18:22 UTC · Rolling window: October 2026 – December 2026_
+_Last synced: 2026-12-31 18:33 UTC · Rolling window: October 2026 – December 2026_
 
 ## December 2026
+
+### [DomRusso2/reader-v5](https://github.com/DomRusso2/reader-v5) (Upstream contribution)
+_Reader V5 3D ink detection network and CLI._
+
+- `2026-12-31` **[open]** [#4](https://github.com/DomRusso2/reader-v5/pull/4) — Exact uint8 histogram and cv2.LUT fast path for normalise() (13.8-14.5x faster, bit-identical)
+
+### [pytorch/xla](https://github.com/pytorch/xla) (Upstream contribution)
+_PyTorch/XLA compiler lowering (affects TPU transposed and backward convolutions)._
+
+- `2026-12-31` **[open]** [#9779](https://github.com/pytorch/xla/pull/9779) — Propagate mat_mul_precision() to transposed and backward convolutions
+
+### [ScrollPrize/villa](https://github.com/ScrollPrize/villa) (Upstream contribution)
+_Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
+
+- `2026-12-31` **[open]** [#3246](https://github.com/ScrollPrize/villa/pull/3246) — vesuvius: chunk-group Zarr intensity sampling and use exact uint8 histogram stats (56.8-62.9x faster)
 
 ### [Hugging Face (mh0pe)](https://huggingface.co/mh0pe) (First-party models & datasets)
 _Public Greek letter models and geometry/crosswalk datasets._
