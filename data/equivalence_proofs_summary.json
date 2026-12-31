@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-31T18:20:00Z",
+  "all_passed": true,
+  "suites_total": 6,
+  "suites_passed": 6,
+  "allowed_lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "tools": {
+    "pastalean": "py2lean + Lean 4.31.0 (lock-free prove mode, zero lake invocation)",
+    "turbolean": "turbo-lean 0.1.0 (4cdd6eb2) + Lean 4.37.1 (--kernel standard)",
+    "clangir": "clang version 20.0.0git (https://github.com/explyt/clangir 71c88721df93df83b1e432794ad088b74c3ac3ab)",
+    "zword": "zword 0.2.6 (commit 6c4807691b93, x86_64-unknown-linux-gnu)"
+  },
+  "suites": {
+    "reader_v5": {
+      "receipt_sha256": "f4bfea21428ab034fa131af9e5b525493e96a45bbf5b9430534e0028f20b8c99",
+      "all_passed": true,
+      "target": "DomRusso2/reader-v5 (mh0pe/reader-v5@perf/exact-uint8-normalise)",
+      "commit_sha": "04d1206b0e29aac56fe01bf9fdf1cddd5ef41237",
+      "pastalean": {
+        "lean_version": "4.31.0",
+        "positive_passed": 3,
+        "positive_total": 3,
+        "mutants_rejected": 1,
+        "mutants_total": 1,
+        "negative_names": [
+          "MUTANT_omit_lut0_zero"
+        ]
+      },
+      "turbolean": {
+        "lean_version": "4.37.1",
+        "kernel": "standard",
+        "theorems_passed": 9,
+        "bad_axioms": 0,
+        "negative_control": "WrongLut.lean",
+        "negative_control_rejected": true
+      }
+    },
+    "villa_and_xla": {
+      "receipt_sha256": "fb295af4bf4e26123e1ec50d95477bcec0691472a773acaa1ca5dc1de90bd99a",
+      "all_passed": true,
+      "targets": [
+        "ScrollPrize/villa (mh0pe/villa@perf/vesuvius-chunked-intensity-sampling)",
+        "pytorch/xla (mh0pe/pytorch-xla@fix/conv-transpose-and-backward-matmul-precision)"
+      ],
+      "pytorch_xla_commit": "525fcebf8e891246a26458694261cceac43c427a",
+      "villa_pastalean": {
+        "lean_version": "4.31.0",
+        "positive_passed": 2,
+        "positive_total": 2,
+        "mutants_rejected": 1,
+        "mutants_total": 1,
+        "negative_names": [
+          "MUTANT_local_offset_off_by_one"
+        ]
+      },
+      "villa_turbolean": {
+        "lean_version": "4.37.1",
+        "file": "VillaChunkEquiv.lean",
+        "theorems_checked": 22,
+        "interface_hash": "fcd1c32aa6daa8f54f7c60b32a72f9c4944822997d4c5fdb09e1c82d0927e438",
+        "negative_control": "WrongChunk.lean",
+        "negative_control_rejected": true
+      },
+      "pytorch_xla_clangir_zword": {
+        "legacy_nullptr_clangir_passed": 2,
+        "legacy_nullptr_clangir_total": 2,
+        "legacy_nullptr_zword_passed": 2,
+        "legacy_nullptr_zword_total": 2,
+        "legacy_input_conv_exact_bytes": "48/48",
+        "legacy_filter_conv_norm_diff": 0,
+        "four_path_ir_clean": true,
+        "runtime_ref_output": "OK: 28 runtime checks passed",
+        "runtime_base_output": "FAIL transposed tf32=0 expected=0 got={2,2}",
+        "mutants_rejected": 2,
+        "mutants_total": 2,
+        "negative_names": [
+          "M1_ignore_precision_config_ptr",
+          "M2_hardcode_default_precision"
+        ]
+      }
+    },
+    "verda_offload": {
+      "receipt_sha256": "5477ad76dfd4c4b9622432e9384dea02ade8e93db153481b9cf05f379694ef75",
+      "all_passed": true,
+      "repo": "mh0pe/verda-offload",
+      "branch": "refactor/vesuvius-core-v1",
+      "base_commit": "b7834407bbba8ad6e704bacc6862c19835a0bdd4",
+      "commit_sha": "f3ed04f57527f2b1d4761d20cd47b640f77cc76f",
+      "source_sha256": {
+        "native/vesuvius_spatial_core.h": "99390d6b9e957db3c8eee127eb5506933d3fc21f0da0381195ad1ac7586b9c17",
+        "native/join_native.c": "a2ec8483f20462fc694cdfdcd91098b02d14de72951fffaacba9696f4d84b474",
+        "native/tps_v3.c": "874f08682c17eec586965509d8256afa021d120da4eac7f01984bd7adffc34aa",
+        "native/lzma_mt.c": "ca024ac9a2209aaef558dd2c2d4ae6a46980c3eba3cdd2a3d5379bf0532f87db",
+        "native/fast_search.c": "7ef9e673520d10f3c7089289aaefd2f0dbe863b2e1a8cdc31287e480b4cc38ba"
+      },
+      "clangir_positive_pairs": 4,
+      "clangir_mutants_rejected": 4,
+      "zword_positive_symbols": 24,
+      "zword_mutants_rejected": 4,
+      "ctypes_differential_passed": 2,
+      "openmp_note": "clangir-clang does not bundle omp.h and rejects GCC 13 omp.h __malloc__(omp_free) attribute; OpenMP parity is proven via gcc + objdump raw machine bytes + zword 0.2.6 + differential ctypes.",
+      "pytest": {
+        "passed": 40,
+        "failed": 0
+      }
+    },
+    "downstream_repos": {
+      "receipt_sha256": "bf4161b6e2c00b3f8e6d2ac2d099d2faef8a94470be47fdaad82e0144de79a21",
+      "all_passed": true,
+      "repos": {
+        "cut-and-rejoin": {
+          "remote": "mh0pe/cut-and-rejoin",
+          "branch": "refactor/shared-core-and-v3",
+          "base_commit": "baf22a0074281eed1258468235323703a0e049af",
+          "commit_sha": "c2f34fe0a49e7e600992509a3a6025b59c20a208",
+          "pytest": {
+            "standalone": {
+              "passed": 2,
+              "skipped": 2,
+              "failed": 0,
+              "skip_reason": "numba not installed in vesuvius-exp venv"
+            },
+            "with_verda_offload_pythonpath": {
+              "passed": 2,
+              "skipped": 2,
+              "failed": 0,
+              "skip_reason": "numba not installed in vesuvius-exp venv"
+            }
+          }
+        },
+        "marks-between-scans": {
+          "remote": "mh0pe/marks-between-scans",
+          "branch": "refactor/shared-core",
+          "base_commit": "a19a1767160d24c25faa707c71defa1ecd38eaba",
+          "commit_sha": "95c976172a08b657820881da2c621acb816ce7aa",
+          "pytest": {
+            "standalone": {
+              "passed": 5,
+              "skipped": 0,
+              "failed": 0
+            },
+            "with_verda_offload_pythonpath": {
+              "passed": 5,
+              "skipped": 0,
+              "failed": 0
+            }
+          }
+        },
+        "vesuvius-hunt-skill": {
+          "remote": "mh0pe/vesuvius-hunt-skill",
+          "branch": "refactor/shared-core",
+          "base_commit": "1d803f218f50c5a748e4f76c3d0858bcfdf8d50f",
+          "commit_sha": "38104b2a0c1b9159339f2695647a32bbcae4abe6",
+          "pytest": {
+            "standalone": {
+              "passed": 9,
+              "skipped": 0,
+              "failed": 0
+            },
+            "with_verda_offload_pythonpath": {
+              "passed": 9,
+              "skipped": 0,
+              "failed": 0
+            }
+          }
+        }
+      },
+      "shared_file_sha256": {
+        "vesuvius_spatial_core.h": "99390d6b9e957db3c8eee127eb5506933d3fc21f0da0381195ad1ac7586b9c17",
+        "scans.py": "f338a110f667beea23390e7437e03e0a09c28022b263d156e531b4d6cb174131",
+        "fast_search.c": "7ef9e673520d10f3c7089289aaefd2f0dbe863b2e1a8cdc31287e480b4cc38ba"
+      },
+      "clangir_positive_pairs": 2,
+      "clangir_cross_abi_8v9_ll_diff": 0,
+      "clangir_mutants_rejected": 4,
+      "zword_positive_symbols": 8,
+      "zword_mutants_rejected": 4,
+      "pastalean_positive_passed": 3,
+      "pastalean_mutants_rejected": 3
+    },
+    "fast_ink_maps": {
+      "receipt_sha256": "095557e7805ddd46f82809a6bce44683ffbf20b21cc5a6eea569f380c51ab98b",
+      "all_passed": true,
+      "repo": "mh0pe/fast-ink-maps",
+      "branch": "refactor/multi-arch-and-prefetch",
+      "base_commit": "f58ddfaa33e4d2cc047de6145071e203b6c06fda",
+      "commit_sha": "355e90a43f82e899083ce1e68c28ee6f96a6750e",
+      "additive_only": true,
+      "files_added": 151,
+      "promoted_from_verda_offload": [
+        "draw_opt/tile_screen.py"
+      ],
+      "forbidden_scan": {
+        "files_checked": 151,
+        "hits": 0
+      },
+      "pytest": {
+        "passed": 13,
+        "failed": 0
+      },
+      "turbolean": {
+        "positive_passed": 6,
+        "positive_total": 6,
+        "negative_rejected": 3,
+        "negative_total": 3,
+        "files": [
+          "proof/CountStats.lean",
+          "ten/proof/lean/Rewrite.lean",
+          "ten/proof/lean/Second.lean",
+          "ten/proof/lean/Third.lean",
+          "ten/proof/lean/Fourth.lean",
+          "ten/proof/lean/Fifth.lean"
+        ],
+        "negative_files": [
+          "ten/proof/lean/Wrong.lean",
+          "ten/proof/lean/Wrong4.lean",
+          "ten/proof/lean/Wrong5.lean"
+        ]
+      },
+      "pastalean": {
+        "positive_passed": 5,
+        "positive_total": 5,
+        "mutants_rejected": 4,
+        "mutants_total": 4
+      }
+    },
+    "turbolean_suite": {
+      "receipt_sha256": "55c3ce17dd8cd548ce1a9cf84c73d1a5f6dc4ab4563c9495012ce77b3f2da2f2",
+      "all_passed": true,
+      "lean_toolchain": "leanprover/lean4:v4.37.1",
+      "lake_build": {
+        "status": "passed",
+        "rc": 0,
+        "jobs": 29,
+        "warnings": 0
+      },
+      "kernel": "standard",
+      "modules_passed": 7,
+      "total_theorems": 40,
+      "modules": {
+        "ScansEquiv": {
+          "theorem_count": 4,
+          "interface_hash": "ef682407e655d9878bf02719897a88fde01da423dc27c83115fefc36ddee3b98",
+          "standard_axioms_only": true
+        },
+        "NeighborsEquiv": {
+          "theorem_count": 4,
+          "interface_hash": "6414eac42f2d8575a66a70473b16891e15b8fb392e6618fdbca08e8234720967",
+          "standard_axioms_only": true
+        },
+        "UnionFindTurnEquiv": {
+          "theorem_count": 3,
+          "interface_hash": "cef37d7d08521df1a765747387d8ed11fba3e781d4b72beebd0b2e7f859d91c2",
+          "standard_axioms_only": true
+        },
+        "TifxyzGridEquiv": {
+          "theorem_count": 4,
+          "interface_hash": "bb191184107d769f3cbf25e1a11106fcd7b8c8cabf47ca7e7fd9e597c86412c2",
+          "standard_axioms_only": true
+        },
+        "Cut37AndHaloEquiv": {
+          "theorem_count": 4,
+          "interface_hash": "f507398912a2f4d9ebd7c6fb36cfbf5c4588668b00eed34b8d3aaa5b6be029d4",
+          "standard_axioms_only": true
+        },
+        "FdCacheSafety": {
+          "theorem_count": 4,
+          "interface_hash": "17b7c5256c3891e28cfe2dbe42fb9adf03e68d4eeaf3cc745f4e5ffced0cd445",
+          "standard_axioms_only": true
+        },
+        "VillaAndLutEquiv": {
+          "theorem_count": 17,
+          "interface_hash": "3beb35939915b4fff4c0a46b49dd094f273728c8bb1986e10066dd4bfeae2bbb",
+          "standard_axioms_only": true
+        }
+      },
+      "negative_control": {
+        "module": "WrongRefactor",
+        "rejected": true,
+        "rc": 1
+      }
+    }
+  }
+}
