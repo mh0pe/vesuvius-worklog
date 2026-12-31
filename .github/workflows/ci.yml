@@ -1,0 +1,176 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install system fonts and Python test dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install Pillow pytest
+
+      - name: Run pytest suite
+        run: python -m pytest -q tests
+
+      - name: Validate TOML, JSON, and README sync markers
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import tomllib
+
+          cfg = tomllib.loads(Path("worklog.toml").read_text(encoding="utf-8"))
+          assert cfg.get("author") == "mh0pe", "unexpected author in worklog.toml"
+
+          proofs = json.loads(Path("data/equivalence_proofs_summary.json").read_text(encoding="utf-8"))
+          assert proofs.get("all_passed") is True, "equivalence_proofs_summary.json all_passed is not True"
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          markers = [
+              "<!-- CATALOG:START -->",
+              "<!-- CATALOG:END -->",
+              "<!-- WORKLOG:START -->",
+              "<!-- WORKLOG:END -->",
+          ]
+          positions = []
+          for m in markers:
+              count = readme.count(m)
+              assert count == 1, f"Expected marker {m!r} exactly once in README.md, found {count}"
+              positions.append(readme.index(m))
+          assert positions == sorted(positions), f"Markers out of order in README.md: {positions}"
+          print("Validated worklog.toml, equivalence_proofs_summary.json, and README.md markers.")
+          PY
+
+      - name: Smoke-test deterministic chart generation
+        run: python scripts/build_charts.py && git checkout -- assets/charts/*.png
+
+      - name: Validate Markdown links, TOC anchors, and code fences
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import urllib.parse
+
+          root = Path(".").resolve()
+          md_files = sorted(
+              p for p in root.rglob("*.md")
+              if ".git" not in p.parts and ".venv" not in p.parts
+          )
+          assert md_files, "No Markdown files found"
+
+          def github_slug(heading_md: str, seen: dict[str, int]) -> str:
+              text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", heading_md.strip())
+              text = re.sub(r"[`*~]", "", text)
+              text = text.lower()
+              text = re.sub(r"[^\w\- ]", "", text)
+              slug = text.replace(" ", "-")
+              c = seen.get(slug, 0)
+              seen[slug] = c + 1
+              return slug if c == 0 else f"{slug}-{c}"
+
+          def collect_headings_and_check_fences(path: Path, require_tagged: bool) -> set[str]:
+              lines = path.read_text(encoding="utf-8").splitlines()
+              seen: dict[str, int] = {}
+              slugs: set[str] = set()
+              in_fence = False
+              fence_char = ""
+              fence_len = 0
+              fence_start_line = 0
+              for lineno, line in enumerate(lines, 1):
+                  if not in_fence:
+                      m = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
+                      if m:
+                          marker, info = m.group(1), m.group(2).strip()
+                          if require_tagged and not info:
+                              raise AssertionError(f"{path}:{lineno}: untagged code fence")
+                          in_fence = True
+                          fence_char = marker[0]
+                          fence_len = len(marker)
+                          fence_start_line = lineno
+                          continue
+                      hm = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
+                      if hm:
+                          slugs.add(github_slug(hm.group(1), seen))
+                  else:
+                      close_re = rf"^\s*{re.escape(fence_char)}{{{fence_len},}}\s*$"
+                      if re.match(close_re, line):
+                          in_fence = False
+              if in_fence:
+                  raise AssertionError(f"{path}:{fence_start_line}: unclosed code fence")
+              return slugs
+
+          slug_cache: dict[Path, set[str]] = {}
+          for p in md_files:
+              slug_cache[p] = collect_headings_and_check_fences(p, require_tagged=(p.name == "README.md"))
+
+          link_re = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+          checked_links = 0
+          checked_anchors = 0
+
+          for p in md_files:
+              lines = p.read_text(encoding="utf-8").splitlines()
+              in_fence = False
+              fence_char = ""
+              fence_len = 0
+              for lineno, line in enumerate(lines, 1):
+                  if not in_fence:
+                      m = re.match(r"^\s*(`{3,}|~{3,})", line)
+                      if m:
+                          in_fence = True
+                          fence_char = m.group(1)[0]
+                          fence_len = len(m.group(1))
+                          continue
+                  else:
+                      if re.match(rf"^\s*{re.escape(fence_char)}{{{fence_len},}}\s*$", line):
+                          in_fence = False
+                      continue
+
+                  clean = re.sub(r"`[^`]*`", "CODE", line)
+                  for raw_target in link_re.findall(clean):
+                      if raw_target.startswith(("http://", "https://", "mailto:")):
+                          continue
+                      if raw_target.startswith("#"):
+                          anchor = urllib.parse.unquote(raw_target[1:])
+                          assert anchor in slug_cache[p], (
+                              f"{p}:{lineno}: broken anchor #{anchor} (available: {sorted(slug_cache[p])})"
+                          )
+                          checked_anchors += 1
+                      else:
+                          rel_path_s, _, frag = raw_target.partition("#")
+                          rel_path = urllib.parse.unquote(rel_path_s)
+                          resolved = (p.parent / rel_path).resolve()
+                          assert resolved.is_relative_to(root), f"{p}:{lineno}: link escapes repo root: {raw_target}"
+                          assert resolved.exists(), f"{p}:{lineno}: missing relative link target: {raw_target}"
+                          checked_links += 1
+                          if frag and resolved in slug_cache:
+                              anchor = urllib.parse.unquote(frag)
+                              assert anchor in slug_cache[resolved], (
+                                  f"{p}:{lineno}: broken cross-file anchor {raw_target}"
+                              )
+                              checked_anchors += 1
+
+          assert checked_anchors >= 6, f"Expected TOC #anchor links in README.md, checked {checked_anchors}"
+          assert checked_links >= 8, f"Expected relative links in README.md, checked {checked_links}"
+          print(f"Validated {len(md_files)} Markdown file(s): {checked_links} relative links, {checked_anchors} anchors, 0 untagged/unclosed fences.")
+          PY

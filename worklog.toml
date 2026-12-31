@@ -67,7 +67,7 @@ summary = "Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcoun
 id = "mh0pe/vesuvius-hunt-skill"
 kind = "github"
 url = "https://github.com/mh0pe/vesuvius-hunt-skill"
-license = "Unlicensed"
+license = "MIT"
 summary = "Agent skill for reviewing Herculaneum ink maps and testing Greek letter/word hypotheses against image and language controls."
 
 [[assets]]

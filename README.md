@@ -1,6 +1,23 @@
 # Vesuvius Challenge Work Log
 
-Rolling 3-month changelog and public asset catalog of my Vesuvius Challenge repositories, Hugging Face models/datasets, pull requests, and reproducible benchmarks, indexed hourly by GitHub Actions from [`worklog.toml`](worklog.toml) and live GitHub/Hugging Face public APIs.
+[![CI](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml)
+[![Update Worklog](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
+
+Public asset catalog, rolling 3-month contribution changelog, formal equivalence receipts, and reproducible upstream benchmark data/charts for [`mh0pe`](https://github.com/mh0pe)'s open-source [Vesuvius Challenge](https://scrollprize.org/) engineering work. Indexed hourly via GitHub Actions from [`worklog.toml`](worklog.toml) and live public GitHub and Hugging Face APIs.
+
+## Table of Contents
+
+- [Owned Repositories & Public Assets](#owned-repositories--public-assets)
+  - [GitHub Repositories](#github-repositories)
+  - [Hugging Face Models & Datasets](#hugging-face-models--datasets)
+- [Rolling 3-Month Changelog](#rolling-3-month-changelog)
+- [Upstream Benchmark Data & Charts](#upstream-benchmark-data--charts)
+- [Quick Start & Local Usage](#quick-start--local-usage)
+- [Scope & Limitations](#scope--limitations)
+- [Contributing & Support](#contributing--support)
+- [Attribution & License](#attribution--license)
 
 ## Owned Repositories & Public Assets
 
@@ -13,7 +30,7 @@ Rolling 3-month changelog and public asset catalog of my Vesuvius Challenge repo
 | [mh0pe/fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) | MIT | Blackwell B200/B300 CUDA Reader V5 + V3 ink-map renderer and on-card cutter (7.2–7.7x faster at 5 depths). |
 | [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) | MIT | Local sub-voxel registration transferring traced tifxyz sheets to rebuilt vctomo-pag1000 scans (0.19 vox pooled p90 across 1,047 sites). |
 | [mh0pe/vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) | MIT | Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcounted segment reader, memory guard, and Stage-2 tile screening (formerly `mh0pe/verda-offload`). |
-| [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) | Unlicensed | Agent skill for reviewing Herculaneum ink maps and testing Greek letter/word hypotheses against image and language controls. |
+| [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) | MIT | Agent skill for reviewing Herculaneum ink maps and testing Greek letter/word hypotheses against image and language controls. |
 | [mh0pe/vesuvius-worklog](https://github.com/mh0pe/vesuvius-worklog) | MIT | Rolling 3-month public changelog, owned asset catalog, formal equivalence receipts, and upstream benchmark archive. |
 
 ### Hugging Face Models & Datasets
@@ -26,8 +43,10 @@ Rolling 3-month changelog and public asset catalog of my Vesuvius Challenge repo
 | [mh0pe/vesuvius-b2-greek-letter-reader-paired](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired) | Model | CC BY-NC 4.0 | Paired and single-view research adapters on frozen B2 features for damaged Greek letter crops (1,022 / 1,440 vs 730 / 1,440 baseline). |
 <!-- CATALOG:END -->
 
+## Rolling 3-Month Changelog
+
 <!-- WORKLOG:START -->
-_Last synced: 2026-12-31 21:07 UTC · Rolling window: October 2026 – December 2026_
+_Last synced: 2026-12-31 21:13 UTC · Rolling window: October 2026 – December 2026_
 
 ## December 2026
 
@@ -110,13 +129,101 @@ _No public Vesuvius contributions recorded in this month._
 
 ## Upstream Benchmark Data & Charts
 
-- [`data/reader_v5_uint8_normalise.csv`](data/reader_v5_uint8_normalise.csv) · [`assets/charts/reader-v5-uint8-normalise.png`](assets/charts/reader-v5-uint8-normalise.png) — exact 256-bin `uint8` histogram/LUT normalization for `DomRusso2/reader-v5`.
-- [`data/villa_intensity_sampling.csv`](data/villa_intensity_sampling.csv) · [`assets/charts/villa-intensity-sampling.png`](assets/charts/villa-intensity-sampling.png) — chunk-grouped Zarr sampling & exact `uint8` histogram stats for `ScrollPrize/villa`.
-- [`data/pytorch_xla_conv_precision.csv`](data/pytorch_xla_conv_precision.csv) · [`assets/charts/pytorch-xla-conv-precision.png`](assets/charts/pytorch-xla-conv-precision.png) — Cloud TPU v5e `mat_mul_precision` propagation measurements for `pytorch/xla`.
-- [`data/equivalence_proofs_summary.json`](data/equivalence_proofs_summary.json) — formal equivalence proof receipts across `TurboLean`, `PastaLean`, `ClangIR`, and `zword`.
+- [`data/reader_v5_uint8_normalise.csv`](data/reader_v5_uint8_normalise.csv) · [`assets/charts/reader-v5-uint8-normalise.png`](assets/charts/reader-v5-uint8-normalise.png) — exact 256-bin `uint8` histogram/LUT normalization for `DomRusso2/reader-v5` ([#4](https://github.com/DomRusso2/reader-v5/pull/4)).
+- [`data/villa_intensity_sampling.csv`](data/villa_intensity_sampling.csv) · [`assets/charts/villa-intensity-sampling.png`](assets/charts/villa-intensity-sampling.png) — chunk-grouped Zarr sampling & exact `uint8` histogram stats for `ScrollPrize/villa` ([#3246](https://github.com/ScrollPrize/villa/pull/3246)).
+- [`data/pytorch_xla_conv_precision.csv`](data/pytorch_xla_conv_precision.csv) · [`assets/charts/pytorch-xla-conv-precision.png`](assets/charts/pytorch-xla-conv-precision.png) — Cloud TPU v5e `mat_mul_precision` propagation measurements for `pytorch/xla` ([#9779](https://github.com/pytorch/xla/pull/9779)).
+- [`data/equivalence_proofs_summary.json`](data/equivalence_proofs_summary.json) — formal equivalence proof receipts across `TurboLean`, `PastaLean`, `ClangIR`, and `zword` (7/7 proof suites passing).
 
-Reproduce charts with `python3 scripts/build_charts.py` and refresh the log locally with `python3 scripts/build_worklog.py`.
+## Quick Start & Local Usage
+
+### Prerequisites
+
+- **Python 3.12+** (stdlib-only `tomllib`, `urllib.request`, and `unittest` for [`scripts/build_worklog.py`](scripts/build_worklog.py) and unit tests).
+- **Optional (charts only):** [`Pillow`](https://python-pillow.org/) and DejaVu Sans TrueType fonts (`fonts-dejavu-core` on Debian/Ubuntu) for [`scripts/build_charts.py`](scripts/build_charts.py).
+- **Optional (higher GitHub API rate limit):** set `GITHUB_TOKEN` or `GH_TOKEN` in the environment when running `scripts/build_worklog.py`.
+
+### Clone & Run Unit Tests
+
+```bash
+git clone https://github.com/mh0pe/vesuvius-worklog.git
+cd vesuvius-worklog
+python3 -m unittest discover -s tests -v
+```
+
+Expected output:
+
+```text
+test_fetch_public_assets_discovers_public_and_excludes_private (test_build_worklog.BuildWorklogTests.test_fetch_public_assets_discovers_public_and_excludes_private) ... ok
+test_filter_excludes_non_vesuvius_and_self_prs (test_build_worklog.BuildWorklogTests.test_filter_excludes_non_vesuvius_and_self_prs) ... ok
+test_render_groups_by_month_and_project_with_empty_months_and_custom_url (test_build_worklog.BuildWorklogTests.test_render_groups_by_month_and_project_with_empty_months_and_custom_url) ... ok
+test_repo_aliases_deduplicates_renamed_repo_prs (test_build_worklog.BuildWorklogTests.test_repo_aliases_deduplicates_renamed_repo_prs) ... ok
+test_rolling_months_year_boundary (test_build_worklog.BuildWorklogTests.test_rolling_months_year_boundary) ... ok
+test_update_readme_is_idempotent (test_build_worklog.BuildWorklogTests.test_update_readme_is_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
+```
+
+### Refresh Worklog & Rebuild Benchmark Charts
+
+```bash
+# Sync owned asset catalog and rolling 3-month changelog into README.md
+python3 scripts/build_worklog.py
+
+# Render deterministic PNG charts from data/*.csv (requires Pillow + DejaVu Sans)
+python3 scripts/build_charts.py
+```
+
+Expected output:
+
+```text
+assets=10 fetched=134 changed=True
+wrote /path/to/vesuvius-worklog/assets/charts/reader-v5-uint8-normalise.png (50,858 bytes)
+wrote /path/to/vesuvius-worklog/assets/charts/villa-intensity-sampling.png (51,524 bytes)
+wrote /path/to/vesuvius-worklog/assets/charts/pytorch-xla-conv-precision.png (64,307 bytes)
+```
+
+### Configuration (`worklog.toml`)
+
+[`worklog.toml`](worklog.toml) controls public repository discovery, filtering, canonical naming, and curated milestones:
+
+```toml
+author = "mh0pe"
+hf_author = "mh0pe"
+window_months = 3
+
+tracked_repos = ["mh0pe/fast-ink-maps", "ScrollPrize/villa"]
+exclude_repos = ["mh0pe/vesuvius-worklog", "Klipper3d/klipper"]
+keywords = ["vesuvius-worklog", "vesuvius", "scrollprize", "pherc", "tifxyz", "herculaneum"]
+
+[repo_aliases]
+"mh0pe/verda-offload" = "mh0pe/vesuvius-accelerators"
+```
+
+- `tracked_repos` — First-party and upstream `owner/repo` slugs always queried via the GitHub Pulls API and retained in the changelog.
+- `exclude_repos` — Repositories omitted from catalog discovery and PR indexing (such as self-sync PRs on `mh0pe/vesuvius-worklog` and unrelated projects).
+- `keywords` — Case-insensitive substrings matched against PR titles/bodies and repository descriptions to capture Vesuvius work outside `tracked_repos`.
+- `repo_aliases` — Canonical mapping for renamed repositories so historical and current PR URLs deduplicate under one project heading.
+- `[[assets]]` — Curated owned GitHub repositories (`kind = "github"`) and Hugging Face releases (`kind = "hf-model"`, `"hf-dataset"`, `"hf-space"`), merged with live public API discovery.
+- `[[manual_entries]]` — Dated standalone release entries merged into the monthly changelog alongside `[projects."owner/repo"]` role and summary metadata.
+
+## Scope & Limitations
+
+**When not to use this:**
+
+- **Rolling 3-month window only:** The rendered changelog covers only the current UTC month plus the previous two calendar months (`window_months = 3`). Older public contributions roll out of `README.md` automatically; inspect target repositories or git history for full archives.
+- **Public GitHub PRs and Hugging Face assets only:** This repository indexes public pull requests, public non-fork GitHub repositories, and public Hugging Face models/datasets/Spaces—not private experiment history, internal research ledgers, or unpublished trials.
+- **Auto-synced `README.md` commits are not scientific validation:** Hourly workflow commits record public PR status (`[open]`, `[merged]`, `[release]`) and asset metadata; they do not establish papyrological readings or scientific pass/fail evidence. Refer to [`data/equivalence_proofs_summary.json`](data/equivalence_proofs_summary.json) and each linked repository for formal equivalence proofs, benchmarks, and controls.
+- **Not a runtime CT package:** Install [`mh0pe/vesuvius-accelerators`](https://github.com/mh0pe/vesuvius-accelerators), [`mh0pe/fast-ink-maps`](https://github.com/mh0pe/fast-ink-maps), [`mh0pe/cut-and-rejoin`](https://github.com/mh0pe/cut-and-rejoin), [`mh0pe/marks-between-scans`](https://github.com/mh0pe/marks-between-scans), or [`mh0pe/vesuvius-hunt-skill`](https://github.com/mh0pe/vesuvius-hunt-skill) directly for scroll processing tools.
+
+## Contributing & Support
+
+- **Issues & bug reports:** Open an issue on the [GitHub issue tracker](https://github.com/mh0pe/vesuvius-worklog/issues) for broken links, indexing edge cases, or chart reproduction questions.
+- **Synthetic-only test & data hygiene:** Unit tests in [`tests/test_build_worklog.py`](tests/test_build_worklog.py) must use deterministic synthetic fixtures and mocked HTTP responses (`unittest.mock`) with zero live network calls. Never include private experiment records, credentials, unpublished papyrus readings, sealed scroll coordinates, raw CT volume arrays, or model weights in issues or pull requests.
+- **Marker preservation:** Keep the HTML catalog and worklog sync comment markers in `README.md` intact; edit [`worklog.toml`](worklog.toml) rather than hand-editing generated blocks.
 
 ## Attribution & License
 
-Code and scripts are MIT licensed ([`LICENSE`](LICENSE)). Scroll CT crops referenced by benchmarks come from the Vesuvius Challenge Open Data (CC BY-NC 4.0). No scroll CT arrays or model weights are committed in this repository.
+Code and scripts are MIT licensed ([`LICENSE`](LICENSE)). Scroll CT crops referenced by upstream benchmarks come from [Vesuvius Challenge Open Data](https://scrollprize.org/data) (**CC BY-NC 4.0**), and linked Hugging Face releases carry the per-asset licenses (`MIT` or `CC BY-NC 4.0`) listed in the catalog above. No scroll CT arrays or model weights are committed in this repository.
