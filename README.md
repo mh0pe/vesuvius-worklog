@@ -146,7 +146,7 @@ flowchart LR
 | [mh0pe/fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) | MIT | Blackwell B200/B300 CUDA Reader V5 + V3 ink-map renderer and on-card cutter (7.2–7.7x faster at 5 depths). |
 | [mh0pe/faster-herculex](https://github.com/mh0pe/faster-herculex) | MIT / CC BY-NC 4.0 (sample puzzles/pictures) | 1.7–2.3x faster byte-identical CPU sheet tracing and 6.0x faster incremental min-cut turn-number solver for HerculeX (10,000+ SHA-256 verified files). |
 | [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) | MIT | Local sub-voxel registration transferring traced tifxyz sheets to rebuilt vctomo-pag1000 scans (0.19 vox pooled p90 across 1,047 sites). |
-| [mh0pe/vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) | MIT | Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcounted segment reader, memory guard, and Stage-2 tile screening (formerly `mh0pe/verda-offload`). |
+| [mh0pe/vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) | MIT | Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcounted segment reader, memory guard, and Stage-2 tile screening. |
 | [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) | MIT | Agent skill for reviewing Herculaneum ink maps, log-odds evidence fusion, layered 3D export, and testing Greek letter/word hypotheses against image and language controls. |
 | [mh0pe/vesuvius-worklog](https://github.com/mh0pe/vesuvius-worklog) | MIT | Rolling 3-month public changelog, owned asset catalog, 18 research preprints, formal equivalence receipts, and upstream benchmark archive. |
 
@@ -164,7 +164,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 10:08 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 10:12 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -245,14 +245,14 @@ _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` s
 - `2026-12-28` **[release]** [Public release: local tifxyz sheet transfer across rebuilt vctomo-pag1000 scans](https://github.com/mh0pe/marks-between-scans)
 
 ### [mh0pe/vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) (First-party repository)
-_Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening (formerly `verda-offload`)._
+_Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening._
 
 - `2026-12-31` **[merged]** [#5](https://github.com/mh0pe/vesuvius-accelerators/pull/5) — feat(fields): add portable 3D field operators and fused valley-edge refinement
 - `2026-12-31` **[merged]** [#4](https://github.com/mh0pe/vesuvius-accelerators/pull/4) — docs,ci: fix README API/export drift, upgrade docs, and add CI workflow
 - `2026-12-31` **[merged]** [#3](https://github.com/mh0pe/vesuvius-accelerators/pull/3) — refactor: add shared vesuvius_core, spatial header, and promoted native kernels
 - `2026-12-31` **[merged]** [#2](https://github.com/mh0pe/vesuvius-accelerators/pull/2) — Add Vesuvius Challenge work log link to README
 - `2026-12-31` **[merged]** [#1](https://github.com/mh0pe/vesuvius-accelerators/pull/1) — Fix nearest_hash_cpu ctypes argtypes, add tile_screen.py, benchmarks, and charts
-- `2026-12-30` **[release]** [Public release: shared vesuvius_core, portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening (formerly verda-offload)](https://github.com/mh0pe/vesuvius-accelerators)
+- `2026-12-30` **[release]** [Public release: shared vesuvius_core, portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening](https://github.com/mh0pe/vesuvius-accelerators)
 
 ### [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) (First-party repository)
 _Agent skill for reviewing Herculaneum ink maps, log-odds fusion, layered 3D export, and Greek hypotheses with controls._

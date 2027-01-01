@@ -63,7 +63,7 @@ id = "mh0pe/vesuvius-accelerators"
 kind = "github"
 url = "https://github.com/mh0pe/vesuvius-accelerators"
 license = "MIT"
-summary = "Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcounted segment reader, memory guard, and Stage-2 tile screening (formerly `mh0pe/verda-offload`)."
+summary = "Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcounted segment reader, memory guard, and Stage-2 tile screening."
 
 [[assets]]
 id = "mh0pe/vesuvius-hunt-skill"
@@ -161,7 +161,7 @@ summary = "Local sub-voxel registration moving traced sheets to rebuilt `vctomo-
 [projects."mh0pe/vesuvius-accelerators"]
 title = "mh0pe/vesuvius-accelerators"
 role = "First-party repository"
-summary = "Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening (formerly `verda-offload`)."
+summary = "Shared `vesuvius_core` package, portable C/OpenMP CT kernels, descriptor-safe segment reads, memory guard, and tile screening."
 
 [projects."mh0pe/vesuvius-hunt-skill"]
 title = "mh0pe/vesuvius-hunt-skill"
@@ -205,7 +205,7 @@ kind = "release"
 [[manual_entries]]
 date = "2026-12-30"
 project = "mh0pe/vesuvius-accelerators"
-title = "Public release: shared vesuvius_core, portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening (formerly verda-offload)"
+title = "Public release: shared vesuvius_core, portable C/OpenMP CT kernels, segment reader, memory guard, and tile screening"
 url = "https://github.com/mh0pe/vesuvius-accelerators"
 kind = "release"
 

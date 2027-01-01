@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vesuvius-worklog"
+version = "2027.1.a"
+description = "Rolling 3-month public changelog, owned asset catalog, research preprints, and equivalence receipts."
+requires-python = ">=3.12"
+
+[project.entry-points."commitizen.scheme"]
+year_month_letter = "tools.cz_year_month_letter:YearMonthLetterScheme"
+
+[tool.setuptools.packages.find]
+include = ["tools*"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "2027.1.a"
+version_provider = "pep621"
+version_scheme = "year_month_letter"
+tag_format = "v$version"
+ignored_tag_formats = ["december-2026-prize", "v0.*"]
+update_changelog_on_bump = true
+annotated_tag = true

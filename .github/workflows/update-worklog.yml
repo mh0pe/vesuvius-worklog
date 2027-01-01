@@ -53,7 +53,7 @@ jobs:
           BRANCH="chore/worklog-auto-sync"
           git checkout -B "$BRANCH"
           git add README.md
-          git commit -m "chore: auto-sync Vesuvius Challenge worklog README"
+          git commit -m "chore: auto-sync Vesuvius Challenge worklog README [skip ci]"
           git push -f origin "$BRANCH"
 
           if PR_URL="$(gh pr create \
