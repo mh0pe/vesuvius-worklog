@@ -166,7 +166,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 19:06 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 20:07 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -210,7 +210,7 @@ _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`
 
 ### [aviad12g/tifxyz-doctor](https://github.com/aviad12g/tifxyz-doctor)
 
-- `2027-01-01` **[open]** [#5](https://github.com/aviad12g/tifxyz-doctor/pull/5) — Add exact UV injectivity audit, mask.png contract, and Adobe 8BIMLayr tag 37724 checks
+- `2027-01-01` **[closed]** [#5](https://github.com/aviad12g/tifxyz-doctor/pull/5) — Add exact UV injectivity audit, mask.png contract, and Adobe 8BIMLayr tag 37724 checks
 
 ### [Hugging Face (mh0pe)](https://huggingface.co/mh0pe) (First-party models & datasets)
 _Public Greek letter models and geometry/crosswalk datasets._
@@ -227,9 +227,14 @@ _1.7–2.3x faster byte-identical CPU `unroll-trace` and incremental min-cut tur
 
 - `2027-01-01` **[release]** [Public release: 1.7–2.3x faster byte-identical CPU sheet tracing and 6.0x faster turn solver for HerculeX](https://github.com/mh0pe/faster-herculex)
 
+### [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) (First-party repository)
+_Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` scans._
+
+- `2027-01-01` **[open]** [#7](https://github.com/mh0pe/marks-between-scans/pull/7) — fix: count places that are empty on the old scan apart from the new one
+
 ### [Nicodol/spiralcheck](https://github.com/Nicodol/spiralcheck)
 
-- `2027-01-01` **[open]** [#1](https://github.com/Nicodol/spiralcheck/pull/1) — Add 64^3 Zarr chunk-parentage leakage audit and paired BCPA metric
+- `2027-01-01` **[closed]** [#1](https://github.com/Nicodol/spiralcheck/pull/1) — Add 64^3 Zarr chunk-parentage leakage audit and paired BCPA metric
 
 ### [ScrollPrize/vc-delta3d](https://github.com/ScrollPrize/vc-delta3d)
 
@@ -250,7 +255,7 @@ _PyTorch/XLA compiler lowering (affects TPU transposed and backward convolutions
 ### [ScrollPrize/villa](https://github.com/ScrollPrize/villa) (Upstream contribution)
 _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
 
-- `2026-12-31` **[open]** [#3250](https://github.com/ScrollPrize/villa/pull/3250) — vesuvius: add WSM residue-aware phase unwrapping and winding/UV geometry QA
+- `2026-12-31` **[closed]** [#3250](https://github.com/ScrollPrize/villa/pull/3250) — vesuvius: add WSM residue-aware phase unwrapping and winding/UV geometry QA
 - `2026-12-31` **[open]** [#3249](https://github.com/ScrollPrize/villa/pull/3249) — vesuvius: load WSM checkpoints without running pickled code
 - `2026-12-31` **[open]** [#3246](https://github.com/ScrollPrize/villa/pull/3246) — vesuvius: chunk-group Zarr intensity sampling and use exact uint8 histogram stats
 
