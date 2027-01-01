@@ -48,7 +48,7 @@ Public asset catalog, rolling 3-month contribution changelog, formal equivalence
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 01:08 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 02:11 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -71,7 +71,7 @@ _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`
 
 - `2026-12-31` **[open]** [#3250](https://github.com/ScrollPrize/villa/pull/3250) — vesuvius: add WSM residue-aware phase unwrapping and winding/UV geometry QA
 - `2026-12-31` **[open]** [#3249](https://github.com/ScrollPrize/villa/pull/3249) — vesuvius: load WSM checkpoints with weights_only=True and mmap=True (3.68x lower peak RAM)
-- `2026-12-31` **[open]** [#3246](https://github.com/ScrollPrize/villa/pull/3246) — vesuvius: chunk-group Zarr intensity sampling and use exact uint8 histogram stats (56.8-62.9x faster)
+- `2026-12-31` **[open]** [#3246](https://github.com/ScrollPrize/villa/pull/3246) — vesuvius: chunk-group Zarr intensity sampling and use exact uint8 histogram stats
 
 ### [Hugging Face (mh0pe)](https://huggingface.co/mh0pe) (First-party models & datasets)
 _Public Greek letter models and geometry/crosswalk datasets._
