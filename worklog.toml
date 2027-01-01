@@ -9,6 +9,7 @@ tracked_repos = [
   "mh0pe/vesuvius-accelerators",
   "mh0pe/vesuvius-hunt-skill",
   "mh0pe/faster-herculex",
+  "mh0pe/awesome-project-vesuvius",
   "ScrollPrize/villa",
   "DomRusso2/reader-v5",
   "pytorch/xla",
@@ -78,6 +79,13 @@ kind = "github"
 url = "https://github.com/mh0pe/faster-herculex"
 license = "MIT / CC BY-NC 4.0 (sample puzzles/pictures)"
 summary = "1.7–2.3x faster byte-identical CPU sheet tracing and 6.0x faster incremental min-cut turn-number solver for HerculeX (10,000+ SHA-256 verified files)."
+
+[[assets]]
+id = "mh0pe/awesome-project-vesuvius"
+kind = "github"
+url = "https://github.com/mh0pe/awesome-project-vesuvius"
+license = "MIT"
+summary = "Curated Awesome list and machine-validated JSON catalog (205 public resources across 12 categories) covering Vesuvius Challenge tools, CT scan stores, Hugging Face models/datasets, formal proofs, and preprints."
 
 [[assets]]
 id = "mh0pe/vesuvius-worklog"
@@ -173,6 +181,11 @@ title = "mh0pe/faster-herculex"
 role = "First-party repository"
 summary = "1.7–2.3x faster byte-identical CPU `unroll-trace` and incremental min-cut turn-number solver patch/benchmark suite for HerculeX."
 
+[projects."mh0pe/awesome-project-vesuvius"]
+title = "mh0pe/awesome-project-vesuvius"
+role = "First-party repository"
+summary = "Curated ecosystem directory and machine-validated JSON resource catalog (205 entries) for Project Vesuvius."
+
 [projects."huggingface/mh0pe"]
 title = "Hugging Face (mh0pe)"
 url = "https://huggingface.co/mh0pe"
@@ -221,6 +234,13 @@ date = "2027-01-01"
 project = "mh0pe/faster-herculex"
 title = "Public release: 1.7–2.3x faster byte-identical CPU sheet tracing and 6.0x faster turn solver for HerculeX"
 url = "https://github.com/mh0pe/faster-herculex"
+kind = "release"
+
+[[manual_entries]]
+date = "2027-01-01"
+project = "mh0pe/awesome-project-vesuvius"
+title = "Public release: curated Project Vesuvius ecosystem list and machine-validated JSON catalog (205 resources)"
+url = "https://github.com/mh0pe/awesome-project-vesuvius"
 kind = "release"
 
 [[manual_entries]]

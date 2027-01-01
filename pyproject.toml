@@ -9,7 +9,7 @@ description = "Rolling 3-month public changelog, owned asset catalog, research p
 requires-python = ">=3.12"
 
 [project.entry-points."commitizen.scheme"]
-year_month_letter = "tools.cz_year_month_letter:YearMonthLetterScheme"
+year_month_letter_worklog = "tools.cz_year_month_letter:YearMonthLetterScheme"
 
 [tool.setuptools.packages.find]
 include = ["tools*"]
@@ -18,7 +18,7 @@ include = ["tools*"]
 name = "cz_conventional_commits"
 version = "2027.1.a"
 version_provider = "pep621"
-version_scheme = "year_month_letter"
+version_scheme = "year_month_letter_worklog"
 tag_format = "v$version"
 ignored_tag_formats = ["december-2026-prize", "v0.*"]
 update_changelog_on_bump = true

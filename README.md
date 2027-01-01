@@ -1,6 +1,6 @@
 # Vesuvius Challenge Work Log
 
-*Part of my **Vesuvius Challenge** open-source portfolio: [**vesuvius-worklog**](https://github.com/mh0pe/vesuvius-worklog) · [fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) · [vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) · [vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) · [marks-between-scans](https://github.com/mh0pe/marks-between-scans) · [cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) · [faster-herculex](https://github.com/mh0pe/faster-herculex) · [Research Preprints](https://github.com/mh0pe/vesuvius-worklog/tree/main/papers)*
+*Part of my **Vesuvius Challenge** open-source portfolio: [**vesuvius-worklog**](https://github.com/mh0pe/vesuvius-worklog) · [fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) · [vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) · [vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) · [marks-between-scans](https://github.com/mh0pe/marks-between-scans) · [cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) · [faster-herculex](https://github.com/mh0pe/faster-herculex) · [awesome-project-vesuvius](https://github.com/mh0pe/awesome-project-vesuvius) · [Research Preprints](https://github.com/mh0pe/vesuvius-worklog/tree/main/papers)*
 
 [![CI](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml)
 [![Update Worklog](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml)
@@ -10,7 +10,7 @@
 
 > **Research Preprints (18 manuscripts — Markdown, LaTeX & PDF):** Browse the full index in [`papers/README.md`](papers/README.md) ([Markdown](papers/) · [LaTeX](papers/latex/) · [PDF](papers/pdf/)) or jump to [#research-preprints](#research-preprints) below, starting with [Paper 00 — Reassessment of 1,109 methods set aside](papers/00-reassessment-of-methods-set-aside.md) ([PDF](papers/pdf/00-reassessment-of-methods-set-aside.pdf) · [TeX](papers/latex/00-reassessment-of-methods-set-aside.tex)).
 
-Central hub for [`mh0pe`](https://github.com/mh0pe)'s open-source [Vesuvius Challenge](https://scrollprize.org/) engineering and research portfolio: **7 MIT-licensed GitHub repositories**, **5 Hugging Face models & datasets**, **6 upstream pull requests**, **18 publication-cleared research preprints** (Markdown, LaTeX, and PDF), formal equivalence proof receipts, and reproducible benchmark CSVs/charts. The catalog and rolling 3-month changelog sync hourly via GitHub Actions from [`worklog.toml`](worklog.toml) and public GitHub and Hugging Face APIs.
+Central hub for [`mh0pe`](https://github.com/mh0pe)'s open-source [Vesuvius Challenge](https://scrollprize.org/) engineering and research portfolio: **8 MIT-licensed GitHub repositories**, **5 Hugging Face models & datasets**, **6 upstream pull requests**, **18 publication-cleared research preprints** (Markdown, LaTeX, and PDF), formal equivalence proof receipts, and reproducible benchmark CSVs/charts. The catalog and rolling 3-month changelog sync hourly via GitHub Actions from [`worklog.toml`](worklog.toml) and public GitHub and Hugging Face APIs.
 
 ## Ecosystem Architecture
 
@@ -142,6 +142,7 @@ flowchart LR
 
 | Repository | License | Summary |
 |---|---|---|
+| [mh0pe/awesome-project-vesuvius](https://github.com/mh0pe/awesome-project-vesuvius) | MIT | Curated Awesome list and machine-validated JSON catalog (205 public resources across 12 categories) covering Vesuvius Challenge tools, CT scan stores, Hugging Face models/datasets, formal proofs, and preprints. |
 | [mh0pe/cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) | MIT | Two-trace layer-switch cutter and joiner into larger tifxyz sheets, evaluated against ATLAS-30K. |
 | [mh0pe/fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) | MIT | Blackwell B200/B300 CUDA Reader V5 + V3 ink-map renderer and on-card cutter (7.2–7.7x faster at 5 depths). |
 | [mh0pe/faster-herculex](https://github.com/mh0pe/faster-herculex) | MIT / CC BY-NC 4.0 (sample puzzles/pictures) | 1.7–2.3x faster byte-identical CPU sheet tracing and 6.0x faster incremental min-cut turn-number solver for HerculeX (10,000+ SHA-256 verified files). |
@@ -164,7 +165,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 10:14 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 10:36 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -177,6 +178,11 @@ _3D papyrus sheet tracer (`unroll-trace`) and min-cut turn-number solver._
 _Public Greek letter models and geometry/crosswalk datasets._
 
 - `2027-01-01` **[release]** [Model release: vesuvius-b2-greek-letter-reader-finetuned (B2 on letters of rolled scrolls, blank backs called a letter 62% -> 2%, CC BY-NC 4.0)](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-finetuned)
+
+### [mh0pe/awesome-project-vesuvius](https://github.com/mh0pe/awesome-project-vesuvius) (First-party repository)
+_Curated ecosystem directory and machine-validated JSON resource catalog (205 entries) for Project Vesuvius._
+
+- `2027-01-01` **[release]** [Public release: curated Project Vesuvius ecosystem list and machine-validated JSON catalog (205 resources)](https://github.com/mh0pe/awesome-project-vesuvius)
 
 ### [mh0pe/faster-herculex](https://github.com/mh0pe/faster-herculex) (First-party repository)
 _1.7–2.3x faster byte-identical CPU `unroll-trace` and incremental min-cut turn-number solver patch/benchmark suite for HerculeX._
