@@ -136,18 +136,21 @@ flowchart LR
 | [mh0pe/vesuvius-atlas-30k-crosswalk](https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk) | Dataset | MIT | Crosswalk table linking Qualzz20's ATLAS-30K layouts to Forrest McDonald's 29,359 public prediction canvases across 36 specimens. |
 | [mh0pe/vesuvius-megasheet-geometry](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry) | Dataset | CC BY-NC 4.0 | Geometry-only flattened papyrus surface atlas across 23 Herculaneum specimens (38 archives, 3D volume coordinate mappings and support masks). |
 | [mh0pe/vesuvius-b2-greek-letter-reader](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader) | Model | CC BY-NC 4.0 | Frozen Dec 23, 2026 4-fold Greek letter recognition model (24 Greek letters + blank class, 4.82M params/checkpoint, ONNX/Safetensors). |
-| [mh0pe/vesuvius-b2-greek-letter-reader-finetuned](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-finetuned) | Model | See card | Public Hugging Face model. |
+| [mh0pe/vesuvius-b2-greek-letter-reader-finetuned](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-finetuned) | Model | CC BY-NC 4.0 | B2 taught further on 2,575 letters of rolled scrolls and on blank papyrus: a letter share of .5 or more on 2% of blank backs (original 62%), first name right on 89% of 1,076 letters of left-out scrolls (original 81%). |
 | [mh0pe/vesuvius-b2-greek-letter-reader-paired](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired) | Model | CC BY-NC 4.0 | Paired and single-view research adapters on frozen B2 features for damaged Greek letter crops (1,022 / 1,440 vs 730 / 1,440 baseline). |
 <!-- CATALOG:END -->
 
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 08:10 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 08:35 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
-_No public Vesuvius contributions recorded in this month._
+### [Hugging Face (mh0pe)](https://huggingface.co/mh0pe) (First-party models & datasets)
+_Public Greek letter models and geometry/crosswalk datasets._
+
+- `2027-01-01` **[release]** [Model release: vesuvius-b2-greek-letter-reader-finetuned (B2 on letters of rolled scrolls, blank backs called a letter 62% -> 2%, CC BY-NC 4.0)](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-finetuned)
 
 ## December 2026
 
