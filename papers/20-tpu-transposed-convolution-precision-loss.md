@@ -2,6 +2,8 @@
 
 *Research preprint · 31 December 2026 · Not peer reviewed · Prepared with AI agents under author direction*
 
+*Formats: **Markdown** · [LaTeX](latex/20-tpu-transposed-convolution-precision-loss.tex) · [PDF](pdf/20-tpu-transposed-convolution-precision-loss.pdf)*
+
 > **Public Preprint Scope Note:** This public preprint reports the single-layer transposed-convolution precision experiments (with no scroll data), the root-cause analysis in `torch_xla/csrc/convolution.cpp` (reported upstream in [`pytorch/xla#9779`](https://github.com/pytorch/xla/pull/9779)), the 64-bit reference and StableHLO gradient-lowering verification, the independent 64-operation DRUNet denoiser evaluation, and the `PHerc. 172` voxel-classification test. One whole-network subsection evaluated on embargoed crops has been omitted from this public preprint pending organizer publication clearance through 25 June 2027.
 
 ## Abstract

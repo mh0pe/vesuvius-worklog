@@ -2,6 +2,8 @@
 
 *Preprint · Madison Steiner (`mh0pe`) · 31 December 2026 · Not peer reviewed · Prepared with AI agents under author direction*
 
+*Formats: **Markdown** · [LaTeX](latex/00-reassessment-of-methods-set-aside.tex) · [PDF](pdf/00-reassessment-of-methods-set-aside.pdf)*
+
 ## Abstract
 
 A method set aside after an experiment may have failed its intended task, a narrower test or a test that could not answer the question. We audited 1,109 approaches set aside in one program for virtual unrolling and ink detection in carbonized Herculaneum papyri between August and December 2026. Artificial intelligence assistants classified each decision, graded its evidence and traced later changes in code, results and project decisions. Of 540 entries classified as tested failures, 97 had strong negative evidence. At the 28 December cutoff, 250 entries lacked a verdict. Later records reversed 94 dismissals in whole or in part and required corrections to 183 others without reversing their verdicts. We retained those counts and conducted follow-up experiments. On 22 blocks of PHerc. 343P the bad-link rate of 1.87% exceeded a registered ceiling of 1.50%. A search for sheet switches found 18 of 213 events. Among 90 events that fit the diagnostic window, it found 13, whereas the same detector flagged 81 when given the crossing locations. An ink detector placed 76.75% of its points within transplanted stroke outlines and 77.15% within identical outlines filled with apparently bare tissue. Both results show how a test can supply information that the method must discover in use. The register represents one research program and cannot estimate the field’s overall success rate.

@@ -1,0 +1,469 @@
+% Generated deterministically from Markdown by scripts/build_preprints.py.
+% Compile twice with: xelatex -interaction=nonstopmode -halt-on-error <file>.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\definecolor{notebg}{RGB}{244,246,249}
+\definecolor{noteborder}{RGB}{100,120,145}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{topsep=3pt,itemsep=2pt,parsep=1pt}
+\hypersetup{
+  pdfauthor={Madison Steiner (mh0pe)},
+  pdftitle={Repeatability of blinded vision-model judgments of papyrus sheet continuity in computed tomography}
+}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Repeatability of blinded vision-model judgments of papyrus sheet continuity in computed tomography}\par\vspace{6pt}
+{\normalsize Madison Steiner (\texttt{mh0pe})}\par\vspace{3pt}
+{\small\textit{Research preprint · 1 January 2027 · Not peer reviewed · Prepared with AI agents under author direction}}
+\end{center}
+\vspace{4pt}
+
+\noindent\fcolorbox{noteborder}{notebg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Public Preprint Scope Note:} This public preprint reports the three historical blinded sheet-continuity rounds (Test A), the fixed-image repeat evaluation with \texttt{Qwen2.5-VL-3B-Instruct} and \texttt{SmolVLM2-2.2B-Instruct} across all \texttt{305} round-2 pages (\texttt{Complete}), the paired tile-versus-contact-sheet presentation check, Tests B–D, the \texttt{PHerc. 172} full-resolution review record, and the six-reader survey. Four planned checks remain incomplete: matched known-right and known-wrong control screening from an embargoed scroll remains incomplete and below the proposed panel size (\texttt{Partial}, underlying results omitted pending clearance); transfer of the original round-1 plates timed out, so the paired presentation test reused round-2 pages with matched seeds (\texttt{Partial}, coupling draws and lowering pixel budget per window); three independent experienced human tracers have not yet assessed rounds 1 and 2 (\texttt{Blocked}); and at least \texttt{40} independently papyrologist-read letters at matched locations were unavailable to repeat Test C (\texttt{Blocked}). One embargoed-scroll subsection from the internal manuscript (former Section 4.7, Test E) has been omitted pending organizer publication clearance through 25 June 2027.
+}}\par\vspace{6pt}
+
+\begin{abstract}\noindent
+Can vision models identify when a trace through computed tomography of a rolled papyrus crosses to another sheet? In three historical blinded rounds on two Herculaneum rolls, readers detected all 68 planted switches. Among 40 real traces assessed in the first two rounds, 20 judgments changed (50\% agreement, 95\% interval 35–65\%, kappa 0.27). A lead of eight “same sheet” verdicts to two for one tracing program became a tie at two. Image presentation, controls and readers changed together. We therefore repeated the second round using its 305 original pages, presenting each of 60 items twice to each of two named model families. With separate sampling seeds, Qwen2.5-VL repeated 11 of 40 judgments on real traces and SmolVLM2 repeated 14 of 39 evaluable judgments. The four passes identified between two and nine of the 20 planted switches. In a separate comparison with matched sampling seeds, Qwen gave the same response for 19 of 20 traces shown as separate pages and as a contact sheet. These procedures reduced image resolution. Neither the historical nor the new panel included independently verified correct traces. The false rejection rate therefore remains unknown, and the historical control performance cannot be assumed for another reader.
+
+\par\vspace{6pt}\noindent \textbf{Keywords} · visual assessment, inter-rater agreement, false rejection, papyrus, computed tomography
+\end{abstract}
+
+\section*{1. Introduction}
+
+The Herculaneum papyri are carbonized rolls examined with X-ray computed tomography (CT). A traced sheet is flattened and searched for ink. A published complete reading required close agreement between trace and sheet, stable letterforms across renderings and independent papyrological assessment [1]. A trace may switch to an adjacent sheet, motivating calls for more reliable evaluation [2].
+
+Checking a trace by eye in raw CT is slow, so it is tempting to hand it to vision-language models. How well such models judge, and whether they repeat themselves, are active questions [3, 4, 5]. An old point about diagnostic tests also applies: a test tried only on clear-cut cases looks better than it is [6]. The nearest published task is in brain mapping, where models judge whether traced pieces of a neuron belong together [7, 8].
+
+Blind artificial intelligence (AI) judges are already used on ink maps of the scrolls. One public tool mixes the picture under test with known lines, unwritten faces and shuffled copies. It called 11 of 11 prize lines with 1 and 0 false calls on 72 unwritten faces, but one line got 200 of 200 votes on one account and 72 of 200 on another [9]. In a second campaign, unanimous votes of three blind AI reviewers did not predict legibility [10]. A third author's blind viewing protocol was fooled by decoys that kept strokes in rows [11].
+
+We examined whether detection of planted sheet switches predicted reproducibility of judgments on real traces. Separate tests of identical images and reference letters address repeatability and sensitivity under different tasks.
+
+\section*{2. Data}
+
+\textbf{Definitions.} A \textit{turn} is one winding of a roll. A \textit{trace} is a surface generated by a tracing algorithm, called a \textit{follower}, using a model prediction of the papyrus surface. A \textit{switch} occurs when the trace crosses onto a different sheet. The \textit{back} is the face ordinarily expected to be unwritten. An \textit{ink map} shows predicted ink on the flattened trace. A \textit{reader} is a fresh vision-model session given images and instructions. \textit{Known-wrong} and \textit{known-right} denote control items with a reference answer established before review.
+
+\textbf{Table 1. The reader tests}
+
+{
+\scriptsize
+\sloppy
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1072\textwidth}>{\raggedright\arraybackslash}p{0.1557\textwidth}>{\raggedright\arraybackslash}p{0.1557\textwidth}>{\raggedright\arraybackslash}p{0.1102\textwidth}>{\raggedright\arraybackslash}p{0.0706\textwidth}>{\raggedright\arraybackslash}p{0.1449\textwidth}>{\raggedright\arraybackslash}p{0.1557\textwidth}}
+\toprule
+\textbf{Test} & \textbf{Question} & \textbf{Scan} & \textbf{Items} & \textbf{Readers} & \textbf{Known-wrong} & \textbf{Known-right} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test} & \textbf{Question} & \textbf{Scan} & \textbf{Items} & \textbf{Readers} & \textbf{Known-wrong} & \textbf{Known-right} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+A. Sheets, rounds 1, 2, 3 & does the trace stay on one sheet? & PHerc. 841 (9.366 µm, 113 keV), PHerc. 814 (9.362 µm, 113 keV) & 78, 60, 20 & 12, 16, 4 & 38, 20, 10 & \textbf{0} \\
+B. Two-scan match & do two scans show the same structure here? & several scrolls, 1.1 to 9.4 µm †, windows of 0.69 mm & 809 windows, three passes & 9 & 54 † & 0 \\
+C. Letters in raw CT & which letter is here? & PHerc. 172, 7.91 µm & 1,032 places, 3 looks each & 33 & 44 blanks, 128 places on another sheet & 84 known letters \\
+C, repeated & the same & PHerc. 343, 8.64 µm & 190 places, 3 looks each & 24 & 19 blanks, 80 places off the sheet & 11 known letters \\
+C, repeated & the same & PHerc. 9B, 2.4 µm, inside a set of 517 places & 13 places, 3 looks each & 27 for the set & 22 places in outer layers & 12 letters that others had read (13 views) \\
+D. Letters on ink maps & which letter, or none? & ink maps of 29 scrolls and fragments & 97 crops with their backs & 2 & 97 backs & 0 \\
+\end{longtable}
+}
+
+† Rests on a project report; the raw table wasn't available to us. All other figures were read or recounted in raw records.
+
+Test A judges 40 real traces: 20 places, 12 on PHerc. 841 and 8 on 814, each traced by the project's old and new follower. The new one's settings were chosen on PHerc. 139 and checked on 139, 814 and 841. No reader was tuned or taught. The records do not name the model behind the readers of test A. Those of B belong to one model family. For C, the pilot's scoring program names two Anthropic models; the main run's answer file names none.
+
+The known letters of PHerc. 172 come from a public draft transcription by N. A. Bodill (2024), not peer reviewed: 37 certain, 41 dotted (uncertain) and 6 only drawn. Those of PHerc. 343 come from its published prize text, those of 9B from two lines that others had read in ink maps. In D one item on a scroll the project keeps sealed is left out, and 24 of the 97 lie on scrolls handled as protected, for which we give counts only.
+
+\section*{3. Methods}
+
+\textbf{Test A.} For each place a program cut five sections through the raw scan: up to three along paths to where the two traces differ, one straight and one across it. The trace was drawn as a coloured line. Labels were random, and scroll, method and control status were hidden. Readers could only view pictures. They answered \textit{same sheet}, \textit{switched}, \textit{gap or tear}, \textit{ambiguous} or \textit{unassessable}, with a confidence and a reason. One clear jump in any of the five sections makes a trace \textit{switched}.
+
+Hashes of the key and the pictures were committed before reading, and hashes of the verdicts before decoding. We checked this order in the commit times of all three rounds, 05:56 to 07:37 UTC on 27 December 2026. The verdict classes were fixed before round 1. No mark for agreement between rounds was set.
+
+\textbf{Table 2. What changed between the rounds}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1518\textwidth}>{\raggedright\arraybackslash}p{0.2793\textwidth}>{\raggedright\arraybackslash}p{0.2793\textwidth}>{\raggedright\arraybackslash}p{0.2296\textwidth}}
+\toprule
+\textbf{} & \textbf{Round 1} & \textbf{Round 2} & \textbf{Round 3} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{Round 1} & \textbf{Round 2} & \textbf{Round 3} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Real traces & 40 & the same 40 & 10 of them (5 places) \\
+Pictures & one plate at 1x & tiles at 2x, 305 pages & tiles at 2x, 92 pages \\
+Known-wrong traces & cut flat across sheets & follow the neighbouring sheet, checked against the raw CT & the same, with a repaired search \\
+Readers & 12, fresh; one saw six new-follower traces and nothing else & 16, fresh, balanced & 4, fresh \\
+\end{longtable}
+}
+
+Round 2 was ordered at 06:04 UTC, one minute after the first six places of round 1 had been decoded, because the flat controls were too easy and one reader had seen all six new-follower traces. Round 3 was ordered after both. So these changes followed numbers already seen. Earlier rounds were kept.
+
+\textbf{Repeat with fixed images.} Each of two models read all 60 items from round 2 twice, with a different shuffle and sampling seed in each pass. Each call presented the original pages in order with no earlier conversation, tracing method or reference answer. We asked for a single label indicating same sheet, switched, gap or tear, ambiguous or impossible to assess. We counted only a switch as detection and treated a missing initial label as missing. Responses were saved before we joined them to control status. We calculated raw agreement and unweighted Cohen’s kappa for jointly classified items. The two tracers share starting locations, so we report descriptive counts separately for the 40 traces and 20 controls.
+
+On a Tesla T4 we used Qwen2.5-VL-3B-Instruct with an image area limit of 153,664 pixels per page and SmolVLM2-2.2B-Instruct with a maximum edge of 384 pixels. Decoding used temperature 0.7 and nucleus probability 0.95. Qwen required a single-precision visual encoder and the smaller image budget after two incomplete starts with invalid sampling probabilities and insufficient device memory. We excluded both attempts before examining answers.
+
+\textbf{Display comparison.} We selected one real trace at each of 20 starts, balancing the two followers within each roll. For each trace we showed Qwen either the separate round 2 pages or all the same pages on one contact sheet. We randomly interleaved the 40 trials and used the same sampling seed within each pair. Transfer of the original round 1 plates timed out. The contact sheet preserves the round 2 windows and changes both the context and the pixel budget per window.
+
+\textbf{Other tests.} In B, readers graded pairs of windows \textit{shared}, \textit{uncertain} or \textit{different} and gave a code for the shape they saw; 54 items were hidden repeats, and other pictures turned out to be pixel-identical. In C every place was shown to three readers, as the same crop on different sheets. They had to rank five letters even when they saw none, and to mark how sure they were from 0 (no letter) to 3. In D two readers named each crop and its back separately.
+
+\textbf{Later review of ink maps.} On PHerc. 172 blind readers first saw the entire permitted chart, then overlapping full-resolution sections with matching front, reverse, available depth and support views. They recorded initial judgments before seeing prior proposals, and repeated views of the same papyrus counted once. Smaller crops were retained for disputed marks. This was a separate review task from judging traces in test A.
+
+\textbf{Automated reference based on numbered turns.} A program compared traces with published surfaces whose turns are numbered. It calls a trace switched when one connected piece of 10 mm\textsuperscript{2} or more lies on another turn, and stayed when there is none and 70\% of the area can be judged. The rule was committed before the test starts were drawn.
+
+\textbf{Statistical analysis.} Kappa quantifies categorical agreement beyond that expected from the marginal distributions. We resampled the 20 locations in test A 10,000 times, keeping both traces from a location together. Unless otherwise specified, other intervals are exact binomial 95\% intervals. Paired tests and chance baselines for test C were calculated retrospectively.
+
+\section*{4. Results}
+
+\subsection*{4.1 Detection of planted tracing errors}
+
+\textbf{Table 3. Known-wrong and real traces in test A}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3616\textwidth}>{\raggedright\arraybackslash}p{0.1156\textwidth}>{\raggedright\arraybackslash}p{0.1156\textwidth}>{\raggedright\arraybackslash}p{0.1156\textwidth}>{\raggedright\arraybackslash}p{0.2316\textwidth}}
+\toprule
+\textbf{} & \textbf{Round 1} & \textbf{Round 2} & \textbf{Round 3} & \textbf{All} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{} & \textbf{Round 1} & \textbf{Round 2} & \textbf{Round 3} & \textbf{All} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Known-wrong called "switched" & 38 of 38 & 20 of 20 & 10 of 10 & 68 of 68 (95 to 100\%) \\
+of these with high confidence & 37 & 20 & 10 & 67 of 68 \\
+Real traces judged with high confidence & 9 of 40 & 19 of 40 & 1 of 10 & 29 of 90 \\
+\end{longtable}
+}
+
+The 68 controls came from the same 20 locations. The binomial interval consequently understates uncertainty across locations. Readers expressed high confidence much more often for the known errors than for real traces.
+
+Calling every trace “switched” would also detect all 68 planted errors. Estimating the corresponding false rejection rate requires controls known to stay on the correct sheet.
+
+\subsection*{4.2 Agreement between review rounds on real traces}
+
+\textbf{Table 4. Verdicts on the 40 real traces, old and new follower (20 each)}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\textwidth}>{\raggedright\arraybackslash}p{0.1880\textwidth}>{\raggedright\arraybackslash}p{0.1880\textwidth}>{\raggedright\arraybackslash}p{0.1880\textwidth}>{\raggedright\arraybackslash}p{0.1880\textwidth}}
+\toprule
+\textbf{Verdict} & \textbf{Old, round 1} & \textbf{Old, round 2} & \textbf{New, round 1} & \textbf{New, round 2} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Verdict} & \textbf{Old, round 1} & \textbf{Old, round 2} & \textbf{New, round 1} & \textbf{New, round 2} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Same sheet & 2 & 2 & \textbf{8} & \textbf{2} \\
+Switched & 9 & 14 & 6 & 12 \\
+Gap or tear & 3 & 4 & 4 & 5 \\
+Ambiguous & 6 & 0 & 1 & 1 \\
+Unassessable & 0 & 0 & 1 & 0 \\
+\end{longtable}
+}
+
+\textbf{Table 5. Agreement between rounds, same traces}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1112\textwidth}>{\raggedright\arraybackslash}p{0.2368\textwidth}>{\raggedright\arraybackslash}p{0.2107\textwidth}>{\raggedright\arraybackslash}p{0.2940\textwidth}>{\raggedright\arraybackslash}p{0.0873\textwidth}}
+\toprule
+\textbf{Rounds} & \textbf{Same verdict of five} & \textbf{Kappa (95\%)} & \textbf{Same on "same sheet or not"} & \textbf{Kappa} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Rounds} & \textbf{Same verdict of five} & \textbf{Kappa (95\%)} & \textbf{Same on "same sheet or not"} & \textbf{Kappa} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 and 2 & 20 of 40 (35 to 65\%) & .27 (.04 to .48) & 32 of 40 & .33 \\
+2 and 3 & 5 of 10 (10 to 90\%) & .22 (-.25 to .81) & 9 of 10 & .00 \\
+1 and 3 & 4 of 10 (0 to 80\%) & .17 (-.39 to .71) & 7 of 10 & -.15 \\
+\end{longtable}
+}
+
+Of ten "same sheet" verdicts in round 1, three stood in round 2. Rounds 2 and 3 come closest to a plain repeat: same drawing method, slightly different page windows, fresh readers. Half of the ten verdicts changed again, but five places settle little.
+
+The estimated advantage of the new tracing algorithm depended on the review round. In round 1 the new follower was judged better at six places and the old one at none (exact p = .03). In round 2 it was one place each. The apparent gain in round 1 therefore did not persist despite correct detection of all 38 controls in that round.
+
+\textbf{Table 5a. Repeated classifications with the same page files}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1026\textwidth}>{\raggedleft\arraybackslash}p{0.1690\textwidth}>{\raggedleft\arraybackslash}p{0.1099\textwidth}>{\raggedleft\arraybackslash}p{0.1566\textwidth}>{\raggedleft\arraybackslash}p{0.1810\textwidth}>{\raggedleft\arraybackslash}p{0.1810\textwidth}}
+\toprule
+\textbf{Reader} & \textbf{Real traces agreeing} & \textbf{Kappa, real} & \textbf{All items agreeing} & \textbf{Switches found, pass 1} & \textbf{Switches found, pass 2} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Reader} & \textbf{Real traces agreeing} & \textbf{Kappa, real} & \textbf{All items agreeing} & \textbf{Switches found, pass 1} & \textbf{Switches found, pass 2} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Qwen2.5-VL & 11/40 & −0.06 & 13/60 & 2/20 & 9/20 \\
+SmolVLM2 & 14/39 & 0.09 & 18/59 & 5/20 & 2/20 \\
+\end{longtable}
+}
+
+One SmolVLM2 response lacked a label, leaving 239 valid responses in 240 attempts. Comparing families on real traces, the first passes agreed on 10/39 and the second on 10/40. The original readers identified all 20 planted switches in this round. With the new procedure, agreement on real traces was close to that expected from the marginal frequencies.
+
+\textbf{Paired presentation.} With seeds held fixed, Qwen repeated 19/20 labels (kappa 0.91). Twelve pairs were classified as the same sheet, three as switched, three as a gap or tear and one as impossible to assess. One changed from the same sheet on separate pages to switched on the contact sheet. Matching seeds couples the two draws. Contrasting this result with the independent-seed repeats cannot isolate the effect of layout.
+
+\subsection*{4.3 Direction of changes in verdicts}
+
+From round 1 to round 2, 14 traces gained the verdict "switched" and 3 lost it (exact p = .013); 7 lost "same sheet" and 1 gained it (p = .07). These tests treat the 40 traces as independent; by place, 10 moved towards "switched" and 2 away (p = .04). None of the eight ambiguous or unassessable verdicts was repeated. Among the 31 traces with a definite verdict in both rounds, 20 agreed (kappa .41).
+
+Larger tiles may have shown jumps that the small plate hid. The reader who saw only new-follower traces in round 1 gave three of the eight "same sheet" verdicts. Readers may also differ by themselves. The design cannot separate these causes. It shows that the answer depended on something other than the trace.
+
+Confidence was associated with repeatability in this sample. Eight of nine high-confidence verdicts in round 1 persisted, all "switched", against 12 of 31 at medium confidence (p = .02).
+
+\subsection*{4.4 Agreement for identical image crops}
+
+\textbf{Table 6. Repeats on pixel-identical pictures, other tasks}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2944\textwidth}>{\raggedright\arraybackslash}p{0.1535\textwidth}>{\raggedright\arraybackslash}p{0.2894\textwidth}>{\raggedright\arraybackslash}p{0.2027\textwidth}}
+\toprule
+\textbf{Task and pair} & \textbf{Pairs} & \textbf{Same answer} & \textbf{Kappa (95\%)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Task and pair} & \textbf{Pairs} & \textbf{Same answer} & \textbf{Kappa (95\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+B, one session, hidden repeat & 54 & 51 (94\%, 85 to 99) & .87 (.71 to 1) \\
+B, one session, one picture under two names & 52 & 52 (100\%, 93 to 100) & 1 \\
+B, two sessions in one pass & 92 & 87 (95\%, 88 to 98) & .75 (.49 to .94) \\
+B, two sessions in different passes & 2,427 & 2,130 (88\%, 86 to 89) & not stored \\
+B, the same four rows, shape code & 54, 52, 92, 2,427 & 49 (91\%), 51 (98\%), 78 (85\%), 1,742 (72\%) & .89, .97, .80, not stored \\
+C, two readers, sees a letter or not & 3,096 & 2,762 (89\%) & .77 \\
+C, two readers, first letter named & 3,096 & 1,079 (35\%) & .30 \\
+\end{longtable}
+}
+
+In each pair the crop was identical, although adjacent material on the presentation sheet could differ. Shared images and reader sessions make the intervals narrower than intervals based on independent samples. Test B used three grades and test C up to 24 letter identities, so their agreement estimates are task-specific. The more detailed judgments repeated less often.
+
+Steady answers were not evidence of the thing asked. In B all three passes called 541 windows shared, and only 137 of them (25\%) matched better than every usable shifted copy of the same window †. Yet the known-wrong items looked good here too: of 54 swapped partners 50 were called different, 3 uncertain and 1 shared †.
+
+\subsection*{4.5 A test that included known letters}
+
+\textbf{Table 7. Test C on PHerc. 172, three looks per place}
+
+{
+\scriptsize
+\sloppy
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1687\textwidth}>{\raggedright\arraybackslash}p{0.0488\textwidth}>{\raggedright\arraybackslash}p{0.1371\textwidth}>{\raggedright\arraybackslash}p{0.1464\textwidth}>{\raggedright\arraybackslash}p{0.1687\textwidth}>{\raggedright\arraybackslash}p{0.0488\textwidth}>{\raggedright\arraybackslash}p{0.1815\textwidth}}
+\toprule
+\textbf{Places} & \textbf{n} & \textbf{Right letter first} & \textbf{Right letter among five} & \textbf{Chance, first and among five} & \textbf{p} & \textbf{At least a possible letter seen} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Places} & \textbf{n} & \textbf{Right letter first} & \textbf{Right letter among five} & \textbf{Chance, first and among five} & \textbf{p} & \textbf{At least a possible letter seen} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Known, certain & 37 & 19 of 111 looks (17\%) & 46 (41\%) & 7\%, 28\% & <.01 & 30\% \\
+Known, dotted & 41 & 7 of 123 (6\%) & 45 (37\%) & 6\%, 27\% & .2 & 23\% \\
+Known, only drawn & 6 & 0 of 18 & 3 (17\%) & 6\%, 25\% & .8 & 0\% \\
+Same strings two sheets away & 128 & 33 of 384 (9\%) & 115 (30\%) & 7\%, 26\% & .1 & 15\% \\
+Blanks & 44 & none asked & none asked &  &  & 8\% \\
+\end{longtable}
+}
+
+Chance gives the same letters to other places drawn by lot; p uses the mean reciprocal rank over 20,000 draws (.004 to .008 for certain letters, by the places drawn from). The other 776 places carry letters proposed by the project itself, reported elsewhere.
+
+Readers do better than chance on certain letters and not measurably on dotted ones. Their first answer misses a certain letter 83\% of the time, and in 78 of the 111 looks they reported seeing none.
+
+\textbf{Table 8. Known letters on three scrolls}
+
+{
+\scriptsize
+\sloppy
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1190\textwidth}>{\raggedright\arraybackslash}p{0.1922\textwidth}>{\raggedright\arraybackslash}p{0.1003\textwidth}>{\raggedright\arraybackslash}p{0.1144\textwidth}>{\raggedright\arraybackslash}p{0.1365\textwidth}>{\raggedright\arraybackslash}p{0.1573\textwidth}>{\raggedright\arraybackslash}p{0.0803\textwidth}}
+\toprule
+\textbf{Scroll and raw scan} & \textbf{Known letters} & \textbf{Places} & \textbf{Right letter first} & \textbf{Right letter among five} & \textbf{Chance, first and among five} & \textbf{p} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Scroll and raw scan} & \textbf{Known letters} & \textbf{Places} & \textbf{Right letter first} & \textbf{Right letter among five} & \textbf{Chance, first and among five} & \textbf{p} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+PHerc. 172, 7.91 µm & certain, draft transcription & 37 & 19 of 111 (17\%) & 46 (41\%) & 7\%, 28\% & <.01 \\
+PHerc. 9B, 2.4 µm & two lines others had read in ink maps & 13 (12 letters) & 7 of 39 (18\%) & 18 (46\%) & 5\%, 23\% & .005 to .02 \\
+PHerc. 343, 8.64 µm & published prize text & 11 & 2 of 33 (6\%) & 6 (18\%) & 5\%, 25\% & .6 \\
+\end{longtable}
+}
+
+The same test on other scans (Table 8) can fail outright: on PHerc. 343 readers did no better than chance. A judge that passes known-right items on one scan hasn't passed them on the next.
+
+The known-right items limited what the test on PHerc. 172 may say. Its rule, fixed beforehand, asked that half of known six-letter runs be detected at the .05 level; 39\% were †. So the test may not call a proposed word unsupported. The rule also said to stop there. An amendment, written after the numbers were seen, let the work go on for supporting verdicts only †.
+
+\subsection*{4.6 Dependence of the blank-back result on the scoring rule}
+
+In D both readers gave the same first answer on 94 of 97 crops (kappa .91). Of these, 77 are "no letter". Where at least one reader named a letter, 17 of 20 agreed.
+
+By the project's rule both readers rejected 97 of 97 backs. That rule also counts a back as rejected if a reader names a letter, as long as it differs from the one proposed for the front. Counting only "no letter", both rejected 88 of 97 (91\%, 83 to 96). At nine backs at least one reader named a letter, and at six both named the same one, against 17 fronts.
+
+\subsection*{4.7 What a record of the pictures can establish}
+
+The later PHerc. 172 review accounted for all 113 approved full-resolution sections on 52 charts. It recorded which native pixels and which controls the readers could see. In a search over 505 overlapping windows with at least three positions, one observed ordering of six marks ranked first among 720 permutations. Only two depth planes were archived, too few for the specified five-depth letter rule. That rank is exploratory.
+
+The locked answers and record of displayed sections make it possible to tell which judgments preceded the proposals and which used a larger field of view. They supply neither a correct trace nor a verdict on any of the 40 real traces in Table 2. Estimating the false rejection rate requires a blinded panel that mixes independently confirmed correct traces with known errors.
+
+\subsection*{4.8 Shared views in a subsequent six-reader survey}
+
+A later survey used six AI sessions with the same model configuration. For each of PHerc. 211 and 800, one session reviewed the full set and two others examined possible row continuations and competing explanations. Initial responses were recorded before the reviewers exchanged methods. The reports describe 13 and 28 distinct source views, respectively. Reviewers shared overview images, and some detail images repeated the same surface.
+
+The three reviewers on PHerc. 211 recorded 70, 67 and 75 probes, of which 24, 19 and 10 contained a proposed letter. The corresponding counts on PHerc. 800 were 39, 68 and 83 probes with 11, zero and six proposals. The 70 nonempty fields among 402 probes include alternatives and repeated locations. A reviewer could therefore produce more entries by dividing a form into several parts. Without one registered item per site and a reference answer, these counts do not support a proportion correct or an agreement coefficient. This survey cannot replace a second model family on the original 60 items.
+
+We used the aggregate reported counts; the original views, report files, and individual responses are retained offline rather than redistributed here.
+
+\section*{5. Negative results and sources of error}
+
+\begin{itemize}
+  \item \textbf{Round 1 controls} ran flat across curved sheets. They are obvious errors, not credible sheet changes. One real trace could not be judged on a plate 3,720 voxels wide.
+  \item \textbf{Round 2 controls.} Only 20 of 40 candidates passed the check against raw CT; the search had often hopped to the second neighbour. Five places had no control until round 3.
+  \item \textbf{The follower's gain in round 1} is withdrawn.
+  \item \textbf{A key at the same places} is too weak. PHerc. 841 and 814 have one published sheet at each place and no numbered neighbours. By that key 7 of 40 traces, drawn again from the same starts, stayed. Readers had called three of the seven "same sheet" in round 1 and two in round 2. So they may have rejected good traces, but the stricter form of the judge could not decide 21 of the 40.
+  \item \textbf{A larger blind review with known-right items} was stopped on 27 December with no item judged. Test C came from its successor.
+\end{itemize}
+
+\section*{6. Limitations}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item[1.] \textbf{No known-right trace in test A.} We can't say how often these readers reject a correct trace, nor how accurate they are.
+  \item[2.] \textbf{Historical comparisons.} Pictures, controls and readers changed together. The two named models received reduced images and a shorter response format. Their repeatability depends on the decoding procedure.
+  \item[3.] \textbf{Small.} Test A has 20 places on two scrolls scanned at one energy, and wasn't tried on a third. Tests B to D ask other questions.
+  \item[4.] \textbf{Unknown model.} The records of the three historical rounds omit the models and exact instructions. Checkpoints and prompts are preserved for both follow-ups.
+  \item[5.] \textbf{One maker.} Agreement between sessions of one model family is weak evidence, since models tend to share their errors [12, 13].
+  \item[6.] \textbf{No person read these pictures,} and the letters behind Tables 7 and 8 are few.
+  \item[7.] \textbf{Late analysis.} The tests in 4.2, 4.3 and Tables 7 and 8 were chosen after the results were known.
+  \item[8.] \textbf{Omitted embargoed-scroll subsection.} One subsection from the internal manuscript (former Test E) is omitted pending organizer publication clearance through 25 June 2027. The main result in Test A does not rest on it.
+\end{enumerate}
+
+Papyrological confirmation remains unavailable for the model-generated readings.
+
+\section*{7. Discussion}
+
+Whether model judges repeat themselves has been studied before [4, 5, 14], and one paper separates repeating from being right [15], which is our point in 4.4. Two others study what a change of scale, context or image tiling does to a model's answer [16, 17]; our rounds 1 and 2 are an accidental and uncontrolled case of that. Work on simple drawings asks whether models see when two lines touch [18], which is close to what a sheet change looks like. The brain mapping studies ask the nearest question and count both errors: models joined split pieces well above chance but struggled to find wrong mergers [7], and most were at chance without examples [8].
+
+Public work on the scrolls agrees in part. Steady judges on ink maps [9] fit Table 6; unanimous votes that did not predict legibility [10] fit 4.4. For turn numbers, one tool's own consistency score was .670 where agreement with the truth was .050 [19]. Kappa can be low where agreement is high [20], so we give D by category.
+
+In a literature check of 27 December 2026 we found no earlier report, for raw CT of papyri, of controls that pass repeatedly beside a measurement that does not repeat.
+
+\section*{8. Conclusions}
+
+The historical readers detected all 68 planted tracing errors, but only 20 of 40 verdicts on real traces agreed across the first two rounds. On fixed pages, both named models frequently changed their judgments across random seeds and missed most planted switches. Changes in image presentation, controls and readers prevent attribution of the disagreement to a single cause. None of the tracing rounds included verified correct traces, leaving the false rejection rate unidentified. A blinded panel containing both independently confirmed traces and credible wrong-layer switches, shown unchanged on repeat assessment, would separate classification accuracy from repeatability.
+
+\section*{9. Contributions and acknowledgements}
+
+\begin{itemize}
+  \item An outside operator agent ran Test A. Other AI agents made the followers, the other tests, the keyed judge, the fixed-image repeats, and this manuscript. All worked under the direction of the project lead.
+  \item Scans, surface predictions, numbered and hand-made meshes, and public ink maps: Vesuvius Challenge open data (\textbf{CC BY-NC 4.0}) [21], with mandatory citation of \textbf{EduceLab-Scrolls} (Parsons et al. 2023, \texttt{arXiv:2304.02084}) [22].
+  \item Known letters of \texttt{PHerc. 172}: public draft transcription by N. A. Bodill (2024).
+  \item Ink maps in D: Reader V3 (MIT) and Reader V5 (weights \textbf{CC BY-NC 4.0}) by D. Russo.
+\end{itemize}
+
+\section*{10. Data and code availability}
+
+\textbf{Public code, models, and datasets:}
+
+\begin{itemize}
+  \item Blinded review protocol and visual-check workflow: \href{https://github.com/mh0pe/vesuvius-hunt-skill}{mh0pe/vesuvius-hunt-skill} (MIT).
+  \item Surface tracing and cut-and-rejoin geometry utilities: \href{https://github.com/mh0pe/cut-and-rejoin}{mh0pe/cut-and-rejoin} (MIT).
+  \item Public changelog and preprint archive: \href{https://github.com/mh0pe/vesuvius-worklog}{mh0pe/vesuvius-worklog} (MIT).
+  \item Underlying CT scans, surface predictions, meshes, and public ink volumes: \href{https://registry.opendata.aws/vesuvius-challenge-herculaneum-scrolls/}{Vesuvius Challenge Open Data} [21] (\textbf{CC BY-NC 4.0}).
+\end{itemize}
+
+\textbf{Limitations on redistributed artifacts:} Raw page bundles (including the \texttt{259,596,665}-byte answer-free archive of the \texttt{60} round-2 Test A items, whose SHA-256 digest matches the pre-decoding record), model-prompt/response dumps, Test B–D tables, keyed-judge code, \texttt{PHerc. 172} visual-review records, and coordinates/readings on unread scrolls are retained offline rather than redistributed here. Reader V5 maps carry \textbf{CC BY-NC 4.0} terms. One embargoed-scroll subsection from the internal manuscript (former Section 4.7, Test E) is omitted pending organizer publication clearance through 25 June 2027.
+
+\textbf{Data attribution \& license:} Scroll-derived data, statistics, and measurements follow the \href{https://scrollprize.org/data}{Vesuvius Challenge Open Data} terms (\textbf{CC BY-NC 4.0}), with mandatory citation of \textbf{EduceLab-Scrolls} (Parsons et al. 2023, \texttt{arXiv:2304.02084}) [22].
+
+\section*{References}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item[1.] Giorgio Angelotti, Stephen Parsons, Federica Nicolardi, Youssef Nader, Sean Johnson, David Josey et al. (2026). Complete virtual unwrapping and reading of a rolled Herculaneum papyrus. arXiv:2606.29085. \url{https://arxiv.org/abs/2606.29085}
+  \item[2.] Vesuvius Challenge (2026). Open Problems: Why Reading Every Herculaneum Scroll Is Still a Challenge. scrollprize.org, updated 14 October 2026. \url{https://scrollprize.org/2026\_open\_problems}
+  \item[3.] Dongping Chen, Ruoxi Chen, Shilin Zhang, Yaochen Wang, Yinuo Liu, Huichi Zhou et al. (2024). MLLM-as-a-Judge: Assessing Multimodal LLM-as-a-Judge with Vision-Language Benchmark. ICML 2024, PMLR 235:6562-6595. \url{https://proceedings.mlr.press/v235/chen24h.html}
+  \item[4.] Rajarshi Haldar, Julia Hockenmaier (2025). Rating Roulette: Self-Inconsistency in LLM-As-A-Judge Frameworks. Findings of EMNLP 2025, 24986-25004. \url{https://aclanthology.org/2025.findings-emnlp.1361/}
+  \item[5.] Abel Yagubyan (2026). The Coin Flip Judge? Reliability and Bias in LLM-as-a-Judge Evaluation. GroundLM 2026 workshop, 882-890. \url{https://aclanthology.org/2026.groundlm-1.64/}
+  \item[6.] David F. Ransohoff, Alvan R. Feinstein (1978). Problems of Spectrum and Bias in Evaluating the Efficacy of Diagnostic Tests. New England Journal of Medicine 299:926-930. \url{https://doi.org/10.1056/NEJM197810262991705}
+  \item[7.] Jeff Brown, Andrew Kirjner, Annika Vivekananthan, Edward Boyden (2025). ConnectomeBench: Can LLMs Proofread the Connectome? NeurIPS 2025, arXiv:2511.05542. \url{https://arxiv.org/abs/2511.05542}
+  \item[8.] Yicong Li, Junjie Wang, Leander Lauenburg, Ella Hugie, Alexandra Irger, Wanhua Li et al. (2026). Benchmarking Vision-Language Models on Synapse and Neuron Proofreading in Connectomics. arXiv:2609.36492. \url{https://arxiv.org/abs/2609.36492}
+  \item[9.] GeiserX (2026). blindline: blind vision-model check of ink-map windows. Software, GitHub, MIT. \url{https://github.com/GeiserX/blindline}
+  \item[10.] protonjls (2026). Band-screen campaign: 33 bands on 11 First Letters scrolls. Software and results, GitHub. \url{https://github.com/protonjls/vesuvius-first-letters/tree/main/results/bandscreen-campaign}
+  \item[11.] Hendrick Research (2026). Vesuvius Findings: Published Benchmarks and Their Limits. hendrickresearch.com, sources reviewed 19 November 2026. \url{https://www.hendrickresearch.com/vesuvius/findings/}
+  \item[12.] Robert Geirhos, Kristof Meding, Felix A. Wichmann (2020). Beyond accuracy: quantifying trial-by-trial behaviour of CNNs and humans by measuring error consistency. NeurIPS 2020, arXiv:2006.16736. \url{https://arxiv.org/abs/2006.16736}
+  \item[13.] Elliot Myunghoon Kim, Avi Garg, Kenny Peng, Nikhil Garg (2025). Correlated Errors in Large Language Models. ICML 2025, PMLR 267:30038-30066. \url{https://proceedings.mlr.press/v267/kim25e.html}
+  \item[14.] Louise Yorke (2026). Behind Aggregate Scores: What Systematically Varying Arena-Hard's LLM Judge Reveals. arXiv:2610.30512. \url{https://arxiv.org/abs/2610.30512}
+  \item[15.] Vineet Kumar, Darshita Rathore, Anindya Moitra (2026). All Verdicts are Not Equal: Rethinking LLM Judge Reliability. IJCNLP-AACL 2026, 4581-4598. \url{https://aclanthology.org/2026.aacl-long.207.pdf}
+  \item[16.] Ali Khoramfar, Mohammad Javad Dousti, Alireza Mohamadian, Heshaam Faili (2026). Stable Evidence, Unstable Decisions: An Empirical Analysis of Model Decision Stability in Vision-Language Models. Findings of ACL 2026, 26153-26166. \url{https://doi.org/10.18653/v1/2026.findings-acl.1303}
+  \item[17.] Dingyang Lin, Yingfeng Luo, Chenglong Wang, Chenwei Zhu, Anxiang Ma, Jingbo Zhu et al. (2026). Reading Right, Answering Wrong: How Visual Configuration Changes Affect Evidence Use in VLMs. arXiv:2609.25770. \url{https://arxiv.org/abs/2609.25770}
+  \item[18.] Pooyan Rahmanzadehgervi, Logan Bolton, Mohammad Reza Taesiri, Anh Totti Nguyen (2024). Vision language models are blind. ACCV 2024, 18-34. \url{https://openaccess.thecvf.com/content/ACCV2024/html/Rahmanzadehgervi\_Vision\_language\_models\_are\_blind\_ACCV\_2024\_paper.html}
+  \item[19.] Joseph Balmaceda (2026). winding-sync: automatic relative winding constraints from CT, reconciled by L1 integer synchronization. Software, GitHub, MIT. \url{https://github.com/abundantjoe/winding-sync}
+  \item[20.] Alvan R. Feinstein, Domenic V. Cicchetti (1990). High agreement but low kappa: I. The problems of two paradoxes. Journal of Clinical Epidemiology 43(6):543-549. \url{https://doi.org/10.1016/0895-4356(90})90158-L (bibliographic record only; abstract and full text not inspected prior to release).
+  \item[21.] Vesuvius Challenge (2026). Vesuvius Challenge: CT Scans of Herculaneum Papyri. Registry of Open Data on AWS, CC BY-NC 4.0. \url{https://registry.opendata.aws/vesuvius-challenge-herculaneum-scrolls/}
+  \item[22.] Stephen Parsons, C. Seth Parker, Christy Chapman, Mami Hayashida, W. Brent Seales (2023). EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT. arXiv:2304.02084 (v4, 2024). \url{https://arxiv.org/abs/2304.02084}
+\end{enumerate}
+
+\end{document}

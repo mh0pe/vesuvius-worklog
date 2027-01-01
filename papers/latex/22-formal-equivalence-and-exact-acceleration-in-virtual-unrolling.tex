@@ -1,0 +1,324 @@
+% Generated deterministically from Markdown by scripts/build_preprints.py.
+% Compile twice with: xelatex -interaction=nonstopmode -halt-on-error <file>.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\definecolor{notebg}{RGB}{244,246,249}
+\definecolor{noteborder}{RGB}{100,120,145}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{topsep=3pt,itemsep=2pt,parsep=1pt}
+\hypersetup{
+  pdfauthor={Madison Steiner (mh0pe)},
+  pdftitle={Machine-checked formal equivalence and bit-exact algorithmic acceleration in virtual unrolling pipelines}
+}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Machine-checked formal equivalence and bit-exact algorithmic acceleration in virtual unrolling pipelines}\par\vspace{6pt}
+{\normalsize Madison Steiner (\texttt{mh0pe})}\par\vspace{3pt}
+{\small\textit{Research preprint · 1 January 2027 · Not peer reviewed · Prepared with AI agents under author direction}}
+\end{center}
+\vspace{4pt}
+
+\noindent\fcolorbox{noteborder}{notebg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Public Preprint Scope Note:} This public preprint reports the 379 Lean 4.37.1 machine-checked theorems in \texttt{mh0pe/\allowbreak{}fast-ink-maps}, seven mutated negative controls, seven cross-language equivalence suites (\texttt{equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json}), simulated B200 parity checks, and verified upstream optimizations including \texttt{DomRusso2/\allowbreak{}reader-v5\#4}, \texttt{ScrollPrize/\allowbreak{}villa\#3246}, \texttt{\#3249}, \texttt{\#3250}, \texttt{pytorch/\allowbreak{}xla\#9779}, and \texttt{adambetka2/\allowbreak{}herculex\#21} (\texttt{mh0pe/\allowbreak{}faster-herculex}). Exact proofs cover integer/ring arithmetic and abstract memory ordering; IEEE-754 floating-point rounding, \texttt{TF32}/\texttt{BF16} precision modes, silicon instruction fidelity, and spatial tile-grid effects require empirical checks. One private suite in \texttt{equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json} is summarized in aggregate without disclosing private repository paths.
+}}\par\vspace{6pt}
+
+\begin{abstract}\noindent
+Optimizations in virtual unrolling pipelines—custom graphics-processor kernels, quantized reductions, histogram normalization, chunk-grouped sampling, and compiler precision rewrites—can introduce silent semantic drift that corrupts measurements of carbonized papyrus. We present a falsification-first verification and acceleration suite combining machine-checked formal proofs, planted-bug negative controls, compiler and binary equivalence checks, simulated accelerator parity testing, and verified upstream optimizations. Six Lean 4.37.1 files contain 379 machine-checked theorems with zero unproven placeholders, zero native-evaluation shortcuts, and only standard axioms, paired with seven mutated negative-control theorems rejected by both Lean and TurboLean. These proofs capture an observed asynchronous-copy barrier race on Ampere processors (4 of 105 nondeterministic passes before repair; 0 of 98 after) and verify ordering for Blackwell tensor-memory kernels. All seven cross-language equivalence suites passed, including simulated B200 parity checks with zero-byte divergence. Applied upstream, 256-bin histogram and lookup-table normalization accelerated single-tile Reader V5 normalization by 13.838–14.532× with 4.13× lower peak memory and zero difference. Chunk-grouped Zarr sampling achieved 56.79–62.94× local speedup prior to ordering updates; companion pull requests reduced checkpoint peak memory 3.68×, added residue-aware phase unwrapping, cut tensor-processor decision flips from 441 to 11, and accelerated HerculeX processor sheet tracing 1.7–2.3× across 10,883 byte-identical files. Exact proofs certify integer arithmetic and abstract barriers, leaving floating-point precision modes and spatial discretization to empirical bounds.
+
+\par\vspace{6pt}\noindent \textbf{Keywords} · formal verification, Lean 4, virtual unwrapping, algorithmic acceleration, compiler equivalence, numerical reproducibility
+\end{abstract}
+
+\section*{1. Introduction}
+
+Processing multi-terabyte X-ray micro-computed tomography, or computed tomography (CT), scans of carbonized Herculaneum papyri requires tightly optimized pipelines across data loading, volumetric surface cutting, phase unwrapping, and neural ink detection [1, 2]. When readers and geometry kernels run at scale on cloud graphics processing units (GPUs) or tensor processing units (TPUs), optimization pressure is severe—yet silent semantic drift is uniquely dangerous. In virtual unrolling, an off-by-one neighbor index, a missing carry in a fixed-point reduction, an omitted lookup-table zero entry, or an asynchronous copy barrier placed one line too late can produce plausible-looking ink maps whose subtle numerical discrepancies masquerade as scientific signal or destroy cross-run repeatability.
+
+Conventional output-parity tests catch gross regressions but struggle with three failure modes common in scientific systems code: (1) \textbf{rare data-dependent bugs} (such as carry overflow or edge clamping on extreme pixels), (2) \textbf{intermittent concurrency races} (such as shared-memory async copies arriving after a barrier only under certain warp schedules), and (3) \textbf{hidden precision downgrades} (such as compiler lowering silently dropping a requested precision mode on transposed or backward convolutions). Conversely, formal proofs over abstract integers and idealized memory models cannot certify physical floating-point rounding, undocumented silicon behavior, or spatial discretization choices.
+
+This study combines machine-checked formal equivalence (\texttt{Lean 4.37.1}, \texttt{TurboLean}, \texttt{PastaLean}), compiler and binary equivalence (\texttt{ClangIR}, \texttt{zword}), planted-bug negative controls, and simulated B200 GPU parity testing (\texttt{PantheonSim}) [8] with measured, bit-exact or error-bounded algorithmic accelerations across the Vesuvius Challenge software ecosystem. We explicitly draw the boundary between what is mathematically proven and what must remain empirically bounded.
+
+\section*{2. Data}
+
+\textbf{Benchmark inputs and open-data crops.} Algorithmic microbenchmarks draw on open-data Vesuvius Challenge Herculaneum CT volumes (\texttt{CC BY-NC 4.0}) [1, 2]:
+
+\begin{itemize}
+  \item \texttt{DomRusso2/\allowbreak{}reader-v5\#4} (\texttt{reader\_\allowbreak{}v5\_\allowbreak{}uint8\_\allowbreak{}normalise.csv}): single-tile (1 tile each on \texttt{PHerc. 814}, \texttt{PHerc. 1203}, \texttt{PHerc. 139}) and pooled 4-process multi-pass timings (12, 48, and 96 tiles across the three scrolls combined).
+  \item \texttt{ScrollPrize/\allowbreak{}villa\#3246} (\texttt{villa\_\allowbreak{}intensity\_\allowbreak{}sampling.csv}): 2,000 samples across 27 local Zarr chunks on \texttt{PHerc. 814}, \texttt{PHerc. 1203}, and \texttt{PHerc. 139}, plus 100 samples across 64 live S3 Hypertext Transfer Protocol (HTTP) chunks on \texttt{PHerc. 814}.
+  \item \texttt{pytorch/\allowbreak{}xla\#9779} (\texttt{pytorch\_\allowbreak{}xla\_\allowbreak{}conv\_\allowbreak{}precision.csv}): Cloud TPU v5e (\texttt{PyTorch/\allowbreak{}XLA 2.9.0}, \texttt{libtpu 0.0.21}) benchmarks on a stride-1 3D convolution probe (27,648 input-grad and 3,456 weight-grad outputs), a 64-conv DRUNet (3 \texttt{ConvTranspose2d} layers) on a \texttt{PHerc. 139} 64×64 crop (4,096 outputs), and a 178-conv 3D surface network (6 \texttt{ConvTranspose3d} layers) on a \texttt{PHerc. 172} \texttt{128\textsuperscript{3}} crop (2,097,152 voxels).
+  \item \texttt{mh0pe/\allowbreak{}fast-ink-maps} Blackwell \texttt{tcgen05} reader parity and throughput benchmarks [3]: 36 sheets (152.6 cm\textsuperscript{2}, 20.6 million middle-depth pixels) on \texttt{PHerc. 1545} and 27 reference files across three published pieces of \texttt{PHerc. 841}.
+  \item \texttt{mh0pe/\allowbreak{}vesuvius-accelerators} [4]: \texttt{exact3} FP64 trilinear sampling and neighbor lookup benchmarks (>1.4M queries on \texttt{PHerc. 332}).
+  \item \texttt{mh0pe/\allowbreak{}faster-herculex} and \texttt{adambetka2/\allowbreak{}herculex\#21} [10]: 12 alternating benchmark configurations (46 runs, 10,883 emitted files verified by SHA-256) on \texttt{PHerc. 332}, \texttt{PHerc. 1203}, and \texttt{PHerc. 1299} slabs and blocks, plus standalone turn-number solver puzzles (\texttt{small-1299}, \texttt{1299-z2304-3072}).
+\end{itemize}
+
+\textbf{Formal proof artifacts and receipts.} Proof inventories and hashes come directly from \texttt{mh0pe/\allowbreak{}vesuvius-worklog/\allowbreak{}data/\allowbreak{}equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json} (generated \texttt{2026-12-31T20:26:00Z}), \texttt{mh0pe/\allowbreak{}fast-ink-maps/\allowbreak{}ten/\allowbreak{}proof/\allowbreak{}PROOFS.md}, and the \texttt{.lean} source files under \texttt{mh0pe/\allowbreak{}fast-ink-maps/\allowbreak{}proof/\allowbreak{}} and \texttt{mh0pe/\allowbreak{}fast-ink-maps/\allowbreak{}ten/\allowbreak{}proof/\allowbreak{}lean/\allowbreak{}}. No unpublished readings, sealed specimens, or \texttt{CC BY-NC 4.0} model weights are included or redistributed.
+
+\section*{3. Methods}
+
+\textbf{Lean 4.37.1 proofs and axiom gate.} All kernel and histogram proofs in \texttt{mh0pe/\allowbreak{}fast-ink-maps} target \texttt{leanprover/\allowbreak{}lean4:v4.37.1} using only Lean's standard library, checked with both \texttt{lake build} and \texttt{turbo-lean check} (\texttt{turbo-lean 0.1.0}, commit \texttt{4cdd6eb2}, \texttt{--kernel standard}). Every positive proof file is required to contain zero \texttt{sorry}, zero \texttt{native\_\allowbreak{}decide}, and depend solely on Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). To falsify the checker itself and confirm that mutated hypotheses do not pass vacuously, each proof series pairs with a negative-control file (\texttt{Wrong.lean}, \texttt{Wrong4.lean}, \texttt{Wrong5.lean}, \texttt{WrongLut.lean}, \texttt{WrongChunk.lean}, \texttt{WrongRefactor}) introducing a single deliberate semantic bug; Lean and \texttt{TurboLean} must reject every mutant.
+
+\textbf{Cross-language equivalence toolchain.} Refactored Python, C99, and C++ compiler paths were audited in \texttt{equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json} using four complementary tools:
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item[1.] \textbf{\texttt{PastaLean}:} \texttt{py2lean} plus \texttt{Lean 4.31.0} in lock-free prove mode (zero \texttt{lake} invocation) for Python function equivalence plus mutation testing.
+  \item[2.] \textbf{\texttt{TurboLean}:} \texttt{turbo-lean 0.1.0} plus \texttt{Lean 4.37.1} (\texttt{--kernel standard}) for interface-hashed theorem packs and module-level regression gating.
+  \item[3.] \textbf{\texttt{ClangIR}:} \texttt{clang 20.0.0git} (\texttt{explyt/\allowbreak{}clangir}, commit \texttt{71c88721df93df83b1e432794ad088b74c3ac3ab}) comparing lowered intermediate representation (IR) across refactored C/C++ implementations and rejecting planted mutants. Where \texttt{clangir-clang} lacked OpenMP header support (\texttt{omp.h} \texttt{\_\allowbreak{}\_\allowbreak{}malloc\_\allowbreak{}\_\allowbreak{}(omp\_\allowbreak{}free)}), parity was checked via \texttt{gcc} + \texttt{objdump} raw machine bytes + \texttt{zword} + differential \texttt{ctypes}.
+  \item[4.] \textbf{\texttt{zword}:} \texttt{zword 0.2.6} (commit \texttt{6c4807691b93}, \texttt{x86\_\allowbreak{}64-unknown-linux-gnu}) for compiled symbol-level equivalence verification.
+\end{enumerate}
+
+\textbf{Simulated B200 GPU continuous integration (CI) (\texttt{PantheonSim}) [8].} To run GPU parity checks without physical datacenter hardware on every pull request (PR), GitHub Actions CI in both \texttt{fast-ink-maps} and \texttt{vesuvius-accelerators} provisions a simulated NVIDIA B200 via \texttt{pantheongpu/\allowbreak{}pantheonsim} (Compute Unified Device Architecture (CUDA) 13.0, Ubuntu 24.04) [8]. In \texttt{fast-ink-maps}, \texttt{cut\_\allowbreak{}on\_\allowbreak{}card/\allowbreak{}cut.cu} (\texttt{nvcc -O2 -std=c++17 -fmad=false -cudart shared}) is tested against \texttt{cut\_\allowbreak{}on\_\allowbreak{}card/\allowbreak{}cut\_\allowbreak{}cpu.cpp} (\texttt{g++ -O2 -std=c++17 -ffp-contract=off -fopenmp}) on a synthetic 3D scroll block pool, asserting 0-byte difference on every marked block and cut voxel; a CUDA test also exercises \texttt{near16} and packed \texttt{BF16} primitives in \texttt{ten/\allowbreak{}base.h}. In \texttt{vesuvius-accelerators}, \texttt{native/\allowbreak{}vesuvius\_\allowbreak{}spatial\_\allowbreak{}core.h} (\texttt{py\_\allowbreak{}floordiv8}, \texttt{make\_\allowbreak{}cell\_\allowbreak{}key}, \texttt{lower\_\allowbreak{}bound\_\allowbreak{}i64}, and 27-cell spatial lookup) is compiled for \texttt{compute\_\allowbreak{}80} and compared byte-for-byte against central processing unit (CPU) output alongside live \texttt{BudgetGuard} video random-access memory (VRAM) reservation checks.
+
+\textbf{Algorithmic optimizations.}
+
+\begin{itemize}
+  \item \textbf{Exact 256-bin \texttt{uint8} histogram + \texttt{cv2.LUT} (\texttt{DomRusso2/\allowbreak{}reader-v5\#4}):} Replaces window sorting for 1st/99th percentile clipping, clamped median, and median absolute deviation (MAD) with fixed 256-bin frequency counts and lookup-table mapping, backed by \texttt{CountStats.lean}.
+  \item \textbf{Chunk-grouped Zarr sampling (\texttt{ScrollPrize/\allowbreak{}villa\#3246}):} Groups sample coordinates by Zarr chunk so each chunk is fetched and decoded once rather than per sample, paired with exact \texttt{uint8} histogram stats.
+  \item \textbf{Memory-mapped safe checkpoint loading (\texttt{ScrollPrize/\allowbreak{}villa\#3249}):} Loads the 2.57 gigabyte (GB) 3D winding surface model (WSM) checkpoint with \texttt{weights\_\allowbreak{}only=True, mmap=True}.
+  \item \textbf{Residue-aware phase unwrapping (\texttt{ScrollPrize/\allowbreak{}villa\#3250}):} Implements 2-D plaquette-circulation residue detection, greedy nearest-partner Goldstein branch cuts (with optional cost bias and border tying), 4-neighbor breadth-first search (BFS) phase unwrapping, and integer turn indexing (\texttt{vesuvius\_\allowbreak{}core.fields.unwrap}).
+  \item \textbf{Compiler precision propagation (\texttt{pytorch/\allowbreak{}xla\#9779}):} Propagates \texttt{mat\_\allowbreak{}mul\_\allowbreak{}precision()} to transposed and backward convolutions (\texttt{input\_\allowbreak{}grad}, \texttt{weight\_\allowbreak{}grad}, \texttt{ConvTranspose2d}, \texttt{ConvTranspose3d}), addressing legacy \texttt{nullptr} precision-config drops.
+  \item \textbf{Incremental kept-flow turn cuts and parallel sheet search (\texttt{adambetka2/\allowbreak{}herculex\#21} / \texttt{mh0pe/\allowbreak{}faster-herculex}) [10]:} Masks half-resolution structure-tensor eigendecompositions to \texttt{s\_\allowbreak{}crest >= s\_\allowbreak{}min}, splits interior spans for auto-vectorization, bins crest cells before sorting with a stable OpenMP merge sort (\texttt{hx\_\allowbreak{}psort}), maintains one residual flow across steepest-descent cuts with patch tying and optional AVX-512 neighbor scans, and proves optimality term by term with fallback to HerculeX's original solver.
+\end{itemize}
+
+\section*{4. Results}
+
+\subsection*{4.1 Lean 4.37.1 proof corpus and planted-bug negative controls}
+
+\textbf{Table 1. Machine-checked Lean 4.37.1 files in \texttt{mh0pe/\allowbreak{}fast-ink-maps}.} Theorem counts were verified directly by parsing each \texttt{.lean} file (0 \texttt{sorry}, 0 \texttt{native\_\allowbreak{}decide}, standard axioms only).
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3044\textwidth}>{\raggedleft\arraybackslash}p{0.0904\textwidth}>{\raggedleft\arraybackslash}p{0.1268\textwidth}>{\raggedright\arraybackslash}p{0.4184\textwidth}}
+\toprule
+\textbf{Lean file} & \textbf{Lines} & \textbf{Theorems} & \textbf{Target component \& verified properties} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lean file} & \textbf{Lines} & \textbf{Theorems} & \textbf{Target component \& verified properties} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{ten/\allowbreak{}proof/\allowbreak{}lean/\allowbreak{}Second.lean} & 2,921 & 202 & Blackwell \texttt{tcgen05} convolution equivalence, neighbor indexing, carry-safe 96-bit sums, order-independent integer averages, \texttt{near16} rounding, barrier deadlock freedom (\texttt{Flow}, \texttt{Start}, \texttt{Alone}) \\
+\texttt{ten/\allowbreak{}proof/\allowbreak{}lean/\allowbreak{}Third.lean} & 1,027 & 84 & Current planar-net start (\texttt{two}, \texttt{alone} in \texttt{start.cu}), window disjointness, overlap waits (\texttt{Planar.overlap\_\allowbreak{}waits}), parity checks, ring-buffer safety \\
+\texttt{ten/\allowbreak{}proof/\allowbreak{}lean/\allowbreak{}Fourth.lean} & 265 & 27 & Ampere A100 (\texttt{sm\_\allowbreak{}80}) wide 3D step (\texttt{flown} in \texttt{ten/\allowbreak{}a100/\allowbreak{}flow80.cu}): row reuse (\texttt{18} vs \texttt{36} loads), copy-before-barrier race (\texttt{copies\_\allowbreak{}there} vs \texttt{copies\_\allowbreak{}late}), truncation bound (\texttt{81*M/\allowbreak{}2\textasciicircum{}23}) \\
+\texttt{ten/\allowbreak{}proof/\allowbreak{}lean/\allowbreak{}Fifth.lean} & 130 & 10 & A100 fused planar upsample-plus-3×3 step (\texttt{climb} in \texttt{ten/\allowbreak{}a100/\allowbreak{}climb80.cu}): exact ring equivalence and multiply reduction (\texttt{17 C} vs \texttt{20 C}; \texttt{14 C} vs \texttt{19.25 C} at \texttt{320→256}) \\
+\texttt{ten/\allowbreak{}proof/\allowbreak{}lean/\allowbreak{}Rewrite.lean} & 323 & 43 & Core first-writing theorems retained in second writing: overflow bounds, exact spread identity (\texttt{N*sum(q\textasciicircum{}2) - sum(q)\textasciicircum{}2}), softmax shift, blending, empty-region counting \\
+\texttt{proof/\allowbreak{}CountStats.lean} & 143 & 13 & Exact 256-bin \texttt{uint8} histogram quantiles (\texttt{atCount\_\allowbreak{}eq\_\allowbreak{}kth}), clamped median (\texttt{median\_\allowbreak{}clamped}), MAD (\texttt{mad\_\allowbreak{}eq}), and 4-block additive counts (\texttt{blocks}) equivalent to merge-sort \\
+\textbf{Total (positive files)} & \textbf{4,809} & \textbf{379} & \textbf{0 \texttt{sorry}, 0 \texttt{native\_\allowbreak{}decide}, standard axioms only} \\
+\end{longtable}
+}
+
+All three paired negative-control files (7 mutated theorems, each preserving the original proof script) were rejected by both Lean 4.37.1 and \texttt{TurboLean}:
+
+\begin{itemize}
+  \item \texttt{Wrong.lean} (3 mutants): \texttt{wrong\_\allowbreak{}neighbour} (transposed \texttt{q/\allowbreak{}3} and \texttt{q\%3}), \texttt{wrong\_\allowbreak{}carry} (\texttt{add96} omitting the first carry), and \texttt{wrong\_\allowbreak{}layers} (claiming \texttt{both\_\allowbreak{}sets} holds for 14 layers, where four warps would hang).
+  \item \texttt{Wrong4.lean} (2 mutants): \texttt{wrong\_\allowbreak{}rows} (swapped registers for \texttt{p = 2, 3}) and \texttt{wrong\_\allowbreak{}edge} (lower border placed one row early at \texttt{y = 16}).
+  \item \texttt{Wrong5.lean} (2 mutants): \texttt{wrong\_\allowbreak{}place} (omitting \texttt{+ 1} in \texttt{cls'}) and \texttt{wrong\_\allowbreak{}line} (swapping even and odd lines).
+\end{itemize}
+
+\textbf{Distinguishing synchronization proofs by architecture.} Two distinct concurrency issues were formalized without conflating hardware models. On Ampere A100 (\texttt{sm\_\allowbreak{}80}), \texttt{Fourth.lean} proves \texttt{copies\_\allowbreak{}there} (wait for \texttt{cp.async} copies, then enter barrier ⇒ every thread's copy arrives before any thread reads) and \texttt{copies\_\allowbreak{}late} (enter barrier before waiting ⇒ witness trace exists with \texttt{ready false 1 < come true 0}). This modeled the real 24 December 2026 (\texttt{19:23 UTC}) bug in \texttt{flow80.cu} that caused \texttt{4/\allowbreak{}105} passes to differ in \texttt{tests/\allowbreak{}again80.py} and up to \texttt{2/\allowbreak{}65,535} difference on repeated draws; moving the wait before the barrier dropped failures to \texttt{0/\allowbreak{}98} passes. Separately, on Blackwell \texttt{tcgen05} (\texttt{sm\_\allowbreak{}100}/\texttt{sm\_\allowbreak{}103}), \texttt{Second.lean} and \texttt{Third.lean} model parallel thread execution (PTX) instruction set architecture (ISA) 9.7.18.6.2 tensor-memory ordering (\texttt{order\_\allowbreak{}not\_\allowbreak{}promised} flagged earlier \texttt{flow\_\allowbreak{}v2.cu} \texttt{RK = 3} and \texttt{start\_\allowbreak{}v1.cu} sequences whose replacing and accumulating instructions differed in start/width), proving that current \texttt{flow.cu}, \texttt{start.cu}, \texttt{alone}, and \texttt{look0} either match start/width (\texttt{flow\_\allowbreak{}one\_\allowbreak{}keeps}, \texttt{start\_\allowbreak{}keeps}, \texttt{look0\_\allowbreak{}keeps}) or synchronize explicitly between overlapping windows (\texttt{Planar.overlap\_\allowbreak{}waits}).
+
+\subsection*{4.2 Cross-language equivalence suites (\texttt{equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json})}
+
+Across all 7 suites tracked in \texttt{equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json} (\texttt{2026-12-31T20:26:00Z}), \texttt{7/\allowbreak{}7} passed. Table 2 summarizes the 6 public suites (the seventh covers a separate private repository and also passed: \texttt{ClangIR} \texttt{cir\_\allowbreak{}diff = 0}, \texttt{ll\_\allowbreak{}diff = 0}, \texttt{zword} \texttt{14/\allowbreak{}14}, \texttt{PastaLean} \texttt{2/\allowbreak{}2}, \texttt{TurboLean} \texttt{2/\allowbreak{}2}, all mutants rejected).
+
+\textbf{Table 2. Public cross-language equivalence suites (\texttt{equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json}).}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2160\textwidth}>{\raggedright\arraybackslash}p{0.2413\textwidth}>{\raggedright\arraybackslash}p{0.2413\textwidth}>{\raggedright\arraybackslash}p{0.2413\textwidth}}
+\toprule
+\textbf{Suite} & \textbf{Target / branch} & \textbf{Positive checks passed} & \textbf{Negative controls rejected} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Suite} & \textbf{Target / branch} & \textbf{Positive checks passed} & \textbf{Negative controls rejected} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{reader\_\allowbreak{}v5} & \texttt{DomRusso2/\allowbreak{}reader-v5} (\texttt{04d1206}) & \texttt{PastaLean} \texttt{3/\allowbreak{}3}; \texttt{TurboLean} \texttt{9} thms (\texttt{0} bad axioms) & \texttt{MUTANT\_\allowbreak{}omit\_\allowbreak{}lut0\_\allowbreak{}zero}; \texttt{WrongLut.lean} \\
+\texttt{villa\_\allowbreak{}and\_\allowbreak{}xla} & \texttt{ScrollPrize/\allowbreak{}villa} \& \texttt{pytorch/\allowbreak{}xla} (\texttt{525fceb}) & \texttt{PastaLean} \texttt{2/\allowbreak{}2}; \texttt{TurboLean} \texttt{22} thms (\texttt{VillaChunkEquiv.lean}); \texttt{ClangIR} \texttt{2/\allowbreak{}2} \& \texttt{zword} \texttt{2/\allowbreak{}2} legacy \texttt{nullptr} (\texttt{48/\allowbreak{}48} bytes, filter diff \texttt{0}) & \texttt{MUTANT\_\allowbreak{}local\_\allowbreak{}offset\_\allowbreak{}off\_\allowbreak{}by\_\allowbreak{}one}; \texttt{WrongChunk.lean}; \texttt{M1\_\allowbreak{}ignore\_\allowbreak{}precision\_\allowbreak{}config\_\allowbreak{}ptr}, \texttt{M2\_\allowbreak{}hardcode\_\allowbreak{}default\_\allowbreak{}precision} \\
+\texttt{verda\_\allowbreak{}offload} (\texttt{vesuvius-accelerators}) & \texttt{f3ed04f} (5 C/header files) & \texttt{ClangIR} \texttt{4} pairs; \texttt{zword} \texttt{24} symbols; \texttt{ctypes} diff \texttt{2/\allowbreak{}2}; \texttt{pytest} \texttt{40/\allowbreak{}40} & \texttt{ClangIR} \texttt{4} mutants; \texttt{zword} \texttt{4} mutants \\
+\texttt{downstream\_\allowbreak{}repos} & \texttt{cut-and-rejoin}, \texttt{marks-between-scans}, \texttt{vesuvius-hunt-skill} & \texttt{ClangIR} \texttt{2} pairs (\texttt{0} cross-ABI \texttt{8v9} \texttt{.ll} diff); \texttt{zword} \texttt{8} symbols; \texttt{PastaLean} \texttt{3/\allowbreak{}3}; \texttt{pytest} \texttt{2/\allowbreak{}2} (\texttt{2} skip), \texttt{5/\allowbreak{}5}, \texttt{9/\allowbreak{}9} & \texttt{ClangIR} \texttt{4}; \texttt{zword} \texttt{4}; \texttt{PastaLean} \texttt{3} \\
+\texttt{fast\_\allowbreak{}ink\_\allowbreak{}maps} & \texttt{355e90a} (\texttt{151} additive files) & \texttt{TurboLean} \texttt{6/\allowbreak{}6} files; \texttt{PastaLean} \texttt{5/\allowbreak{}5}; \texttt{pytest} \texttt{13/\allowbreak{}13}; forbidden scan \texttt{0/\allowbreak{}151} hits & \texttt{TurboLean} \texttt{3/\allowbreak{}3} (\texttt{Wrong*.lean}); \texttt{PastaLean} \texttt{4/\allowbreak{}4} \\
+\texttt{turbolean\_\allowbreak{}suite} & \texttt{leanprover/\allowbreak{}lean4:v4.37.1} (\texttt{29} jobs) & \texttt{7/\allowbreak{}7} modules, \texttt{40} thms (\texttt{ScansEquiv} \texttt{4}, \texttt{NeighborsEquiv} \texttt{4}, \texttt{UnionFindTurnEquiv} \texttt{3}, \texttt{TifxyzGridEquiv} \texttt{4}, \texttt{Cut37AndHaloEquiv} \texttt{4}, \texttt{FdCacheSafety} \texttt{4}, \texttt{VillaAndLutEquiv} \texttt{17}), \texttt{0} warnings & \texttt{WrongRefactor} (\texttt{rc = 1}) \\
+\end{longtable}
+}
+
+For \texttt{pytorch/\allowbreak{}xla}, the unpatched runtime probe failed (\texttt{FAIL transposed tf32=0 expected=0 got=\{2,2\}}), whereas the repaired build passed (\texttt{OK: 28 runtime checks passed}).
+
+\subsection*{4.3 Verified algorithmic accelerations and upstream pull requests}
+
+\textbf{Table 3. \texttt{DomRusso2/\allowbreak{}reader-v5\#4}: Exact 256-bin \texttt{uint8} histogram + \texttt{cv2.LUT} normalization (\texttt{reader\_\allowbreak{}v5\_\allowbreak{}uint8\_\allowbreak{}normalise.csv}).}
+
+{
+\fontsize{6.8}{8.4}\selectfont
+\sloppy
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1044\textwidth}>{\raggedright\arraybackslash}p{0.1044\textwidth}>{\raggedleft\arraybackslash}p{0.0556\textwidth}>{\raggedleft\arraybackslash}p{0.1106\textwidth}>{\raggedleft\arraybackslash}p{0.1106\textwidth}>{\raggedleft\arraybackslash}p{0.1106\textwidth}>{\raggedleft\arraybackslash}p{0.1822\textwidth}>{\raggedleft\arraybackslash}p{0.0916\textwidth}}
+\toprule
+\textbf{Mode} & \textbf{Scroll(s)} & \textbf{Tiles} & \textbf{Orig p50 (ms)} & \textbf{Fast p50 (ms)} & \textbf{Speedup (p50)} & \textbf{Peak RAM (orig → fast, MB)} & \textbf{\texttt{max\_\allowbreak{}abs\_\allowbreak{}diff}} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mode} & \textbf{Scroll(s)} & \textbf{Tiles} & \textbf{Orig p50 (ms)} & \textbf{Fast p50 (ms)} & \textbf{Speedup (p50)} & \textbf{Peak RAM (orig → fast, MB)} & \textbf{\texttt{max\_\allowbreak{}abs\_\allowbreak{}diff}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{single\_\allowbreak{}tile} & \texttt{PHerc. 814} & 1 & 27.772 & 2.007 & \textbf{13.838×} & 51.16 → 12.39 (\texttt{4.13×}) & \textbf{0.0} \\
+\texttt{single\_\allowbreak{}tile} & \texttt{PHerc. 1203} & 1 & 28.130 & 1.990 & \textbf{14.132×} & 51.16 → 12.39 (\texttt{4.13×}) & \textbf{0.0} \\
+\texttt{single\_\allowbreak{}tile} & \texttt{PHerc. 139} & 1 & 28.216 & 1.942 & \textbf{14.532×} & 51.16 → 12.39 (\texttt{4.13×}) & \textbf{0.0} \\
+\texttt{pool4\_\allowbreak{}passes\_\allowbreak{}1} & \texttt{814+1203+139} & 12 & 154.115 & 24.753 & \textbf{6.226×} & — & \textbf{0.0} \\
+\texttt{pool4\_\allowbreak{}passes\_\allowbreak{}4} & \texttt{814+1203+139} & 48 & 579.763 & 131.302 & \textbf{4.415×} & — & \textbf{0.0} \\
+\texttt{pool4\_\allowbreak{}passes\_\allowbreak{}8} & \texttt{814+1203+139} & 96 & 1,294.027 & 287.799 & \textbf{4.496×} & — & \textbf{0.0} \\
+\end{longtable}
+}
+
+\textbf{Table 4. \texttt{ScrollPrize/\allowbreak{}villa\#3246}: Chunk-grouped Zarr intensity sampling (\texttt{villa\_\allowbreak{}intensity\_\allowbreak{}sampling.csv}).} Note that this CSV predates commit \texttt{664678b}, which enforces exact \texttt{(z, y, x)} proposal order on foreground and sparse-label paths (verified value-for-value across 9 runs on \texttt{384\textsuperscript{3}} crops of \texttt{PHerc. 139}, \texttt{PHerc. 814}, \texttt{PHerc. 1203}); post-\texttt{664678b} throughput requires re-timing.
+
+{
+\fontsize{6.8}{8.4}\selectfont
+\sloppy
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1034\textwidth}>{\raggedright\arraybackslash}p{0.0774\textwidth}>{\raggedleft\arraybackslash}p{0.0559\textwidth}>{\raggedleft\arraybackslash}p{0.1399\textwidth}>{\raggedleft\arraybackslash}p{0.0873\textwidth}>{\raggedleft\arraybackslash}p{0.0873\textwidth}>{\raggedleft\arraybackslash}p{0.0873\textwidth}>{\raggedleft\arraybackslash}p{0.1439\textwidth}>{\raggedleft\arraybackslash}p{0.0875\textwidth}}
+\toprule
+\textbf{Mode} & \textbf{Scroll} & \textbf{Samples} & \textbf{Chunk reads (orig → fast)} & \textbf{Orig p50 (ms)} & \textbf{Fast p50 (ms)} & \textbf{Speedup (p50)} & \textbf{Peak RAM (orig → fast, MB)} & \textbf{\texttt{max\_\allowbreak{}stat\_\allowbreak{}diff}} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mode} & \textbf{Scroll} & \textbf{Samples} & \textbf{Chunk reads (orig → fast)} & \textbf{Orig p50 (ms)} & \textbf{Fast p50 (ms)} & \textbf{Speedup (p50)} & \textbf{Peak RAM (orig → fast, MB)} & \textbf{\texttt{max\_\allowbreak{}stat\_\allowbreak{}diff}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{local\_\allowbreak{}zarr\_\allowbreak{}2000} & \texttt{PHerc. 814} & 2,000 & 2,000 → 27 & 17,795.75 & 282.72 & \textbf{62.94×} & 8.46 → 8.52 & \texttt{5.493e-06} \\
+\texttt{local\_\allowbreak{}zarr\_\allowbreak{}2000} & \texttt{PHerc. 1203} & 2,000 & 2,000 → 27 & 15,996.34 & 281.69 & \textbf{56.79×} & 5.93 → 8.47 & \texttt{5.493e-06} \\
+\texttt{local\_\allowbreak{}zarr\_\allowbreak{}2000} & \texttt{PHerc. 139} & 2,000 & 2,000 → 27 & 17,422.88 & 282.04 & \textbf{61.77×} & 8.15 → 8.53 & \texttt{6.104e-06} \\
+\texttt{live\_\allowbreak{}s3\_\allowbreak{}http\_\allowbreak{}100} & \texttt{PHerc. 814} & 100 & 100 → 55 & 12,523.03 & 6,716.32 & \textbf{1.86×} & — & \texttt{6.104e-07} \\
+\end{longtable}
+}
+
+\textbf{Table 5. \texttt{pytorch/\allowbreak{}xla\#9779}: Propagating \texttt{mat\_\allowbreak{}mul\_\allowbreak{}precision()} on Cloud TPU v5e (\texttt{pytorch\_\allowbreak{}xla\_\allowbreak{}conv\_\allowbreak{}precision.csv}).}
+
+{
+\footnotesize
+\sloppy
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2270\textwidth}>{\raggedright\arraybackslash}p{0.1472\textwidth}>{\raggedright\arraybackslash}p{0.1563\textwidth}>{\raggedright\arraybackslash}p{0.2270\textwidth}>{\raggedright\arraybackslash}p{0.1825\textwidth}}
+\toprule
+\textbf{Suite / operation} & \textbf{Baseline (unmarked)} & \textbf{Repaired (\texttt{highest} marked)} & \textbf{Reduction} & \textbf{Reference \& crop} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Suite / operation} & \textbf{Baseline (unmarked)} & \textbf{Repaired (\texttt{highest} marked)} & \textbf{Reduction} & \textbf{Reference \& crop} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Forward \texttt{Conv3d} (\texttt{max\_\allowbreak{}abs\_\allowbreak{}err}) & \texttt{0.00985} & \texttt{6.87e-7} & \texttt{14,337.7×} (MAE \texttt{29,100×}) & FP64 CPU, 3D stride-1 probe \\
+Backward \texttt{input\_\allowbreak{}grad} (\texttt{max\_\allowbreak{}abs\_\allowbreak{}err}) & \texttt{0.000409} & \texttt{2.15e-8} & \texttt{19,023.3×} (MAE \texttt{37,800×}) & FP64 CPU, \texttt{27,648} outputs \\
+Backward \texttt{weight\_\allowbreak{}grad} (\texttt{max\_\allowbreak{}abs\_\allowbreak{}err}) & \texttt{0.0196} & \texttt{2.50e-6} & \texttt{7,840.0×} (MAE \texttt{18,900×}) & FP64 CPU, \texttt{3,456} outputs \\
+64-conv DRUNet (\texttt{3} \texttt{ConvTranspose2d}, \texttt{max\_\allowbreak{}abs\_\allowbreak{}diff}) & \texttt{0.000416} (\texttt{61/\allowbreak{}64} marked) & \texttt{5.36e-7} (\texttt{64/\allowbreak{}64} marked) & \texttt{776.1×} (MAE \texttt{5.22e-5 → 5.64e-8}, \texttt{925.5×}) & FP32 CPU, \texttt{PHerc. 139} \texttt{64×64} crop \\
+178-conv 3D surface net (\texttt{6} \texttt{ConvTranspose3d}, flips) & \texttt{441} (\texttt{172/\allowbreak{}178} marked) & \texttt{11} (\texttt{178/\allowbreak{}178} marked) & \texttt{40.1×} (Dice \texttt{0.086202 → 0.086212} vs CPU \texttt{0.086219}) & FP32 CPU, \texttt{PHerc. 172} \texttt{128\textsuperscript{3}} crop \\
+\end{longtable}
+}
+
+\textbf{Additional PRs and GPU kernels.} Two further \texttt{ScrollPrize/\allowbreak{}villa} PRs carry benchmark tables in their PR descriptions (no standalone CSV under \texttt{vesuvius-worklog/\allowbreak{}data/\allowbreak{}}):
+
+\begin{itemize}
+  \item \texttt{ScrollPrize/\allowbreak{}villa\#3249}: loading the 2.57 GB 3D segmentation checkpoint (WSM checkpoint) with \texttt{weights\_\allowbreak{}only=True, mmap=True} reports 3.65× faster load, 3.68× lower \texttt{VmHWM} peak random-access memory (RAM), and 0.0 diff on \texttt{PHerc. 814}, \texttt{PHerc. 1203}, and \texttt{PHerc. 139}.
+  \item \texttt{ScrollPrize/\allowbreak{}villa\#3250}: WSM Goldstein residue-aware branch-cut phase unwrapping and winding/UV geometry QA reports 100.00\% coverage on a \texttt{384\textsuperscript{3}} scroll benchmark; the portable CPU implementation resides in \texttt{vesuvius\_\allowbreak{}core.fields.unwrap} [4].
+  \item In \texttt{mh0pe/\allowbreak{}fast-ink-maps} [3], grouped 5-depth Blackwell B200 runs on 36 \texttt{PHerc. 1545} sheets (152.6 cm\textsuperscript{2}) ran in 255 s and 236 s (7.2× and 7.7× vs 1,825 s projected baseline; \texttt{1,480/\allowbreak{}1,480} byte-identical output files across all six new-program setups; \texttt{27/\allowbreak{}27} B200↔B300 byte parity on \texttt{PHerc. 841}). Against stock \texttt{BF16} Reader V5, \texttt{FP16}+\texttt{FP32}-sum differed by \texttt{1/\allowbreak{}254} in 8.5\% of pixels (all but 24 within \texttt{2/\allowbreak{}254}; max \texttt{55/\allowbreak{}254}) while achieving 0.0000183 mean absolute error (MAE) vs \texttt{FP32} (max 0.00025) compared with 0.00064 (max 0.0040) for stock \texttt{BF16} (18–35× closer). In \texttt{mh0pe/\allowbreak{}vesuvius-accelerators} [4], CUDA \texttt{exact3} FP64 trilinear sampling matched CPU (\texttt{diff = 0}) at 0.2304 ms kernel / 5.866 ms e2e vs 50.048 ms CPU coherent (217.2× / 8.53×), and neighbor lookup matched the Numba reference byte-for-byte across >1.4M queries on \texttt{PHerc. 332}.
+  \item \textbf{\texttt{adambetka2/\allowbreak{}herculex\#21} (\texttt{mh0pe/\allowbreak{}faster-herculex}) [10]:} Across 12 alternating benchmark configurations (46 runs) on \texttt{PHerc. 332}, \texttt{PHerc. 1203}, and \texttt{PHerc. 1299}, CPU \texttt{--mode m7} tracing sped up by 1.73–2.27× (1.92× on \texttt{PHerc. 1299} whole-slab trace, 2.27× on \texttt{PHerc. 332} whole-slab trace, 1.01× on two-slab stitch), with \textbf{10,883/10,883} emitted files SHA-256 identical (excluding wall-clock \texttt{seconds} fields). Standalone single-core turn-number solving on \texttt{1299-z2304-3072} fell from 43.503 s to 7.244 s (6.0× with AVX-512; 9.785 s / 4.4× scalar \texttt{HX\_\allowbreak{}TURNS\_\allowbreak{}PLAIN=1}). Both \texttt{unroll/\allowbreak{}psort.h} and \texttt{level\_\allowbreak{}solver.c}/\texttt{level\_\allowbreak{}turns*.h} passed \texttt{ClangIR 20.0.0git} (0 \texttt{.cir}/\texttt{.ll} diff), \texttt{GCC -O2}/\texttt{-O3} \texttt{.so} SHA-256 parity, and \texttt{zword 0.2.6} equivalence while rejecting planted mutants (\texttt{< 0} → \texttt{<= 0} in \texttt{hx\_\allowbreak{}lower}; \texttt{by == -1} → \texttt{by == -2} in \texttt{level\_\allowbreak{}turns\_\allowbreak{}engine.h}).
+\end{itemize}
+
+\section*{5. Negative results and sources of error}
+
+\begin{itemize}
+  \item \textbf{Rejected non-exact or slower GPU kernels.} In \texttt{mh0pe/\allowbreak{}vesuvius-accelerators}, hardware \texttt{tex3D<float>} interpolation ran faster (0.1072 ms) but caused 697,023 \texttt{uint8} diffs (coherent) and 615,158 (random) relative to FP64 trilinear sampling, so it was rejected. FP8 readers (4.5–12.7× slower, \texttt{maxD = 34}), TensorRT 10.16 (3.8–8.3× slower, personal recollection, no retained JSON), OptiX cold BVH (309 ms vs 0.41 ms CPU lookup), and B200 hardware deflate/LZ4 decompression (0.039 ms raw 2 MiB copy vs 0.087 ms + 0.93 ms CPU repack/decode) were likewise rejected.
+  \item \textbf{Unrepaired \texttt{flow80.cu} barrier ordering.} As formalized by \texttt{copies\_\allowbreak{}late} (\texttt{Fourth.lean}), waiting for \texttt{cp.async} \textit{after} entering a barrier passed accuracy limits on \texttt{PHerc. 841} and 814 yet produced nondeterministic outputs (\texttt{4/\allowbreak{}105} passes differing, up to \texttt{2/\allowbreak{}65,535}). Output-tolerance checks alone would have missed this race.
+  \item \textbf{Hardware batch-size dependence in library convolutions.} On A100 (\texttt{ten/\allowbreak{}a100/\allowbreak{}README.md}), cuDNN chose different accumulation orders when batch size varied between 4 and 8 squares, changing final digits by up to \texttt{9/\allowbreak{}65,535} until inputs were padded/grouped to fixed batches of 8.
+  \item \textbf{Unverified PTX ordering in retired kernels.} Two retired Blackwell kernels (\texttt{flow\_\allowbreak{}v2.cu} with \texttt{RK = 3} and \texttt{start\_\allowbreak{}v1.cu}'s second convolution) issued replacing and accumulating matrix instructions with mismatched start/width descriptors; \texttt{order\_\allowbreak{}not\_\allowbreak{}promised} in \texttt{Second.lean} showed PTX ISA 9.7.18.6.2 does not guarantee their order.
+  \item \textbf{Historical CSV drift on \texttt{\#3246}.} \texttt{villa\_\allowbreak{}intensity\_\allowbreak{}sampling.csv} records \texttt{max\_\allowbreak{}stat\_\allowbreak{}diff} of \texttt{6.104e-07} to \texttt{6.104e-06} and predates commit \texttt{664678b}, which added exact \texttt{(z, y, x)} proposal-order preservation; pre-\texttt{664678b} timings cannot be quoted as post-\texttt{664678b} speedups without re-running.
+\end{itemize}
+
+\section*{6. Limitations}
+
+This work defines a sharp boundary between formal proof and empirical measurement:
+
+\begin{itemize}
+  \item \textbf{Exact integer/ring arithmetic only.} Every Lean 4 theorem holds over exact integers (\texttt{Nat}/\texttt{Int}) or abstract commutative rings. IEEE-754 floating-point non-associativity, denormals, \texttt{TF32}/\texttt{BF16} precision modes (analyzed in companion precision preprint Paper 20 [9], alongside \texttt{pytorch/\allowbreak{}xla\#9779}), and hardware rounding/truncation behavior are \textbf{not} formally proven. For example, the A100 matrix unit was measured empirically to truncate toward zero (\texttt{5.7, 21.5, 42.5, 84.4 × 2\textasciicircum{}-24} after \texttt{18, 72, 144, 288} instructions); \texttt{Fourth.lean}'s bound (\texttt{81*M/\allowbreak{}2\textasciicircum{}23}) holds \textit{given} that measured model, not from vendor specification.
+  \item \textbf{Hand-transcribed proof models.} Index formulas, loops, and barrier placements in \texttt{Second.lean}–\texttt{Fifth.lean} were transcribed manually from CUDA/Python source. A transcription mismatch or subsequent code edit would go unnoticed by Lean unless caught by runtime tests (\texttt{again80.py}, \texttt{server.sh}, \texttt{PantheonSim}).
+  \item \textbf{Unmodeled GPU subsystems.} \texttt{PROOFS.md} explicitly excludes softmax and SiLU silicon implementations, NVIDIA library convolutions, host weight-packing routines, \texttt{permit}/\texttt{seen}/\texttt{free} tensor-memory counters, and newer kernels (\texttt{up.cu}, \texttt{down.cu}, \texttt{small.cu}, \texttt{mix}).
+  \item \textbf{\texttt{PantheonSim} is not physical silicon timing.} Simulated B200 CI validates API execution, memory-budget telemetry, and 0-byte CPU-vs-GPU arithmetic parity without physical cards, but cannot measure real HBM bandwidth, power caps, or undocumented silicon instruction ordering.
+  \item \textbf{Spatial discretization dominates arithmetic error.} As shown in companion preprint \textbf{Paper 13} [5], shifting the \texttt{Reader V5} tile grid by 96 px flipped \textbf{5,072 of 440,605} binary decisions at threshold 0.50, compared with \textbf{8} flips for \texttt{FP16} versus \texttt{FP32} (median area under the receiver operating characteristic curve (AUROC) change 0.0000 for both). Bit-exact kernel verification cannot substitute for robustness checks against spatial sampling and ground-truth labels.
+  \item \textbf{No external benchmark or PR-table re-audit.} \texttt{ScrollPrize/\allowbreak{}villa\#3249} and \texttt{\#3250} metrics originate from PR descriptions without standalone comma-separated values (CSV) files in \texttt{vesuvius-worklog/\allowbreak{}data/\allowbreak{}}, and third-party fast readers (\texttt{inkrs}, \texttt{sheetstream}, \texttt{reader-v5-fast}) were not benchmarked head to head. All work was performed with AI agents under author direction and has not been peer reviewed.
+\end{itemize}
+
+\section*{7. Discussion}
+
+Combining lightweight formal proofs with runtime parity gates shifts the verification burden away from brittle end-to-end tolerance heuristics. Standard neural-network porting workflows often ask whether an optimized output looks close enough to the baseline; yet \texttt{copies\_\allowbreak{}late} (\texttt{flow80.cu}) and \texttt{order\_\allowbreak{}not\_\allowbreak{}promised} (PTX ISA 9.7.18.6.2) demonstrate bugs that can pass mean-error checks almost every time while failing intermittently in production, and \texttt{pytorch/\allowbreak{}xla\#9779} demonstrates silent precision loss that turns 11 boundary flips into 441 without raising any exception.
+
+At the same time, formal methods should be scoped honestly to what they actually certify. Proving \texttt{CountStats.lean} eliminates the possibility that 256-bin histogram normalization diverges from sorting on \textit{any} \texttt{uint8} input, enabling a 13.8–14.5× speedup and 4.13× RAM cut with \texttt{max\_\allowbreak{}abs\_\allowbreak{}diff = 0.0}—and rejecting \texttt{MUTANT\_\allowbreak{}omit\_\allowbreak{}lut0\_\allowbreak{}zero} proves the check has teeth. Proving \texttt{Fourth.lean} eliminates register aliasing and async-copy barrier races under the modeled schedule. None of those theorems, however, reduce the 5,072 threshold flips produced by a 96 px tile-grid shift (Paper 13) [5], nor do they prove that a faster ink map detects true historical carbon ink rather than fiber texture. A trustworthy scientific pipeline treats formal equivalence, compiler IR checking, \texttt{PantheonSim} parity, precision audits (\texttt{TF32}/\texttt{BF16}/\texttt{FP16}/\texttt{FP32}), and spatial/label controls as non-interchangeable layers.
+
+\section*{8. Conclusions}
+
+We machine-checked 379 Lean 4.37.1 theorems across six files in \texttt{mh0pe/\allowbreak{}fast-ink-maps} (0 \texttt{sorry}, 0 \texttt{native\_\allowbreak{}decide}, standard axioms only), rejected 7 single-bug mutants across \texttt{Wrong.lean}, \texttt{Wrong4.lean}, and \texttt{Wrong5.lean}, passed \texttt{7/\allowbreak{}7} cross-language equivalence suites (\texttt{TurboLean}, \texttt{PastaLean}, \texttt{ClangIR}, \texttt{zword}) including a 40-theorem \texttt{Lean 4.37.1} suite, and verified 0-byte CPU-vs-GPU parity on simulated B200 hardware (\texttt{PantheonSim}). Backed by these checks, exact \texttt{uint8} histogram/\texttt{cv2.LUT} normalization (\texttt{DomRusso2/\allowbreak{}reader-v5\#4}) delivered 13.838–14.532× single-tile speedup with 0.0 diff and 4.13× lower peak RAM, chunk-grouped Zarr sampling (\texttt{ScrollPrize/\allowbreak{}villa\#3246}) cut local chunk reads from 2,000 to 27 (56.79–62.94× pre-\texttt{664678b}), and \texttt{mat\_\allowbreak{}mul\_\allowbreak{}precision()} propagation (\texttt{pytorch/\allowbreak{}xla\#9779}) cut TPU v5e 3D surface-net decision flips from 441 to 11. Together with companion PRs (\texttt{ScrollPrize/\allowbreak{}villa\#3249}, \texttt{\#3250}) and Blackwell/Ampere kernels, these results show that large virtual unrolling speedups are achievable without sacrificing exact algebraic or concurrency invariants—provided floating-point rounding, \texttt{TF32}/\texttt{BF16} precision modes, hardware ordering assumptions, and spatial tile-grid effects remain bounded empirically.
+
+\section*{9. Contributions and acknowledgements}
+
+Proofs, tooling, benchmarks, and manuscript text were prepared by artificial intelligence (AI) agents under author direction; no external formal-methods or papyrology reviewer has audited this preprint. Upstream software and formats credited include \textbf{Reader V5} by Domenico Russo (\texttt{DomRusso2/\allowbreak{}reader-v5}, weights \texttt{CC BY-NC 4.0}, not redistributed) [6], \textbf{Reader V3} and \texttt{villa} by the Vesuvius Challenge (\texttt{ScrollPrize/\allowbreak{}villa}, MIT) [7], \texttt{vc-delta3d} (MIT), \textbf{Lean 4}, \textbf{TurboLean}, \textbf{PastaLean}, \textbf{ClangIR}, \textbf{zword}, and \textbf{PantheonSim} (\texttt{pantheongpu/\allowbreak{}pantheonsim}). Scroll-derived measurements follow the Vesuvius Challenge Open Data terms (\textbf{CC BY-NC 4.0}) [1, 2].
+
+\section*{10. Data and code availability}
+
+\begin{itemize}
+  \item \textbf{Proof receipts and CSV benchmarks (MIT):} \href{https://github.com/mh0pe/vesuvius-worklog}{mh0pe/vesuvius-worklog} (\texttt{data/\allowbreak{}equivalence\_\allowbreak{}proofs\_\allowbreak{}summary.json}, \texttt{data/\allowbreak{}reader\_\allowbreak{}v5\_\allowbreak{}uint8\_\allowbreak{}normalise.csv}, \texttt{data/\allowbreak{}villa\_\allowbreak{}intensity\_\allowbreak{}sampling.csv}, \texttt{data/\allowbreak{}pytorch\_\allowbreak{}xla\_\allowbreak{}conv\_\allowbreak{}precision.csv}).
+  \item \textbf{Lean 4.37.1 proof sources, CUDA kernels, and \texttt{PantheonSim} CI (MIT):} \href{https://github.com/mh0pe/fast-ink-maps}{mh0pe/fast-ink-maps} (\texttt{proof/\allowbreak{}CountStats.lean}, \texttt{ten/\allowbreak{}proof/\allowbreak{}PROOFS.md}, \texttt{ten/\allowbreak{}proof/\allowbreak{}lean/\allowbreak{}*.lean}, \texttt{cut\_\allowbreak{}on\_\allowbreak{}card/\allowbreak{}}) and \href{https://github.com/mh0pe/vesuvius-accelerators}{mh0pe/vesuvius-accelerators} (\texttt{native/\allowbreak{}vesuvius\_\allowbreak{}spatial\_\allowbreak{}core.h}, \texttt{vesuvius\_\allowbreak{}core/\allowbreak{}fields/\allowbreak{}}).
+  \item \textbf{Upstream pull requests:} \href{https://github.com/DomRusso2/reader-v5/pull/4}{\texttt{DomRusso2/\allowbreak{}reader-v5\#4}}, \href{https://github.com/ScrollPrize/villa/pull/3246}{\texttt{ScrollPrize/\allowbreak{}villa\#3246}}, \href{https://github.com/ScrollPrize/villa/pull/3249}{\texttt{ScrollPrize/\allowbreak{}villa\#3249}}, \href{https://github.com/ScrollPrize/villa/pull/3250}{\texttt{ScrollPrize/\allowbreak{}villa\#3250}}, \href{https://github.com/pytorch/xla/pull/9779}{\texttt{pytorch/\allowbreak{}xla\#9779}}, and \href{https://github.com/adambetka2/herculex/pull/21}{\texttt{adambetka2/\allowbreak{}herculex\#21}} (benchmark suite \& patches: \href{https://github.com/mh0pe/faster-herculex}{\texttt{mh0pe/\allowbreak{}faster-herculex}}).
+  \item \textbf{Data attribution \& license:} Scroll-derived inputs follow \href{https://scrollprize.org/data}{Vesuvius Challenge Open Data} (\textbf{CC BY-NC 4.0}), with mandatory citation of \textbf{EduceLab-Scrolls} (\texttt{arXiv:2304.02084}) [2]. No CT volumes, \texttt{CC BY-NC 4.0} ink maps, or model weights are redistributed here.
+\end{itemize}
+
+\section*{References}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item[1.] Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. 2026. \textit{Vesuvius Challenge - CT Scans of Herculaneum Papyri}. Registry of Open Data on AWS, CC BY-NC 4.0. \url{https://scrollprize.org/data}
+  \item[2.] Stephen Parsons, C. Seth Parker, Christy Chapman, Mami Hayashida, W. Brent Seales. 2023. \textit{EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri Using X-ray CT.} \texttt{arXiv:2304.02084}. \url{https://arxiv.org/abs/2304.02084}
+  \item[3.] Madison Steiner (\texttt{mh0pe}). 2026. \textit{\texttt{fast-ink-maps}: Blackwell B200/B300 CUDA ink-map rendering, on-card cutting, and Lean 4 proofs}. GitHub repository (MIT). \url{https://github.com/mh0pe/fast-ink-maps}
+  \item[4.] Madison Steiner (\texttt{mh0pe}). 2026. \textit{\texttt{vesuvius-accelerators} (formerly \texttt{verda-offload}): Shared \texttt{vesuvius\_\allowbreak{}core} package, C99/OpenMP kernels, and 3D field operators}. GitHub repository (MIT). \url{https://github.com/mh0pe/vesuvius-accelerators}
+  \item[5.] Madison Steiner (\texttt{mh0pe}). 2026. \textit{Numerical reproducibility of papyrus ink maps across arithmetic formats, tile grids and accelerators}. Research preprint 13, \texttt{vesuvius-worklog}. \url{https://github.com/mh0pe/vesuvius-worklog/blob/main/papers/13-numerical-reproducibility-of-papyrus-ink-maps.md}
+  \item[6.] Domenico Russo. 2026. \textit{Reader V5: whole rows of letters on sheets it was never trained on}. GitHub \texttt{DomRusso2/\allowbreak{}reader-v5} (weights CC BY-NC 4.0). \url{https://github.com/DomRusso2/reader-v5}
+  \item[7.] Vesuvius Challenge. 2026. \textit{\texttt{ScrollPrize/\allowbreak{}villa}: Core Vesuvius Challenge toolkit}. GitHub repository (MIT). \url{https://github.com/ScrollPrize/villa}
+  \item[8.] PantheonGPU. 2026. \textit{PantheonSim: Simulated NVIDIA B200 GPU CI environment}. GitHub repository. \url{https://github.com/pantheongpu/pantheonsim}
+  \item[9.] Madison Steiner (\texttt{mh0pe}). 2026. \textit{Silent loss of precision in transposed convolutions on a tensor processing unit during papyrus surface segmentation}. Research preprint 20, \texttt{vesuvius-worklog}. \url{https://github.com/mh0pe/vesuvius-worklog/blob/main/papers/20-tpu-transposed-convolution-precision-loss.md}
+  \item[10.] Madison Steiner (\texttt{mh0pe}). 2027. \textit{\texttt{faster-herculex}: 1.7–2.3× faster byte-identical CPU sheet tracing and 6.0× faster incremental turn solver for HerculeX}. GitHub repository (MIT; sample puzzles/pictures CC BY-NC 4.0) and upstream pull request \texttt{adambetka2/\allowbreak{}herculex\#21}. \url{https://github.com/mh0pe/faster-herculex}
+\end{enumerate}
+
+\end{document}

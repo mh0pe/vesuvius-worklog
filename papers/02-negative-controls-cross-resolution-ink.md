@@ -2,6 +2,8 @@
 
 *Preprint · Madison Steiner (`mh0pe`) · 31 December 2026 · Not peer reviewed · Prepared with AI agents under author direction*
 
+*Formats: **Markdown** · [LaTeX](latex/02-negative-controls-cross-resolution-ink.tex) · [PDF](pdf/02-negative-controls-cross-resolution-ink.pdf)*
+
 ## Abstract
 
 When an ink model reproduces a candidate mark on a sharper scan of carbonized papyrus, how much evidence does that give for ink? We compared marks selected by two coarse readers with marks on presumed blank backs and randomly selected controls. On PHerc. 1203, the canonical sharp model accepted 78 of 111 candidate marks (70%, 95% interval 61–79%). On PHerc. 841 the same model accepted 33 of 51 marks on the back (65%, 48–80%), 4 of 60 random spots there and 149 of 158 marks on the written face. The back result triggered the prespecified withdrawal of the ink claim on PHerc. 1203. In a subsequent comparison on the same PHerc. 841 locations, Hecate accepted 15 of the 51 back marks (29%, 15–43%) and 1 of 60 random spots. The canonical model also accepted all 15. The backs lack photographic verification, and one surface contributed 13 of Hecate’s 15 accepted marks. On PHerc. 332, where a single scan was sampled at two resolutions, the models accepted 101 and 57 of 120 back marks, respectively. Sharp-scan agreement depends on the model and on how locations are selected. Random background spots alone can substantially understate acceptance among selected marks on the same surface.

@@ -2,6 +2,8 @@
 
 *Research preprint · 31 December 2026 · Not peer reviewed · Prepared with AI agents under author direction*
 
+*Formats: **Markdown** · [LaTeX](latex/18-when-vesuvius-surface-score-rewards-merged-sheets.tex) · [PDF](pdf/18-when-vesuvius-surface-score-rewards-merged-sheets.pdf)*
+
 > **Public Preprint Scope Note:** This public preprint presents the complete mathematical and synthetic 2D (plus singleton-depth `1 × 96 × 96` host-package) surface-scoring evaluation across `132` separate-sheet and `132` spiral configurations, together with the independent simulated density-profile control. One embargoed measured-cube subsection from the internal manuscript has been omitted pending organizer publication clearance through 25 June 2027.
 
 ## Abstract

@@ -2,6 +2,8 @@
 
 *Preprint · Madison Steiner (`mh0pe`) · 31 December 2026 · Not peer reviewed · Prepared with AI agents under author direction*
 
+*Formats: **Markdown** · [LaTeX](latex/13-numerical-reproducibility-of-papyrus-ink-maps.tex) · [PDF](pdf/13-numerical-reproducibility-of-papyrus-ink-maps.pdf)*
+
 ## Abstract
 
 Reader V5 selects an arithmetic format according to the graphics card used to detect ink in X-ray scans. We compared numerical errors, threshold decisions and agreement with high-resolution model maps. In nine adjacent tiles on each of two Herculaneum scrolls, computing the final weighted sum in 32 bits more than halved the mean discrepancy between implementations. Across 12 further neighbourhoods on three manuscripts, that sum produced the largest individual change in V5 at every site. Convolution order ranked first throughout for V3. On a T4 graphics processor, five arithmetic policies and a displaced tile grid were tested in 12 disjoint windows on three PHerc. 841 surfaces. Relative to 32-bit arithmetic, median window mean absolute errors were 0.000445 for bfloat16, 0.0000511 for float16 and 0.0000240 for float16 with a 32-bit final sum. At a threshold of 0.50, shifting the float16 grid by 96 pixels changed 5,072 of 440,605 decisions, compared with eight for float16 versus 32-bit arithmetic. In ten windows containing both reference classes, the median change in area under the receiver operating characteristic curve was zero for every intervention. With whole-number arithmetic, a T4 and a tensor processing unit reproduced the same V5 reverse map after 453 tiles and identical checksums for all 24 directional maps from an older detector at 12 sites. Agreement across devices leaves accuracy on independently labelled ink unresolved.

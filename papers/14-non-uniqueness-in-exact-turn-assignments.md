@@ -2,6 +2,8 @@
 
 *Preprint · Madison Steiner (`mh0pe`) · 31 December 2026 · Not peer reviewed · Prepared with AI agents under author direction*
 
+*Formats: **Markdown** · [LaTeX](latex/14-non-uniqueness-in-exact-turn-assignments.tex) · [PDF](pdf/14-non-uniqueness-in-exact-turn-assignments.pdf)*
+
 ## Abstract
 
 Exact optimization of turn numbers for papyrus patches can leave several physically different assignments with the same objective value. We quantified this ambiguity for three stored HerculeX problems from two Herculaneum scrolls, including a smaller problem nested in a larger slab. An independently implemented flow certificate verified each optimum. Relative to a reference group in the largest connected component, 248 of 26,414 patches, 1,855 of 219,739 patches and 7,566 of 789,607 patches could take another turn at equal cost. Allowing the cost of violating one median-weight constraint by one turn raised the proportion that could move individually to 21–27%. A shorter search found the same minimum with 0.65–0.92% of patches assigned different turns. A separate implementation accelerated the processor tracing stage 1.7–2.3-fold with byte-identical output, chiefly by accelerating the surface search. The available catalogue associations on PHerc. 1451 provide no independently labelled wrong-sheet alternative for a physical comparison. The results quantify uncertainty in the specified objective and establish numerical reproducibility. Which of the equally optimal assignments follows the papyrus remains unknown.

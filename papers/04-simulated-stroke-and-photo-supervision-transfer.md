@@ -2,6 +2,8 @@
 
 *Preprint · Madison Steiner (`mh0pe`) · 31 December 2026 · Not peer reviewed · Prepared with AI agents under author direction*
 
+*Formats: **Markdown** · [LaTeX](latex/04-simulated-stroke-and-photo-supervision-transfer.tex) · [PDF](pdf/04-simulated-stroke-and-photo-supervision-transfer.pdf)*
+
 ## Abstract
 
 Simulated ink could reduce the need for photograph-derived labels in X-ray computed tomography of carbonized papyrus. We tested whether detectors that locate planted strokes also find ink identified by infrared photography on three opened Herculaneum papyri. The main detector recovered 386 of 584 faint simulated strokes. On unmodified CT, 643 of its 3,230 points lay on photographed ink (19.9%), close to the ink share of the area searched (20.0%). Two photograph-supervised models scored 37.2% and 36.0% in a retrospective comparison at matched sampling and window size. We then crossed two network architectures with both training regimes, using the same starting weights within each pair and holding out one papyrus at a time. Across two seeds and 646 mixed windows, photograph supervision increased the fraction of points on real ink by 1.78 percentage points for a U-Net (95% spatial block interval −0.21 to 3.81) and 1.49 points for a plane-group ResNet (−0.49 to 3.37). In a separate test, we replaced voxel columns inside measured stroke outlines. A reader trained on these transplants placed 76.75% of its points inside outlines filled with donor ink and 77.15% inside the same outlines filled with apparently bare tissue (difference −0.40 points, −1.49 to 0.66). On unmodified CT, it placed 16.95% of its points on photographed ink. Thus a transfer procedure can supply a strong localisation cue even without annotated donor ink.
