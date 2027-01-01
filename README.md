@@ -166,7 +166,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 21:07 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 21:33 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -230,7 +230,7 @@ _1.7–2.3x faster byte-identical CPU `unroll-trace` and incremental min-cut tur
 ### [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) (First-party repository)
 _Local sub-voxel registration moving traced sheets to rebuilt `vctomo-pag1000` scans._
 
-- `2027-01-01` **[open]** [#7](https://github.com/mh0pe/marks-between-scans/pull/7) — fix: count places that are empty on the old scan apart from the new one
+- `2027-01-01` **[merged]** [#7](https://github.com/mh0pe/marks-between-scans/pull/7) — fix: count places that are empty on the old scan apart from the new one
 
 ### [Nicodol/spiralcheck](https://github.com/Nicodol/spiralcheck)
 
