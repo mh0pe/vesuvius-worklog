@@ -92,6 +92,13 @@ license = "CC BY-NC 4.0"
 summary = "Paired and single-view research adapters on frozen B2 features for damaged Greek letter crops (1,022 / 1,440 vs 730 / 1,440 baseline)."
 
 [[assets]]
+id = "mh0pe/vesuvius-b2-greek-letter-reader-finetuned"
+kind = "hf-model"
+url = "https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-finetuned"
+license = "CC BY-NC 4.0"
+summary = "B2 taught further on 2,575 letters of rolled scrolls and on blank papyrus: a letter share of .5 or more on 2% of blank backs (original 62%), first name right on 89% of 1,076 letters of left-out scrolls (original 81%)."
+
+[[assets]]
 id = "mh0pe/vesuvius-atlas-30k-crosswalk"
 kind = "hf-dataset"
 url = "https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk"
@@ -202,6 +209,13 @@ date = "2026-12-30"
 project = "huggingface/mh0pe"
 title = "Model release: vesuvius-b2-greek-letter-reader-paired (damaged-crop adapters on frozen B2, CC BY-NC 4.0)"
 url = "https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired"
+kind = "release"
+
+[[manual_entries]]
+date = "2027-01-01"
+project = "huggingface/mh0pe"
+title = "Model release: vesuvius-b2-greek-letter-reader-finetuned (B2 on letters of rolled scrolls, blank backs called a letter 62% -> 2%, CC BY-NC 4.0)"
+url = "https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-finetuned"
 kind = "release"
 
 [[manual_entries]]

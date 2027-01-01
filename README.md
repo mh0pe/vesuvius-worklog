@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
 
-Central hub for [`mh0pe`](https://github.com/mh0pe)'s open-source [Vesuvius Challenge](https://scrollprize.org/) engineering and research portfolio: **6 MIT-licensed GitHub repositories**, **4 Hugging Face models & datasets**, **5 upstream pull requests**, **11 publication-cleared research preprints**, formal equivalence proof receipts, and reproducible benchmark CSVs/charts. The catalog and rolling 3-month changelog sync hourly via GitHub Actions from [`worklog.toml`](worklog.toml) and public GitHub and Hugging Face APIs.
+Central hub for [`mh0pe`](https://github.com/mh0pe)'s open-source [Vesuvius Challenge](https://scrollprize.org/) engineering and research portfolio: **6 MIT-licensed GitHub repositories**, **5 Hugging Face models & datasets**, **5 upstream pull requests**, **11 publication-cleared research preprints**, formal equivalence proof receipts, and reproducible benchmark CSVs/charts. The catalog and rolling 3-month changelog sync hourly via GitHub Actions from [`worklog.toml`](worklog.toml) and public GitHub and Hugging Face APIs.
 
 ## Ecosystem Architecture
 
@@ -30,11 +30,12 @@ flowchart LR
         HUNT["vesuvius-hunt-skill (Review & Controls)"]
     end
 
-    subgraph HF["4 Hugging Face Releases"]
+    subgraph HF["5 Hugging Face Releases"]
         MGS["megasheet-geometry (23 Specimens)"]
         CW["atlas-30k-crosswalk (36 Specimens)"]
         B2["b2-greek-letter-reader (4-Fold B2)"]
         B2P["b2-greek-letter-reader-paired (Adapters)"]
+        B2F["b2-greek-letter-reader-finetuned (Rolled Scrolls)"]
     end
 
     subgraph UP["5 Upstream Pull Requests"]
@@ -77,6 +78,7 @@ flowchart LR
     MGS --> P19
     CW --> P19
     B2 --> B2P
+    B2 --> B2F
     B2 --> P04
     B2P --> P04
 
