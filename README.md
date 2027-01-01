@@ -165,14 +165,41 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 13:07 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 13:11 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
 ### [adambetka2/herculex](https://github.com/adambetka2/herculex) (Upstream contribution)
 _3D papyrus sheet tracer (`unroll-trace`) and min-cut turn-number solver._
 
+- `2027-01-01` **[open]** [#23](https://github.com/adambetka2/herculex/pull/23) — save-graph: emit pre-merge surfel_patch.bin and certified Picard-Queyranne open_turns.bin
+- `2027-01-01` **[open]** [#22](https://github.com/adambetka2/herculex/pull/22) — Load WSM checkpoints with weights_only=True and mmap=True
 - `2027-01-01` **[open]** [#21](https://github.com/adambetka2/herculex/pull/21) — perf(unroll): 1.7-2.3x faster byte-identical CPU tracing and incremental kept-flow turn cuts
+
+### [DomRusso2/reader-v5](https://github.com/DomRusso2/reader-v5) (Upstream contribution)
+_Reader V5 3D ink detection network and CLI._
+
+- `2027-01-01` **[open]** [#7](https://github.com/DomRusso2/reader-v5/pull/7) — Add --shifts single-fetch multi-depth slab reuse for read-sv and read-tifxyz
+- `2027-01-01` **[open]** [#6](https://github.com/DomRusso2/reader-v5/pull/6) — Support mask.png meshes and optional vc-delta3d (.vcd3d.zarr) scans
+- `2027-01-01` **[open]** [#5](https://github.com/DomRusso2/reader-v5/pull/5) — fix(network): accumulate branch logits in fp32 and mmap-load checkpoints
+
+### [ScrollPrize/villa](https://github.com/ScrollPrize/villa) (Upstream contribution)
+_Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
+
+- `2027-01-01` **[open]** [#3265](https://github.com/ScrollPrize/villa/pull/3265) — voi: add optional union-dilution and GT-support merge diagnostics
+- `2027-01-01` **[open]** [#3264](https://github.com/ScrollPrize/villa/pull/3264) — Load nnU-Net inference checkpoints safely with weights_only=True and mmap=True
+- `2027-01-01` **[open]** [#3263](https://github.com/ScrollPrize/villa/pull/3263) — dinovol: load pretrained checkpoints with weights_only=True and mmap=True
+- `2027-01-01` **[open]** [#3262](https://github.com/ScrollPrize/villa/pull/3262) — ink-detection: load optimized_inference checkpoints with weights_only=True and mmap=True
+- `2027-01-01` **[open]** [#3261](https://github.com/ScrollPrize/villa/pull/3261) — ink_detection: handle unlistable HTTP/S3 Zarr groups without crashing
+- `2027-01-01` **[open]** [#3260](https://github.com/ScrollPrize/villa/pull/3260) — docs(community): fix broken/archived links and add mh0pe MIT tools and 18 preprints
+
+### [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align)
+
+- `2027-01-01` **[open]** [#2](https://github.com/AndreasHad04/vctomo-align/pull/2) — feat: add opt-in CT occupancy guard (--mask-empty-ct) and local 72^3 block-shift check
+
+### [aviad12g/tifxyz-doctor](https://github.com/aviad12g/tifxyz-doctor)
+
+- `2027-01-01` **[open]** [#5](https://github.com/aviad12g/tifxyz-doctor/pull/5) — Add exact UV injectivity audit, mask.png contract, and Adobe 8BIMLayr tag 37724 checks
 
 ### [Hugging Face (mh0pe)](https://huggingface.co/mh0pe) (First-party models & datasets)
 _Public Greek letter models and geometry/crosswalk datasets._
@@ -188,6 +215,14 @@ _Curated ecosystem directory and machine-validated JSON resource catalog (243 pu
 _1.7–2.3x faster byte-identical CPU `unroll-trace` and incremental min-cut turn-number solver patch/benchmark suite for HerculeX._
 
 - `2027-01-01` **[release]** [Public release: 1.7–2.3x faster byte-identical CPU sheet tracing and 6.0x faster turn solver for HerculeX](https://github.com/mh0pe/faster-herculex)
+
+### [Nicodol/spiralcheck](https://github.com/Nicodol/spiralcheck)
+
+- `2027-01-01` **[open]** [#1](https://github.com/Nicodol/spiralcheck/pull/1) — Add 64^3 Zarr chunk-parentage leakage audit and paired BCPA metric
+
+### [ScrollPrize/vc-delta3d](https://github.com/ScrollPrize/vc-delta3d)
+
+- `2027-01-01` **[open]** [#31](https://github.com/ScrollPrize/vc-delta3d/pull/31) — recompress_zarr: preflight levels and reject duplicates before opening output
 
 ## December 2026
 
