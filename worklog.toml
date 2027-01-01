@@ -14,6 +14,12 @@ tracked_repos = [
   "DomRusso2/reader-v5",
   "pytorch/xla",
   "adambetka2/herculex",
+  "ScrollPrize/vc-delta3d",
+  "AndreasHad04/vctomo-align",
+  "aviad12g/tifxyz-doctor",
+  "Jinhojeong/vesuvius-surface-geometry-diagnostic",
+  "Nicodol/spiralcheck",
+  "khj1222/vesuvius-challenge",
 ]
 
 exclude_repos = [
