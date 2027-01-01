@@ -166,7 +166,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 15:07 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 16:08 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -182,20 +182,21 @@ _Reader V5 3D ink detection network and CLI._
 
 - `2027-01-01` **[open]** [#7](https://github.com/DomRusso2/reader-v5/pull/7) — Add --shifts single-fetch multi-depth slab reuse for read-sv and read-tifxyz
 - `2027-01-01` **[open]** [#6](https://github.com/DomRusso2/reader-v5/pull/6) — Support mask.png meshes and optional vc-delta3d (.vcd3d.zarr) scans
-- `2027-01-01` **[open]** [#5](https://github.com/DomRusso2/reader-v5/pull/5) — fix(network): accumulate branch logits in fp32 and mmap-load checkpoints
+- `2027-01-01` **[open]** [#5](https://github.com/DomRusso2/reader-v5/pull/5) — fix(network): sum the branch logits in fp32
 
 ### [ScrollPrize/villa](https://github.com/ScrollPrize/villa) (Upstream contribution)
 _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
 
 - `2027-01-01` **[open]** [#3265](https://github.com/ScrollPrize/villa/pull/3265) — voi: add optional union-dilution and GT-support merge diagnostics
-- `2027-01-01` **[open]** [#3264](https://github.com/ScrollPrize/villa/pull/3264) — Load nnU-Net inference checkpoints safely with weights_only=True and mmap=True
-- `2027-01-01` **[open]** [#3263](https://github.com/ScrollPrize/villa/pull/3263) — dinovol: load pretrained checkpoints with weights_only=True and mmap=True
-- `2027-01-01` **[open]** [#3262](https://github.com/ScrollPrize/villa/pull/3262) — ink-detection: load optimized_inference checkpoints with weights_only=True and mmap=True
-- `2027-01-01` **[open]** [#3261](https://github.com/ScrollPrize/villa/pull/3261) — ink_detection: handle unlistable HTTP/S3 Zarr groups without crashing
+- `2027-01-01` **[open]** [#3264](https://github.com/ScrollPrize/villa/pull/3264) — vesuvius: load nnU-Net checkpoints without running pickled code
+- `2027-01-01` **[open]** [#3263](https://github.com/ScrollPrize/villa/pull/3263) — dinovol: load pretrained checkpoints without running pickled code
+- `2027-01-01` **[open]** [#3262](https://github.com/ScrollPrize/villa/pull/3262) — ink-detection: load optimized_inference checkpoints without running pickled code
+- `2027-01-01` **[open]** [#3261](https://github.com/ScrollPrize/villa/pull/3261) — ink_detection: open Zarr volumes on hosts that cannot list them
 - `2027-01-01` **[open]** [#3260](https://github.com/ScrollPrize/villa/pull/3260) — docs(community): fix broken/archived links and add mh0pe MIT tools and 18 preprints
 
 ### [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align)
 
+- `2027-01-01` **[open]** [#3](https://github.com/AndreasHad04/vctomo-align/pull/3) — occupancy: a piece of the scan that can't be read is an error, not empty papyrus
 - `2027-01-01` **[merged]** [#2](https://github.com/AndreasHad04/vctomo-align/pull/2) — feat: add opt-in CT occupancy guard (--mask-empty-ct) and local 72^3 block-shift check
 
 ### [aviad12g/tifxyz-doctor](https://github.com/aviad12g/tifxyz-doctor)
@@ -241,7 +242,7 @@ _PyTorch/XLA compiler lowering (affects TPU transposed and backward convolutions
 _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
 
 - `2026-12-31` **[open]** [#3250](https://github.com/ScrollPrize/villa/pull/3250) — vesuvius: add WSM residue-aware phase unwrapping and winding/UV geometry QA
-- `2026-12-31` **[open]** [#3249](https://github.com/ScrollPrize/villa/pull/3249) — vesuvius: load WSM checkpoints with weights_only=True and mmap=True (3.68x lower peak RAM)
+- `2026-12-31` **[open]** [#3249](https://github.com/ScrollPrize/villa/pull/3249) — vesuvius: load WSM checkpoints without running pickled code
 - `2026-12-31` **[open]** [#3246](https://github.com/ScrollPrize/villa/pull/3246) — vesuvius: chunk-group Zarr intensity sampling and use exact uint8 histogram stats
 
 ### [Hugging Face (mh0pe)](https://huggingface.co/mh0pe) (First-party models & datasets)
