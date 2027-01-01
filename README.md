@@ -149,6 +149,7 @@ flowchart LR
 | [mh0pe/marks-between-scans](https://github.com/mh0pe/marks-between-scans) | MIT | Local sub-voxel registration transferring traced tifxyz sheets to rebuilt vctomo-pag1000 scans (0.19 vox pooled p90 across 1,047 sites). |
 | [mh0pe/vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) | MIT | Shared `vesuvius_core` package, portable C/OpenMP CT kernels, refcounted segment reader, memory guard, and Stage-2 tile screening. |
 | [mh0pe/vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) | MIT | Agent skill for reviewing Herculaneum ink maps, log-odds evidence fusion, layered 3D export, and testing Greek letter/word hypotheses against image and language controls. |
+| [mh0pe/vesuvius-lean-proofs](https://github.com/mh0pe/vesuvius-lean-proofs) | — | Zero-sorry Lean 4 formal equivalence, fixed-point trilerp_q8 word-refinement, discrete byte-valley optimization, and Zarr chunk-slicing proofs for Vesuvius Challenge pipelines |
 | [mh0pe/vesuvius-worklog](https://github.com/mh0pe/vesuvius-worklog) | MIT | Rolling 3-month public changelog, owned asset catalog, 18 research preprints, formal equivalence receipts, and upstream benchmark archive. |
 
 ### Hugging Face Models & Datasets
@@ -165,7 +166,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 13:12 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 14:08 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -195,7 +196,7 @@ _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`
 
 ### [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align)
 
-- `2027-01-01` **[open]** [#2](https://github.com/AndreasHad04/vctomo-align/pull/2) — feat: add opt-in CT occupancy guard (--mask-empty-ct) and local 72^3 block-shift check
+- `2027-01-01` **[merged]** [#2](https://github.com/AndreasHad04/vctomo-align/pull/2) — feat: add opt-in CT occupancy guard (--mask-empty-ct) and local 72^3 block-shift check
 
 ### [aviad12g/tifxyz-doctor](https://github.com/aviad12g/tifxyz-doctor)
 
