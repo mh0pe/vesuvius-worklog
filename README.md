@@ -14,6 +14,7 @@ Public asset catalog, rolling 3-month contribution changelog, formal equivalence
   - [GitHub Repositories](#github-repositories)
   - [Hugging Face Models & Datasets](#hugging-face-models--datasets)
 - [Rolling 3-Month Changelog](#rolling-3-month-changelog)
+- [Research Preprints](#research-preprints)
 - [Upstream Benchmark Data & Charts](#upstream-benchmark-data--charts)
 - [Quick Start & Local Usage](#quick-start--local-usage)
 - [Docker](#docker)
@@ -140,10 +141,23 @@ _Agent skill for reviewing Herculaneum ink maps and Greek hypotheses with contro
 _No public Vesuvius contributions recorded in this month._
 <!-- WORKLOG:END -->
 
+## Research Preprints
+
+Six public research preprints (no `PHerc. Paris 4` analysis, no `PHerc. 1447` measurements, no unapproved candidate readings, **not peer reviewed**) are indexed in [`papers/README.md`](papers/README.md):
+
+- [Paper 02 — Negative controls for cross-resolution confirmation of ink in Herculaneum papyrus scans](papers/02-negative-controls-cross-resolution-ink.md) *(backs [`vesuvius-hunt-skill`](https://github.com/mh0pe/vesuvius-hunt-skill))*
+- [Paper 04 — Transfer of simulated-stroke and photograph-supervised ink detectors to opened Herculaneum papyri](papers/04-simulated-stroke-and-photo-supervision-transfer.md) *(backs [`vesuvius-b2-greek-letter-reader`](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader) & [`vesuvius-b2-greek-letter-reader-paired`](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired))*
+- [Paper 06 — Identifying the written face of Herculaneum papyrus from fibre orientation and air gaps in computed tomography](papers/06-identifying-written-face-from-ct-fibres-and-gaps.md) *(backs [`vesuvius-megasheet-geometry`](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry) & [`vesuvius-accelerators`](https://github.com/mh0pe/vesuvius-accelerators))*
+- [Paper 13 — Numerical reproducibility of papyrus ink maps across arithmetic formats, tile grids and accelerators](papers/13-numerical-reproducibility-of-papyrus-ink-maps.md) *(backs [`fast-ink-maps`](https://github.com/mh0pe/fast-ink-maps) & [`DomRusso2/reader-v5#4`](https://github.com/DomRusso2/reader-v5/pull/4))*
+- [Paper 14 — Non-uniqueness and near-optimality in exact turn assignments for papyrus surface patches](papers/14-non-uniqueness-in-exact-turn-assignments.md) *(backs [`cut-and-rejoin`](https://github.com/mh0pe/cut-and-rejoin))*
+- [Paper 19 — Estimating one-sided papyrus surface area in 34 Herculaneum scans and evaluating denominators for mapping coverage](papers/19-papyrus-surface-area-census-34-scans.md) *(backs [`vesuvius-megasheet-geometry`](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry) & [`vesuvius-atlas-30k-crosswalk`](https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk); `PHerc. Paris 4` subsection removed pending clearance)*
+
 ## Upstream Benchmark Data & Charts
 
 - [`data/reader_v5_uint8_normalise.csv`](data/reader_v5_uint8_normalise.csv) · [`assets/charts/reader-v5-uint8-normalise.png`](assets/charts/reader-v5-uint8-normalise.png) — exact 256-bin `uint8` histogram/LUT normalization for `DomRusso2/reader-v5` ([#4](https://github.com/DomRusso2/reader-v5/pull/4)).
-- [`data/villa_intensity_sampling.csv`](data/villa_intensity_sampling.csv) · [`assets/charts/villa-intensity-sampling.png`](assets/charts/villa-intensity-sampling.png) — chunk-grouped Zarr sampling & exact `uint8` histogram stats for `ScrollPrize/villa` ([#3246](https://github.com/ScrollPrize/villa/pull/3246)).
+- [`data/villa_intensity_sampling.csv`](data/villa_intensity_sampling.csv) · [`assets/charts/villa-intensity-sampling.png`](assets/charts/villa-intensity-sampling.png) — chunk-grouped Zarr sampling & exact `uint8` histogram stats for `ScrollPrize/villa` ([#3246](https://github.com/ScrollPrize/villa/pull/3246)); updated at commit `664678b` to preserve exact `(z, y, x)` proposal order on foreground and sparse-label paths (value-for-value match across 9 runs on `384³` crops of `PHerc0139`, `PHerc0814`, `PHerc1203`; CSV/chart above predate `664678b` and should be re-timed if citing throughput).
+- `ScrollPrize/villa` ([#3249](https://github.com/ScrollPrize/villa/pull/3249)) — WSM checkpoint loading with `weights_only=True, mmap=True` (`3.65×` faster load, `3.68×` lower `VmHWM` on the 2.57 GB DINOvol checkpoint, `0.0` diff on `PHerc0814`/`PHerc1203`/`PHerc0139`; benchmark table in PR description).
+- `ScrollPrize/villa` ([#3250](https://github.com/ScrollPrize/villa/pull/3250)) — WSM Goldstein branch-cut residue-aware phase unwrapping & winding/UV geometry QA (`100.00%` coverage, `384³` scroll benchmark in PR description).
 - [`data/pytorch_xla_conv_precision.csv`](data/pytorch_xla_conv_precision.csv) · [`assets/charts/pytorch-xla-conv-precision.png`](assets/charts/pytorch-xla-conv-precision.png) — Cloud TPU v5e `mat_mul_precision` propagation measurements for `pytorch/xla` ([#9779](https://github.com/pytorch/xla/pull/9779)).
 - [`data/equivalence_proofs_summary.json`](data/equivalence_proofs_summary.json) — formal equivalence proof receipts across `TurboLean`, `PastaLean`, `ClangIR`, and `zword` (7/7 proof suites passing).
 

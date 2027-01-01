@@ -1,0 +1,18 @@
+# Research Preprints
+
+These six preprints are derived from `mh0pe`'s December 2026 Vesuvius Challenge research portfolio. They contain **no `PHerc. Paris 4` analysis**, **no `PHerc. 1447` measurements**, **no unapproved candidate readings**, and **no redistributed third-party foundation-model weights**. All manuscripts were prepared with AI agents under author direction and have **not** been peer reviewed or verified by a papyrologist.
+
+| Paper | Title | Primary Finding | Companion Public Assets |
+| ---: | --- | --- | --- |
+| 02 | [Negative controls for cross-resolution confirmation of ink in Herculaneum papyrus scans](02-negative-controls-cross-resolution-ink.md) | Measures false confirmation when re-checking coarse ink candidates on sharper scans against blank-back and random controls (withdrawing an internal claim 38 min after control firing). | [vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) |
+| 04 | [Transfer of simulated-stroke and photograph-supervised ink detectors to opened Herculaneum papyri](04-simulated-stroke-and-photo-supervision-transfer.md) | 24 matched fits across held-out opened papyri comparing simulated vs. photographic ink supervision and testing bare-tissue-in-outline responses. | [vesuvius-b2-greek-letter-reader](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader), [vesuvius-b2-greek-letter-reader-paired](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired) |
+| 06 | [Identifying the written face of Herculaneum papyrus from fibre orientation and air gaps in computed tomography](06-identifying-written-face-from-ct-fibres-and-gaps.md) | Label-free recto/verso orientation from raw CT fiber direction and air gaps (`103/200` pieces consistent across three placements). | [vesuvius-megasheet-geometry](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry), [vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) |
+| 13 | [Numerical reproducibility of papyrus ink maps across arithmetic formats, tile grids and accelerators](13-numerical-reproducibility-of-papyrus-ink-maps.md) | Shows 96 px tile-grid shifts flip `5,072` binary decisions vs `8` for `FP16`+`FP32`-sum (`0.0000` median AUROC delta); documents exact `T4` ↔ `TPU v5e-1` SHA-256 parity across 36 maps. | [fast-ink-maps](https://github.com/mh0pe/fast-ink-maps), [DomRusso2/reader-v5#4](https://github.com/DomRusso2/reader-v5/pull/4) |
+| 14 | [Non-uniqueness and near-optimality in exact turn assignments for papyrus surface patches](14-non-uniqueness-in-exact-turn-assignments.md) | Quantifies exact objective-value ties in `HerculeX` turn-assignment graphs with an independent min-cost flow certificate. | [cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) |
+| 19 | [Estimating one-sided papyrus surface area in 34 Herculaneum scans and evaluating denominators for mapping coverage](19-papyrus-surface-area-census-34-scans.md) | Estimates ~`311,500 cm²` one-sided papyrus area across 34 scans (`0.975` calibration ratio on `PHerc. 139`; `PHerc. Paris 4` subsection removed pending clearance). | [vesuvius-megasheet-geometry](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry), [vesuvius-atlas-30k-crosswalk](https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk) |
+
+## Attribution & License
+
+Scroll-derived data, statistics, and references follow [Vesuvius Challenge Open Data](https://scrollprize.org/data) (**CC BY-NC 4.0**), with mandatory citation of **EduceLab-Scrolls**:
+
+> Stephen Parsons, C. Seth Parker, Christy Chapman, Mami Hayashida, and W. Brent Seales. 2023. *EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri Using X-ray CT.* arXiv:2304.02084. https://arxiv.org/abs/2304.02084
