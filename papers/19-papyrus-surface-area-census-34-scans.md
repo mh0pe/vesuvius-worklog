@@ -20,7 +20,7 @@ A **turn** is one winding of a roll. A **surface prediction** is a network's mar
 
 ## 2. Data
 
-**Scans.** 34 scans of 34 rolls and pieces from the open data of the Vesuvius Challenge [7]: 15 at 9.36 or 9.37 µm and 113 keV, 11 at 8.64 µm and 116 keV, seven taken at 2.4 µm and 77 or 78 keV and read at a quarter of their size (9.6 µm), and one taken at 2.2 µm and 111 keV and read at 8.86 µm. PHerc. 1447 is sealed by the project and left out. PHerc. 172, 1667 and Paris 4 are not in the census either.
+**Scans.** 34 scans of 34 rolls and pieces from the open data of the Vesuvius Challenge [7]: 15 at 9.36 or 9.37 µm and 113 keV, 11 at 8.64 µm and 116 keV, seven taken at 2.4 µm and 77 or 78 keV and read at a quarter of their size (9.6 µm), and one taken at 2.2 µm and 111 keV and read at 8.86 µm. PHerc. 1447 is sealed by the project and left out. PHerc. 172, PHerc. 1667, and one embargoed specimen are not in the census either.
 
 **Surface prediction.** The public "m7" prediction at threshold 0.2. It is the 3D network from the winning entry of the 2025 to 2026 surface detection contest [8]. Its card names 786 training volumes but not the rolls they came from. The organisers' paper lists PHerc. 139, 1667, 343P, 500P2 and MANBp as training samples of their own surface model [5], so m7 may have seen parts of these too.
 
@@ -233,7 +233,7 @@ Counting, code and text are by AI agents under the direction of the project lead
 - Underlying scans and public `m7` surface prediction model (`scrollprize/surface_m7_nnunet`): [Vesuvius Challenge Open Data](https://scrollprize.org/data) (**CC BY-NC 4.0**).
 - Public changelog and benchmark archive: [mh0pe/vesuvius-worklog](https://github.com/mh0pe/vesuvius-worklog) (MIT).
 
-**Note on exclusions and scope:** A `PHerc. Paris 4` subsection present in the internal draft has been removed from this public preprint pending organizer publication clearance through 25 June 2027. `PHerc. 1447` is excluded as a sealed control, and no protected-slice lists or per-slice records are included. Reader V5 maps remain **CC BY-NC 4.0**.
+**Note on exclusions and scope:** An embargoed specimen subsection present in the internal draft has been removed from this public preprint pending organizer publication clearance through 25 June 2027. `PHerc. 1447` is excluded as a sealed control, and no protected-slice lists or per-slice records are included. Reader V5 maps remain **CC BY-NC 4.0**.
 
 **Data attribution & license:** Scroll-derived data and measurements follow the [Vesuvius Challenge Open Data](https://scrollprize.org/data) terms (**CC BY-NC 4.0**), with mandatory citation of **EduceLab-Scrolls** (`arXiv:2304.02084`).
 
@@ -246,7 +246,7 @@ Counting, code and text are by AI agents under the direction of the project lead
 5. Giorgio Angelotti, Stephen Parsons, Federica Nicolardi, Youssef Nader, Sean Johnson, David Josey et al. 2026. Complete virtual unwrapping and reading of a rolled Herculaneum papyrus. arXiv:2606.29085 (v2, November 2026). https://arxiv.org/abs/2606.29085
 6. Vesuvius Challenge (segmentation report by Hari_Seldon). 2024. State of segmentation and rendering. Vesuvius Challenge newsletter, 3 June 2024. https://scrollprize.substack.com/p/state-of-segmentation-and-rendering
 7. Vesuvius Challenge. 2026. Vesuvius Challenge - CT Scans of Herculaneum Papyri. Registry of Open Data on AWS, CC BY-NC 4.0. https://registry.opendata.aws/vesuvius-challenge-herculaneum-scrolls/
-8. Vesuvius Team (1st place). 2026. 1st Place Solution for the Vesuvius Challenge - Surface Detection Competition. Kaggle write-up, 27 February 2026. https://www.kaggle.com/competitions/vesuvius-challenge-surface-detection/writeups/1st-place-solution-for-the-vesuvius-challenge-su ‡
+8. Vesuvius Team (1st place). 2026. 1st Place Solution for the Vesuvius Challenge - Surface Detection Competition. Kaggle write-up, 27 February 2026. https://www.kaggle.com/competitions/vesuvius-challenge-surface-detection/writeups/1st-place-solution-for-the-vesuvius-challenge-su §
 9. Qualzz20. 2026. ATLAS 15k. Hugging Face dataset. https://huggingface.co/datasets/Qualzz20/ATLAS-15k
 10. Qualzz20. 2026. ATLAS-30K. Hugging Face dataset (MIT). https://huggingface.co/datasets/Qualzz20/ATLAS-30K
 11. broekzak. 2026. HerculeX whole-scroll sheets (m7). Hugging Face dataset (CC BY-NC 4.0). https://huggingface.co/datasets/broekzak/herculex_sheets
@@ -260,4 +260,4 @@ Counting, code and text are by AI agents under the direction of the project lead
 19. Lutz Slomianka. 2020. Basic quantitative morphological methods applied to the central nervous system. Journal of Comparative Neurology. https://doi.org/10.1002/cne.24976
 20. nerln, with replies by Bullo27 and others. 2026. [data QA] PHerc0139 w045/w046 duplicate substantially the same traced surface. GitHub issue ScrollPrize/villa #1547, 20 August 2026. https://github.com/ScrollPrize/villa/issues/1547
 
-‡ The page confirms the title and an nnU-Net ensemble. It didn't show the team or the date.
+§ The page confirms the title and an nnU-Net ensemble. It didn't show the team or the date.

@@ -1,15 +1,106 @@
 # Vesuvius Challenge Work Log
 
+*Part of my **Vesuvius Challenge** open-source portfolio: [**vesuvius-worklog**](https://github.com/mh0pe/vesuvius-worklog) · [fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) · [vesuvius-accelerators](https://github.com/mh0pe/vesuvius-accelerators) · [vesuvius-hunt-skill](https://github.com/mh0pe/vesuvius-hunt-skill) · [marks-between-scans](https://github.com/mh0pe/marks-between-scans) · [cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) · [Research Preprints](https://github.com/mh0pe/vesuvius-worklog/tree/main/papers)*
+
 [![CI](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml)
 [![Update Worklog](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml/badge.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/update-worklog.yml)
 [![Coverage](assets/coverage.svg)](https://github.com/mh0pe/vesuvius-worklog/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
 
-Public asset catalog, rolling 3-month contribution changelog, formal equivalence receipts, and reproducible upstream benchmark data/charts for [`mh0pe`](https://github.com/mh0pe)'s open-source [Vesuvius Challenge](https://scrollprize.org/) engineering work. Indexed hourly via GitHub Actions from [`worklog.toml`](worklog.toml) and live public GitHub and Hugging Face APIs.
+Central hub for [`mh0pe`](https://github.com/mh0pe)'s open-source [Vesuvius Challenge](https://scrollprize.org/) engineering and research portfolio: **6 MIT-licensed GitHub repositories**, **4 Hugging Face models & datasets**, **5 upstream pull requests**, **11 publication-cleared research preprints**, formal equivalence proof receipts, and reproducible benchmark CSVs/charts. The catalog and rolling 3-month changelog sync hourly via GitHub Actions from [`worklog.toml`](worklog.toml) and public GitHub and Hugging Face APIs.
+
+## Ecosystem Architecture
+
+```mermaid
+flowchart LR
+    subgraph DATA["Open Data & Community Foundations"]
+        VC["Vesuvius Open Data (CC BY-NC 4.0)"]
+        ATLAS["Qualzz20 ATLAS-30K (MIT)"]
+        FORREST["Forrest McDonald Canvases (29,359)"]
+        HERC["HerculeX & Reader V3/V5"]
+    end
+
+    subgraph REPOS["6 First-Party GitHub Repos (MIT)"]
+        WL["vesuvius-worklog (Hub & Proofs)"]
+        ACC["vesuvius-accelerators (vesuvius_core)"]
+        FIM["fast-ink-maps (B200/B300 CUDA)"]
+        CAR["cut-and-rejoin (Sheet & Turn QA)"]
+        MBS["marks-between-scans (Registration)"]
+        HUNT["vesuvius-hunt-skill (Review & Controls)"]
+    end
+
+    subgraph HF["4 Hugging Face Releases"]
+        MGS["megasheet-geometry (23 Specimens)"]
+        CW["atlas-30k-crosswalk (36 Specimens)"]
+        B2["b2-greek-letter-reader (4-Fold B2)"]
+        B2P["b2-greek-letter-reader-paired (Adapters)"]
+    end
+
+    subgraph UP["5 Upstream Pull Requests"]
+        V3246["ScrollPrize/villa #3246 (Zarr Stats)"]
+        V3249["ScrollPrize/villa #3249 (WSM mmap)"]
+        V3250["ScrollPrize/villa #3250 (WSM QA)"]
+        R5PR["DomRusso2/reader-v5 #4 (uint8 LUT)"]
+        XLAPR["pytorch/xla #9779 (Conv Precision)"]
+    end
+
+    subgraph PAPERS["11 Research Preprints (papers/)"]
+        P00["Paper 00 (946/1,109 Set-Aside Audit)"]
+        P02["Paper 02 (Negative Controls)"]
+        P04["Paper 04 (Stroke Transfer)"]
+        P06["Paper 06 (Written Face)"]
+        P13["Paper 13 (Reproducibility)"]
+        P14["Paper 14 (Turn Ties)"]
+        P18["Paper 18 (Surface Score)"]
+        P19["Paper 19 (34-Scan Census)"]
+        P20["Paper 20 (TPU Conv Precision)"]
+        P21["Paper 21 (Scan Registration)"]
+        P22["Paper 22 (Formal Proofs & Speed)"]
+    end
+
+    VC --> ACC
+    VC --> FIM
+    VC --> MBS
+    ATLAS --> CAR
+    ATLAS --> CW
+    FORREST --> CW
+    HERC --> CAR
+    HERC --> FIM
+
+    ACC --> CAR
+    ACC --> MBS
+    ACC --> HUNT
+    ACC --> FIM
+
+    MGS --> P06
+    MGS --> P19
+    CW --> P19
+    B2 --> B2P
+    B2 --> P04
+    B2P --> P04
+
+    FIM --> R5PR
+    FIM --> XLAPR
+    FIM --> P13
+    ACC --> V3246
+    ACC --> V3249
+    ACC --> V3250
+    CAR --> P14
+    CAR --> P18
+    XLAPR --> P20
+    MBS --> P21
+    HUNT --> P02
+    WL --> P00
+    WL --> P22
+    SYNC["Hourly Actions Sync (worklog.toml)"] -.->|"Updates"| WL
+    WL -.->|"Indexes"| HF
+    WL -.->|"Tracks"| UP
+```
 
 ## Table of Contents
 
+- [Ecosystem Architecture](#ecosystem-architecture)
 - [Owned Repositories & Public Assets](#owned-repositories--public-assets)
   - [GitHub Repositories](#github-repositories)
   - [Hugging Face Models & Datasets](#hugging-face-models--datasets)
@@ -143,14 +234,21 @@ _No public Vesuvius contributions recorded in this month._
 
 ## Research Preprints
 
-Six public research preprints (no `PHerc. Paris 4` analysis, no `PHerc. 1447` measurements, no unapproved candidate readings, **not peer reviewed**) are indexed in [`papers/README.md`](papers/README.md):
+Eleven publication-cleared research preprints (no embargoed specimen analysis, no sealed-specimen measurements, no unapproved candidate readings, **not peer reviewed**) are indexed in [`papers/README.md`](papers/README.md):
 
-- [Paper 02 — Negative controls for cross-resolution confirmation of ink in Herculaneum papyrus scans](papers/02-negative-controls-cross-resolution-ink.md) *(backs [`vesuvius-hunt-skill`](https://github.com/mh0pe/vesuvius-hunt-skill))*
-- [Paper 04 — Transfer of simulated-stroke and photograph-supervised ink detectors to opened Herculaneum papyri](papers/04-simulated-stroke-and-photo-supervision-transfer.md) *(backs [`vesuvius-b2-greek-letter-reader`](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader) & [`vesuvius-b2-greek-letter-reader-paired`](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired))*
-- [Paper 06 — Identifying the written face of Herculaneum papyrus from fibre orientation and air gaps in computed tomography](papers/06-identifying-written-face-from-ct-fibres-and-gaps.md) *(backs [`vesuvius-megasheet-geometry`](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry) & [`vesuvius-accelerators`](https://github.com/mh0pe/vesuvius-accelerators))*
-- [Paper 13 — Numerical reproducibility of papyrus ink maps across arithmetic formats, tile grids and accelerators](papers/13-numerical-reproducibility-of-papyrus-ink-maps.md) *(backs [`fast-ink-maps`](https://github.com/mh0pe/fast-ink-maps) & [`DomRusso2/reader-v5#4`](https://github.com/DomRusso2/reader-v5/pull/4))*
-- [Paper 14 — Non-uniqueness and near-optimality in exact turn assignments for papyrus surface patches](papers/14-non-uniqueness-in-exact-turn-assignments.md) *(backs [`cut-and-rejoin`](https://github.com/mh0pe/cut-and-rejoin))*
-- [Paper 19 — Estimating one-sided papyrus surface area in 34 Herculaneum scans and evaluating denominators for mapping coverage](papers/19-papyrus-surface-area-census-34-scans.md) *(backs [`vesuvius-megasheet-geometry`](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry) & [`vesuvius-atlas-30k-crosswalk`](https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk); `PHerc. Paris 4` subsection removed pending clearance)*
+| Paper | Title | Key Finding | Companion Public Assets |
+| ---: | --- | --- | --- |
+| 00 | [Reassessment of 1,109 methods set aside in a program for virtual unrolling and ink detection](papers/00-reassessment-of-methods-set-aside.md) | Audits 1,109 dismissals (`946` cleared entries reported; `163` touching an embargoed specimen omitted pending clearance through 25 June 2027). Across the full register, only `97/540` tested failures carry strong negative evidence, and `94` were reversed in whole or in part. | All 6 `mh0pe` repos & 4 HF releases |
+| 02 | [Negative controls for cross-resolution confirmation of ink in Herculaneum papyrus scans](papers/02-negative-controls-cross-resolution-ink.md) | Measures false confirmation when re-checking coarse ink candidates on sharper scans against blank-back and random controls. | [`vesuvius-hunt-skill`](https://github.com/mh0pe/vesuvius-hunt-skill) |
+| 04 | [Transfer of simulated-stroke and photograph-supervised ink detectors to opened Herculaneum papyri](papers/04-simulated-stroke-and-photo-supervision-transfer.md) | 24 matched fits across held-out opened papyri comparing simulated vs. photographic supervision and bare-tissue-in-outline responses. | [`vesuvius-b2-greek-letter-reader`](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader), [`vesuvius-b2-greek-letter-reader-paired`](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-paired) |
+| 06 | [Identifying the written face of Herculaneum papyrus from fibre orientation and air gaps in computed tomography](papers/06-identifying-written-face-from-ct-fibres-and-gaps.md) | Label-free recto/verso orientation from raw CT fiber direction and air gaps (`103/200` pieces consistent across three placements). | [`vesuvius-megasheet-geometry`](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry), [`vesuvius-accelerators`](https://github.com/mh0pe/vesuvius-accelerators) |
+| 13 | [Numerical reproducibility of papyrus ink maps across arithmetic formats, tile grids and accelerators](papers/13-numerical-reproducibility-of-papyrus-ink-maps.md) | 96 px tile-grid shifts flip `5,072` binary decisions vs `8` for `FP16`+`FP32`-sum; exact `T4` ↔ `TPU v5e-1` SHA-256 parity across 36 maps. | [`fast-ink-maps`](https://github.com/mh0pe/fast-ink-maps), [`DomRusso2/reader-v5#4`](https://github.com/DomRusso2/reader-v5/pull/4) |
+| 14 | [Non-uniqueness and near-optimality in exact turn assignments for papyrus surface patches](papers/14-non-uniqueness-in-exact-turn-assignments.md) | Quantifies exact objective-value ties in `HerculeX` turn-assignment graphs with an independent min-cost flow certificate. | [`cut-and-rejoin`](https://github.com/mh0pe/cut-and-rejoin) |
+| 18 | [When the published Vesuvius surface-scoring formula rewards merged sheets in synthetic masks](papers/18-when-vesuvius-surface-score-rewards-merged-sheets.md) | Across 132 recall/noise/merge cells (24 synthetic cases), merging raises the implemented score in `91` separate-sheet and `85` spiral cells (`99` and `106` host default at singleton depth); embargoed measured-cube subsection omitted pending clearance. | [`cut-and-rejoin`](https://github.com/mh0pe/cut-and-rejoin) |
+| 19 | [Estimating one-sided papyrus surface area in 34 Herculaneum scans and evaluating denominators for mapping coverage](papers/19-papyrus-surface-area-census-34-scans.md) | Estimates ~`311,500 cm²` one-sided papyrus area across 34 scans (`0.975` calibration ratio on `PHerc. 139`; embargoed specimen subsection removed pending clearance). | [`vesuvius-megasheet-geometry`](https://huggingface.co/datasets/mh0pe/vesuvius-megasheet-geometry), [`vesuvius-atlas-30k-crosswalk`](https://huggingface.co/datasets/mh0pe/vesuvius-atlas-30k-crosswalk) |
+| 20 | [Silent loss of precision in transposed convolutions on a tensor processing unit during papyrus surface segmentation](papers/20-tpu-transposed-convolution-precision-loss.md) | `torch_xla` drops `mat_mul_precision()` on transposed and backward convolutions (`0.01735` → `0.0000014` single-layer diff; `441` → `11` voxel flips on `PHerc. 172`, `Dice` `0.086202` → `0.086212`; embargoed whole-network subsection omitted). | [`pytorch/xla#9779`](https://github.com/pytorch/xla/pull/9779), [`vesuvius-accelerators`](https://github.com/mh0pe/vesuvius-accelerators), [`pytorch_xla_conv_precision.csv`](data/pytorch_xla_conv_precision.csv) |
+| 21 | [Local sub-voxel surface transfer and downstream contrast evaluation across reconstructed Herculaneum micro-CT volumes](papers/21-local-sheet-registration-across-rebuilt-ct-scans.md) | Across 1,047 sites on 18 paired `vctomo-pag1000` scrolls, local `72³` block correlation yields `0.192` vox pooled LOO p90 (`1,046/1,047` within `0.50` vox) vs `20.440` median copied; 8-sheet `Reader V3 + V5` contrast test stays inconclusive (`1.1996×`, 95% CI `0.60–1.58`). | [`marks-between-scans`](https://github.com/mh0pe/marks-between-scans) |
+| 22 | [Machine-checked formal equivalence and bit-exact algorithmic acceleration in virtual unrolling pipelines](papers/22-formal-equivalence-and-exact-acceleration-in-virtual-unrolling.md) | `379` Lean 4.37.1 theorems (standard axioms only, `7` mutants rejected), `7/7` equivalence suites, `PantheonSim` B200 parity CI, and bit-exact/bounded upstream speedups (`13.8–14.5×` `reader-v5#4`, `56.8–62.9×` local `villa#3246` pre-`664678b`). | [`fast-ink-maps`](https://github.com/mh0pe/fast-ink-maps), [`vesuvius-accelerators`](https://github.com/mh0pe/vesuvius-accelerators), [`reader-v5#4`](https://github.com/DomRusso2/reader-v5/pull/4), [`villa#3246`](https://github.com/ScrollPrize/villa/pull/3246), [`#3249`](https://github.com/ScrollPrize/villa/pull/3249), [`#3250`](https://github.com/ScrollPrize/villa/pull/3250), [`pytorch/xla#9779`](https://github.com/pytorch/xla/pull/9779) |
 
 ## Upstream Benchmark Data & Charts
 
@@ -160,6 +258,17 @@ Six public research preprints (no `PHerc. Paris 4` analysis, no `PHerc. 1447` me
 - `ScrollPrize/villa` ([#3250](https://github.com/ScrollPrize/villa/pull/3250)) — WSM Goldstein branch-cut residue-aware phase unwrapping & winding/UV geometry QA (`100.00%` coverage, `384³` scroll benchmark in PR description).
 - [`data/pytorch_xla_conv_precision.csv`](data/pytorch_xla_conv_precision.csv) · [`assets/charts/pytorch-xla-conv-precision.png`](assets/charts/pytorch-xla-conv-precision.png) — Cloud TPU v5e `mat_mul_precision` propagation measurements for `pytorch/xla` ([#9779](https://github.com/pytorch/xla/pull/9779)).
 - [`data/equivalence_proofs_summary.json`](data/equivalence_proofs_summary.json) — formal equivalence proof receipts across `TurboLean`, `PastaLean`, `ClangIR`, and `zword` (7/7 proof suites passing).
+
+<details open>
+<summary><strong>Rendered benchmark charts (deterministic PNGs from <code>data/*.csv</code>)</strong></summary>
+
+![reader-v5 exact 256-bin uint8 histogram/LUT normalise() vs stock sorting](assets/charts/reader-v5-uint8-normalise.png)
+
+![ScrollPrize/villa chunk-grouped Zarr sampling and exact uint8 stats](assets/charts/villa-intensity-sampling.png)
+
+![pytorch/xla propagating mat_mul_precision() to ConvTranspose and Conv backward](assets/charts/pytorch-xla-conv-precision.png)
+
+</details>
 
 ## Quick Start & Local Usage
 
@@ -177,7 +286,7 @@ cd vesuvius-worklog
 python3 -m unittest discover -s tests -v
 ```
 
-Expected output:
+Expected output (without optional CT dependencies installed; the 3 `BenchRealScrollsCoverageTests` run when `numpy`, `scipy`, `opencv`, `zarr`, and `vc_delta3d` are present):
 
 ```text
 test_fetch_public_assets_discovers_public_and_excludes_private (test_build_worklog.BuildWorklogTests.test_fetch_public_assets_discovers_public_and_excludes_private) ... ok
@@ -186,11 +295,20 @@ test_render_groups_by_month_and_project_with_empty_months_and_custom_url (test_b
 test_repo_aliases_deduplicates_renamed_repo_prs (test_build_worklog.BuildWorklogTests.test_repo_aliases_deduplicates_renamed_repo_prs) ... ok
 test_rolling_months_year_boundary (test_build_worklog.BuildWorklogTests.test_rolling_months_year_boundary) ... ok
 test_update_readme_is_idempotent (test_build_worklog.BuildWorklogTests.test_update_readme_is_idempotent) ... ok
+test_lut_normalisation_and_stats_edge_cases (test_cov_worklog_full.BenchRealScrollsCoverageTests.test_lut_normalisation_and_stats_edge_cases) ... skipped 'numpy, scipy, opencv, zarr, and vc_delta3d required'
+test_main_end_to_end_offline_with_fallbacks (test_cov_worklog_full.BenchRealScrollsCoverageTests.test_main_end_to_end_offline_with_fallbacks) ... skipped 'numpy, scipy, opencv, zarr, and vc_delta3d required'
+test_open_s3_zarr_and_fetch_or_load_crop_caching (test_cov_worklog_full.BenchRealScrollsCoverageTests.test_open_s3_zarr_and_fetch_or_load_crop_caching) ... skipped 'numpy, scipy, opencv, zarr, and vc_delta3d required'
+test_build_all_charts_into_temp_dir (test_cov_worklog_full.BuildChartsCoverageTests.test_build_all_charts_into_temp_dir) ... ok
+test_fetch_prs_pagination_errors_and_open_states (test_cov_worklog_full.BuildWorklogFullCoverageTests.test_fetch_prs_pagination_errors_and_open_states) ... ok
+test_fetch_public_assets_error_and_edge_branches (test_cov_worklog_full.BuildWorklogFullCoverageTests.test_fetch_public_assets_error_and_edge_branches) ... ok
+test_http_get_json_headers_and_parsing (test_cov_worklog_full.BuildWorklogFullCoverageTests.test_http_get_json_headers_and_parsing) ... ok
+test_update_readme_missing_markers_and_main_entrypoint (test_cov_worklog_full.BuildWorklogFullCoverageTests.test_update_readme_missing_markers_and_main_entrypoint) ... ok
+test_url_and_alias_helpers (test_cov_worklog_full.BuildWorklogFullCoverageTests.test_url_and_alias_helpers) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.006s
+Ran 15 tests in 0.244s
 
-OK
+OK (skipped=3)
 ```
 
 ### Refresh Worklog & Rebuild Benchmark Charts
@@ -263,4 +381,4 @@ docker run --rm vesuvius-worklog:ci
 
 ## Attribution & License
 
-Code and scripts are MIT licensed ([`LICENSE`](LICENSE)). Scroll CT crops referenced by upstream benchmarks come from [Vesuvius Challenge Open Data](https://scrollprize.org/data) (**CC BY-NC 4.0**), and linked Hugging Face releases carry the per-asset licenses (`MIT` or `CC BY-NC 4.0`) listed in the catalog above. No scroll CT arrays or model weights are committed in this repository.
+Code and scripts are MIT licensed ([`LICENSE`](LICENSE)). Scroll CT crops referenced by upstream benchmarks come from [Vesuvius Challenge Open Data](https://scrollprize.org/data) (**CC BY-NC 4.0**), with mandatory citation of **EduceLab-Scrolls** (`arXiv:2304.02084`: Stephen Parsons, C. Seth Parker, Christy Chapman, Mami Hayashida, and W. Brent Seales, *EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri Using X-ray CT*, 2023). Linked Hugging Face releases carry the per-asset licenses (`MIT` or `CC BY-NC 4.0`) listed in the catalog above. No scroll CT arrays or model weights are committed in this repository.

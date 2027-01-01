@@ -289,7 +289,7 @@
     "exp_internal": {
       "receipt_sha256": "ec4e392c6975cd30d01ef2828982909d366e4950015d42a532dbdc5534d216e7",
       "all_passed": true,
-      "repo": "mh0pe/Exp (private)",
+      "repo": "internal workspace",
       "branch": "refactor/vesuvius-core-dedup-20261231",
       "base_commit": "e7a47e974b",
       "source_sha256": {
