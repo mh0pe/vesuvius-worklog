@@ -166,7 +166,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 22:07 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 23:06 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -193,6 +193,7 @@ _PyTorch/XLA compiler lowering (affects TPU transposed and backward convolutions
 ### [ScrollPrize/villa](https://github.com/ScrollPrize/villa) (Upstream contribution)
 _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
 
+- `2027-01-01` **[open]** [#3272](https://github.com/ScrollPrize/villa/pull/3272) — vc_obj2tifxyz: keep the rim of a sheet that comes back from OBJ
 - `2027-01-01` **[open]** [#3271](https://github.com/ScrollPrize/villa/pull/3271) — spiral-fitting: drop a leftover mask.tif when writing a tifxyz surface
 - `2027-01-01` **[open]** [#3270](https://github.com/ScrollPrize/villa/pull/3270) — ink inference: no more black patch edges with --overlap 0
 - `2027-01-01` **[open]** [#3265](https://github.com/ScrollPrize/villa/pull/3265) — voi: add optional union-dilution and GT-support merge diagnostics
