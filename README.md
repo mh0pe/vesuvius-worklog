@@ -166,13 +166,14 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 16:08 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 17:07 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
 ### [adambetka2/herculex](https://github.com/adambetka2/herculex) (Upstream contribution)
 _3D papyrus sheet tracer (`unroll-trace`) and min-cut turn-number solver._
 
+- `2027-01-01` **[open]** [#25](https://github.com/adambetka2/herculex/pull/25) — unroll-trace: add --unit-um for predictions finer than 9 µm
 - `2027-01-01` **[open]** [#23](https://github.com/adambetka2/herculex/pull/23) — save-graph: emit pre-merge surfel_patch.bin and certified Picard-Queyranne open_turns.bin
 - `2027-01-01` **[open]** [#22](https://github.com/adambetka2/herculex/pull/22) — Load WSM checkpoints with weights_only=True and mmap=True
 - `2027-01-01` **[open]** [#21](https://github.com/adambetka2/herculex/pull/21) — perf(unroll): 1.7-2.3x faster byte-identical CPU tracing and incremental kept-flow turn cuts
@@ -184,9 +185,16 @@ _Reader V5 3D ink detection network and CLI._
 - `2027-01-01` **[open]** [#6](https://github.com/DomRusso2/reader-v5/pull/6) — Support mask.png meshes and optional vc-delta3d (.vcd3d.zarr) scans
 - `2027-01-01` **[open]** [#5](https://github.com/DomRusso2/reader-v5/pull/5) — fix(network): sum the branch logits in fp32
 
+### [pytorch/xla](https://github.com/pytorch/xla) (Upstream contribution)
+_PyTorch/XLA compiler lowering (affects TPU transposed and backward convolutions)._
+
+- `2027-01-01` **[open]** [#9782](https://github.com/pytorch/xla/pull/9782) — Lower float32 sigmoid to 1 / (1 + exp(-x))
+
 ### [ScrollPrize/villa](https://github.com/ScrollPrize/villa) (Upstream contribution)
 _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`)._
 
+- `2027-01-01` **[open]** [#3271](https://github.com/ScrollPrize/villa/pull/3271) — spiral-fitting: drop a leftover mask.tif when writing a tifxyz surface
+- `2027-01-01` **[open]** [#3270](https://github.com/ScrollPrize/villa/pull/3270) — ink inference: no more black patch edges with --overlap 0
 - `2027-01-01` **[open]** [#3265](https://github.com/ScrollPrize/villa/pull/3265) — voi: add optional union-dilution and GT-support merge diagnostics
 - `2027-01-01` **[open]** [#3264](https://github.com/ScrollPrize/villa/pull/3264) — vesuvius: load nnU-Net checkpoints without running pickled code
 - `2027-01-01` **[open]** [#3263](https://github.com/ScrollPrize/villa/pull/3263) — dinovol: load pretrained checkpoints without running pickled code
@@ -196,7 +204,8 @@ _Core Vesuvius Challenge toolkit (`vesuvius`, `vc_reader`, `volume-cartographer`
 
 ### [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align)
 
-- `2027-01-01` **[open]** [#3](https://github.com/AndreasHad04/vctomo-align/pull/3) — occupancy: a piece of the scan that can't be read is an error, not empty papyrus
+- `2027-01-01` **[open]** [#4](https://github.com/AndreasHad04/vctomo-align/pull/4) — occupancy: read only the middle of a cube, the rest isn't looked at
+- `2027-01-01` **[merged]** [#3](https://github.com/AndreasHad04/vctomo-align/pull/3) — occupancy: a piece of the scan that can't be read is an error, not empty papyrus
 - `2027-01-01` **[merged]** [#2](https://github.com/AndreasHad04/vctomo-align/pull/2) — feat: add opt-in CT occupancy guard (--mask-empty-ct) and local 72^3 block-shift check
 
 ### [aviad12g/tifxyz-doctor](https://github.com/aviad12g/tifxyz-doctor)
