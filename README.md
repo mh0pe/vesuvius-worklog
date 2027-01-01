@@ -48,7 +48,11 @@ Public asset catalog, rolling 3-month contribution changelog, formal equivalence
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2026-12-31 23:07 UTC · Rolling window: October 2026 – December 2026_
+_Last synced: 2027-01-01 00:21 UTC · Rolling window: November 2026 – January 2027_
+
+## January 2027
+
+_No public Vesuvius contributions recorded in this month._
 
 ## December 2026
 
@@ -132,10 +136,6 @@ _Agent skill for reviewing Herculaneum ink maps and Greek hypotheses with contro
 - `2026-12-30` **[release]** [Public release: Vesuvius Hunt ink-map review and Greek hypothesis skill](https://github.com/mh0pe/vesuvius-hunt-skill)
 
 ## November 2026
-
-_No public Vesuvius contributions recorded in this month._
-
-## October 2026
 
 _No public Vesuvius contributions recorded in this month._
 <!-- WORKLOG:END -->
