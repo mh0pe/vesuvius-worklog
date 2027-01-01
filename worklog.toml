@@ -85,7 +85,7 @@ id = "mh0pe/awesome-project-vesuvius"
 kind = "github"
 url = "https://github.com/mh0pe/awesome-project-vesuvius"
 license = "MIT"
-summary = "Curated Awesome list and machine-validated JSON catalog (205 public resources across 12 categories) covering Vesuvius Challenge tools, CT scan stores, Hugging Face models/datasets, formal proofs, and preprints."
+summary = "Curated Awesome list and machine-validated JSON catalog (243 public resources, 59 official `📜`, across 12 categories), sorted by last release date, last merge date, window-bounded average PR stale days (7/30/90/365d), and GitHub stars, with automated daily curation from official `ScrollPrize`, `educelab`, Hugging Face `scrollprize`, and `ScrollPrize/villa` `20_community_projects.md` accounts."
 
 [[assets]]
 id = "mh0pe/vesuvius-worklog"
@@ -184,7 +184,7 @@ summary = "1.7–2.3x faster byte-identical CPU `unroll-trace` and incremental m
 [projects."mh0pe/awesome-project-vesuvius"]
 title = "mh0pe/awesome-project-vesuvius"
 role = "First-party repository"
-summary = "Curated ecosystem directory and machine-validated JSON resource catalog (205 entries) for Project Vesuvius."
+summary = "Curated ecosystem directory and machine-validated JSON resource catalog (243 public resources, 59 official `📜`, across 12 categories) with automated daily curation and release/merge/PR-staleness/star ranking."
 
 [projects."huggingface/mh0pe"]
 title = "Hugging Face (mh0pe)"
@@ -239,7 +239,7 @@ kind = "release"
 [[manual_entries]]
 date = "2027-01-01"
 project = "mh0pe/awesome-project-vesuvius"
-title = "Public release: curated Project Vesuvius ecosystem list and machine-validated JSON catalog (205 resources)"
+title = "Public release: curated Project Vesuvius ecosystem list and machine-validated JSON catalog (243 public resources, 59 official 📜, across 12 categories)"
 url = "https://github.com/mh0pe/awesome-project-vesuvius"
 kind = "release"
 

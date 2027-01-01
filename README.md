@@ -142,7 +142,7 @@ flowchart LR
 
 | Repository | License | Summary |
 |---|---|---|
-| [mh0pe/awesome-project-vesuvius](https://github.com/mh0pe/awesome-project-vesuvius) | MIT | Curated Awesome list and machine-validated JSON catalog (205 public resources across 12 categories) covering Vesuvius Challenge tools, CT scan stores, Hugging Face models/datasets, formal proofs, and preprints. |
+| [mh0pe/awesome-project-vesuvius](https://github.com/mh0pe/awesome-project-vesuvius) | MIT | Curated Awesome list and machine-validated JSON catalog (243 public resources, 59 official `📜`, across 12 categories), sorted by last release date, last merge date, window-bounded average PR stale days (7/30/90/365d), and GitHub stars, with automated daily curation from official `ScrollPrize`, `educelab`, Hugging Face `scrollprize`, and `ScrollPrize/villa` `20_community_projects.md` accounts. |
 | [mh0pe/cut-and-rejoin](https://github.com/mh0pe/cut-and-rejoin) | MIT | Two-trace layer-switch cutter and joiner into larger tifxyz sheets, evaluated against ATLAS-30K. |
 | [mh0pe/fast-ink-maps](https://github.com/mh0pe/fast-ink-maps) | MIT | Blackwell B200/B300 CUDA Reader V5 + V3 ink-map renderer and on-card cutter (7.2–7.7x faster at 5 depths). |
 | [mh0pe/faster-herculex](https://github.com/mh0pe/faster-herculex) | MIT / CC BY-NC 4.0 (sample puzzles/pictures) | 1.7–2.3x faster byte-identical CPU sheet tracing and 6.0x faster incremental min-cut turn-number solver for HerculeX (10,000+ SHA-256 verified files). |
@@ -165,7 +165,7 @@ flowchart LR
 ## Rolling 3-Month Changelog
 
 <!-- WORKLOG:START -->
-_Last synced: 2027-01-01 11:07 UTC · Rolling window: November 2026 – January 2027_
+_Last synced: 2027-01-01 11:15 UTC · Rolling window: November 2026 – January 2027_
 
 ## January 2027
 
@@ -180,9 +180,9 @@ _Public Greek letter models and geometry/crosswalk datasets._
 - `2027-01-01` **[release]** [Model release: vesuvius-b2-greek-letter-reader-finetuned (B2 on letters of rolled scrolls, blank backs called a letter 62% -> 2%, CC BY-NC 4.0)](https://huggingface.co/mh0pe/vesuvius-b2-greek-letter-reader-finetuned)
 
 ### [mh0pe/awesome-project-vesuvius](https://github.com/mh0pe/awesome-project-vesuvius) (First-party repository)
-_Curated ecosystem directory and machine-validated JSON resource catalog (205 entries) for Project Vesuvius._
+_Curated ecosystem directory and machine-validated JSON resource catalog (243 public resources, 59 official `📜`, across 12 categories) with automated daily curation and release/merge/PR-staleness/star ranking._
 
-- `2027-01-01` **[release]** [Public release: curated Project Vesuvius ecosystem list and machine-validated JSON catalog (205 resources)](https://github.com/mh0pe/awesome-project-vesuvius)
+- `2027-01-01` **[release]** [Public release: curated Project Vesuvius ecosystem list and machine-validated JSON catalog (243 public resources, 59 official 📜, across 12 categories)](https://github.com/mh0pe/awesome-project-vesuvius)
 
 ### [mh0pe/faster-herculex](https://github.com/mh0pe/faster-herculex) (First-party repository)
 _1.7–2.3x faster byte-identical CPU `unroll-trace` and incremental min-cut turn-number solver patch/benchmark suite for HerculeX._
